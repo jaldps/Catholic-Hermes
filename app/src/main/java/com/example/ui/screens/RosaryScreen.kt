@@ -1018,7 +1018,7 @@ internal fun countLine(step: GuideStep, lang: AppLanguage): String? =
 //
 // Artwork, progress, prayer and narration describe the same guide step.
 
-private enum class RosarySheet { MYSTERIES, OPTIONS, MYSTERY, CHAPLETS, VARIABLES, INFO, READING, ART_CREDIT }
+private enum class RosarySheet { MYSTERIES, OPTIONS, MYSTERY, VARIABLES, INFO, READING, ART_CREDIT }
 
 /** The quiet "then …" line under the prayer text. */
 /** Title row to text, and text to the "then" line. */
@@ -1084,8 +1084,10 @@ fun RosaryScreen(
     ttsManager: LiturgicalTtsManager,
     currentLanguage: AppLanguage,
     modifier: Modifier = Modifier,
-    /** Tab opened on arrival (0 = Rosary, 1 = Divine Mercy Chaplet). */
-    initialTab: Int = 0
+    /** Tab opened on arrival (0 = Rosary, 1 = Divine Mercy Chaplet, 2 = the chaplet asked for or in progress). */
+    initialTab: Int = 0,
+    /** Leaves for Orar › Coronillas, where every chaplet is chosen. */
+    onOpenChaplets: () -> Unit = {}
 ) {
     val insets = AppEdgeToEdge()
     AppHideTabBar(true)
@@ -1136,7 +1138,7 @@ fun RosaryScreen(
                     val plan = ChapletPlan(chapletCatalog.get(requestedChaplet)!!)
                     picked.reduce(RosaryEvent.PickChaplet(requestedChaplet, plan.stepCount), plan, todayMystery.type)
                 }
-                // «Otras» with nothing in progress shows the catalogue instead of an empty screen.
+                // No chaplet asked for and none in progress: the Rosary, never an empty screen.
                 picked.devotion == Devotion.OTHER && chapletCatalog.get(picked.chapletId) == null -> picked.copy(devotion = Devotion.ROSARY)
                 else -> picked
             }
@@ -1152,12 +1154,16 @@ fun RosaryScreen(
     val selectedMysteryType = session.mysterySet(todayMystery.type)
     // Beginner guidance stays on from step to step once turned on.
     val instructionsOn = session.instructionsOn
+    // A chaplet that needs a name or an intention asks for it before its first prayer.
+    val asksOnEntry = remember {
+        chapletCatalog.get(requestedChaplet)?.needsAnswers() == true && ChapletVariablesMemory.of(requestedChaplet!!) == null
+    }
     var sheet by rememberSaveable(key = "rosary_sheet") {
         mutableStateOf<RosarySheet?>(
-            if (initialTab == Devotion.OTHER.tab && requestedChaplet == null && chapletCatalog.get(RosarySessionStore.load(context)?.chapletId) == null) RosarySheet.CHAPLETS else null
+            if (asksOnEntry) RosarySheet.VARIABLES else null
         )
     }
-    var pendingChaplet by rememberSaveable(key = "rosary_pending_chaplet") { mutableStateOf<String?>(null) }
+    var pendingChaplet by rememberSaveable(key = "rosary_pending_chaplet") { mutableStateOf(requestedChaplet.takeIf { asksOnEntry }) }
 
     val voiceMode by audio.voiceMode.collectAsState()
     val currentlySpeaking by audio.currentlySpeaking.collectAsState()
@@ -1204,7 +1210,7 @@ fun RosaryScreen(
     var lastFeedbackDevotion by rememberSaveable { mutableStateOf<String?>(null) }
     var lastFeedbackBead by rememberSaveable { mutableIntStateOf(-1) }
     var lastFeedbackStep by rememberSaveable { mutableIntStateOf(-1) }
-    val choosingChaplet = sheet == RosarySheet.CHAPLETS || sheet == RosarySheet.VARIABLES
+    val choosingChaplet = sheet == RosarySheet.VARIABLES
     fun playBeadFeedback(large: Boolean, beadIndex: Int = step.bead) {
         val group = if (large && spec.isOther) {
             guide.beads.take(beadIndex + 1).count { it.kind == BeadKind.LARGE && !it.dimmed }
@@ -1556,7 +1562,7 @@ fun RosaryScreen(
             instructionsOn = instructionsOn,
             onToggleInstructions = { dispatch(RosaryEvent.ToggleInstructions) },
             onReading = { sheet = RosarySheet.READING },
-            onOpenCatalogue = { sheet = RosarySheet.CHAPLETS },
+            onOpenCatalogue = { sheet = null; onOpenChaplets() },
             onGo = { target ->
                 if (target == index) playBeadFeedback(guide.beads.getOrNull(step.bead)?.kind == BeadKind.LARGE)
                 else go(target)
@@ -1582,22 +1588,6 @@ fun RosaryScreen(
                 )
             }
         }
-        RosarySheet.CHAPLETS -> ChapletCatalogSheet(
-            lang = lang,
-            catalog = chapletCatalog,
-            currentId = chaplet?.id,
-            isoToday = remember { ChapletLaunch.isoToday() },
-            onPick = { picked ->
-                if (picked.needsAnswers() && ChapletVariablesMemory.of(picked.id) == null) {
-                    pendingChaplet = picked.id
-                    sheet = RosarySheet.VARIABLES
-                } else {
-                    dispatch(RosaryEvent.PickChaplet(picked.id, ChapletPlan(picked).stepCount))
-                    sheet = null
-                }
-            },
-            onDismiss = { sheet = null }
-        )
         RosarySheet.VARIABLES -> {
             val asking = chapletCatalog.get(pendingChaplet)
             if (asking == null) sheet = null

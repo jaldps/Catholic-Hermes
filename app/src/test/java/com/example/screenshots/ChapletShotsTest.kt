@@ -29,8 +29,8 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * T-057 captures: the catalogue (with «Para hoy»), four chaplets mid-prayer on different strings and the
- * questions sheet. Opt in with `-Pshots.only=chaplets`; narrow with shots.identity / mode / width / height /
+ * The chaplet section (landing, its whole length, one purpose, one information page), chaplets mid-prayer on
+ * different strings and the questions sheet. Opt in with `-Pshots.only=chaplets`; narrow with shots.identity / mode / width / height /
  * zone (scene list) / scale / lang. Output: app/build/screenshots/chaplets.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
@@ -45,7 +45,7 @@ class ChapletShotsTest(private val identity: DesignLanguage, private val dark: B
     }
 
     private val scenes = mapOf(
-        "catalog" to null, "vars" to "coronilla-difuntos-45", "siete" to "siete-dolores-corona", "anne" to "santa-ana-coronilla",
+        "index" to null, "purposes" to null, "groups" to null, "purpose" to null, "info" to null, "info2" to null, "vars" to "coronilla-difuntos-45", "siete" to "siete-dolores-corona", "anne" to "santa-ana-coronilla",
         "lagrimas" to "coronilla-lagrimas", "jose" to "coronilla-san-jose-hozana", "miguel" to "corona-san-miguel-raccolta"
     )
 
@@ -65,13 +65,27 @@ class ChapletShotsTest(private val identity: DesignLanguage, private val dark: B
             landscapeViewport(compose, compose.activity, w, h)
             context.getSharedPreferences("unfinished_prayer_session", 0).edit().clear().commit()
             ChapletVariablesMemory.clear()
-            ChapletLaunch.isoTodayOverride = if (scene == "catalog") 7 else null
-            compose.runOnUiThread { compose.activity.setContent { fixture!!.Content(AppDestination.ROSARY, identity, scale, dark) } }
+            ChapletLaunch.isoTodayOverride = 7
+            if (id != null) ChapletLaunch.request(id)
+            compose.runOnUiThread { compose.activity.setContent { fixture!!.Content(if (id == null) AppDestination.PRAYERS else AppDestination.ROSARY, identity, scale, dark) } }
             compose.waitForIdle()
             compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, h) }; compose.waitForIdle()
-            compose.onNodeWithTag("other_chaplets_segment").performClick(); compose.waitForIdle()
+            if (id == null) {
+                compose.onNodeWithTag("prayers_segment_chaplets").performScrollTo().performClick(); compose.waitForIdle()
+                fun reach(tag: String) { compose.onNodeWithTag("chaplet_index").performScrollToNode(hasTestTag(tag)); compose.waitForIdle() }
+                when (scene) {
+                    "purposes" -> reach("chaplet_group_today")
+                    "groups" -> reach("chaplet_card_divine-mercy")
+                    "purpose" -> { reach("chaplet_purposes"); compose.onNodeWithTag("chaplet_purpose_healing").performClick() }
+                    "info", "info2" -> {
+                        reach("chaplet_purposes"); compose.onNodeWithTag("chaplet_purpose_healing").performClick(); compose.waitForIdle()
+                        reach("chaplet_card_san-rafael-coronilla"); compose.onNodeWithTag("chaplet_card_san-rafael-coronilla").performClick(); compose.waitForIdle()
+                        if (scene == "info2") compose.onNodeWithTag("chaplet_detail_san-rafael-coronilla").performScrollToNode(hasTestTag("chaplet_detail_purpose_healing"))
+                    }
+                }
+                compose.waitForIdle()
+            }
             if (id != null) {
-                compose.onNodeWithTag("chaplet_row_$id").performScrollTo().performClick(); compose.waitForIdle()
                 if (scene == "vars") {
                     // Leave the sheet open on the questions, with a name typed and a gender picked.
                     compose.onNodeWithTag("chaplet_answer_name").performTextInput(if (lang == AppLanguage.EN) "Mary Ellen" else "María Elena")

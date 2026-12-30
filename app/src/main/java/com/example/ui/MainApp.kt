@@ -147,6 +147,9 @@ enum class AppDestination(
     LICENSES("Licencias", "Licenses", "Licenças", AppIconSlot.LICENSES, "settings_licenses"),
     BIBLE_VERSIONS("Versiones", "Versions", "Versões", AppIconSlot.BIBLE_VERSIONS, "nav_bible_versions"),
     BOOKMARKS("Mis marcadores", "My bookmarks", "Meus marcadores", AppIconSlot.BOOKMARKS, "nav_bookmarks"),
+    TUTORIAL_TEXT("Tutorial en texto", "Written tutorial", "Tutorial em texto", AppIconSlot.BEGINNER, "nav_tutorial_text"),
+    TUTORIAL_GUIDED("Tutorial interactivo", "Interactive tutorial", "Tutorial interativo", AppIconSlot.BEGINNER, "nav_tutorial_guided"),
+    TUTORIAL_VIDEO("Tutorial en video", "Video tutorial", "Tutorial em vídeo", AppIconSlot.BEGINNER, "nav_tutorial_video"),
     MORE("Explorar", "Explore", "Explorar", AppIconSlot.MORE, "nav_more");
 
     companion object {
@@ -553,6 +556,52 @@ fun MainApp(
     var showFontPicker by remember { mutableStateOf(false) }
     var showJourneyChoice by rememberSaveable { mutableStateOf(false) }
     val journey by com.example.ui.screens.rememberJourney()
+    val tutorialContext = androidx.compose.ui.platform.LocalContext.current
+    /** The tutorial's «Abrir en la app»: the screen named by the topic, pushed so that Back returns to the lesson. */
+    fun openFromTutorial(target: String) {
+        val name = target.substringBefore(':')
+        val part = target.substringAfter(':', "")
+        when (name) {
+            "ORATORY" -> com.example.ui.screens.openOratory(tutorialContext, currentLanguage)
+            "ROSARY" -> openRosary(0)
+            "CATECHISM" -> openCatechismIndex()
+            "SEARCH" -> openSearch()
+            "PRAYERS" -> {
+                pushOnSearch(AppDestination.PRAYERS)
+                prayersInitialPrayerId = null; prayersInitialNightTab = 0; prayersInitialTab = part.toIntOrNull() ?: 0
+                screenStateHolder.removeState(prayersStateKey())
+            }
+            "BIBLE" -> {
+                pushOnSearch(AppDestination.BIBLE)
+                bibleInitialBook = null; bibleInitialChapter = null; bibleInitialVerse = null
+                bibleInitialTab = when (part) { "1" -> 1; "2" -> 3; else -> 0 }
+                screenStateHolder.removeState("${AppDestination.BIBLE.name}:$bibleInitialTab:$bibleInitialBook:$bibleInitialChapter:$bibleInitialVerse:$bibleInitialLesson")
+            }
+            "MY_PATH" -> {
+                enterMyPath(MyPathSection.entries.firstOrNull { it.name == part } ?: MyPathSection.HUB)
+                clearSearchLinks()
+                stackNames = (stack + current).joinToString(",") { it.name }
+                currentName = AppDestination.MY_PATH.name
+            }
+            "PILGRIMAGE_HABITS" -> {
+                screenStateHolder.removeState(name)
+                pilgrimageInitialTab = part.toIntOrNull() ?: 0; go(AppDestination.PILGRIMAGE_HABITS)
+            }
+            // A setting opens its own sheet over the lesson.
+            "SETTINGS" -> when (part) {
+                "APPEARANCE" -> showCustomizerModal = true
+                "FONT" -> showFontPicker = true
+                "PROFILE" -> showJourneyChoice = true
+                "LANGUAGE" -> showLanguageSelector = true
+                "CALENDAR" -> showCalendarRules = true
+                "BACKUP" -> showBackup = true
+                "UPDATES" -> showAppUpdate = true
+                else -> showErrorReport = true
+            }
+            "HOME", "MORE" -> pushOnSearch(AppDestination.valueOf(name))
+            else -> openSection(AppDestination.valueOf(name))
+        }
+    }
 
     // Screens the search can open by name; the titles are the destinations' own.
     val searchSections = remember(currentLanguage) {
@@ -561,7 +610,7 @@ fun MainApp(
             AppDestination.QUESTIONS, AppDestination.SAINTS, AppDestination.STUDY_DOCTRINE, AppDestination.STUDY_MARY_JESUS,
             AppDestination.STUDY_HISTORY, AppDestination.STUDY_ORDERS, AppDestination.MY_PATH, AppDestination.HABITS_VIRTUES, AppDestination.SPIRITUAL_LIFE,
             AppDestination.CONFESSION, AppDestination.PARISHES, AppDestination.PILGRIMAGE_HABITS, AppDestination.REMINDERS,
-            AppDestination.BEGINNER
+            AppDestination.BEGINNER, AppDestination.TUTORIAL_TEXT, AppDestination.TUTORIAL_GUIDED, AppDestination.TUTORIAL_VIDEO
         ).map { SearchSection(it.name, it.title(currentLanguage)) }
     }
     val design = LocalAppDesign.current
@@ -1031,7 +1080,14 @@ fun MainApp(
                         repository = repository,
                         ttsManager = ttsManager,
                         currentLanguage = currentLanguage,
-                        initialTab = rosaryInitialTab
+                        initialTab = rosaryInitialTab,
+                        onOpenChaplets = {
+                            // Pushed, so Back returns to the prayer in progress.
+                            pushOnSearch(AppDestination.PRAYERS)
+                            prayersInitialPrayerId = null; prayersInitialNightTab = 0
+                            prayersInitialTab = com.example.ui.screens.PrayersSegment.CHAPLETS
+                            screenStateHolder.removeState(prayersStateKey())
+                        }
                     )
 
                     AppDestination.PRAYERS -> PrayersAndNovenasScreen(
@@ -1048,7 +1104,6 @@ fun MainApp(
                         onOpenNovenaRosary = { openRosary(0, preserveNovenaContext = true) },
                         onOpenNovenaChaplet = { openRosary(1, preserveNovenaContext = true) },
                         onOpenGuidedChaplet = { openRosary(1) },
-                        onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },
                         onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS, AppDestination.HOME, AppDestination.SAINTS)) ({ pop() }) else null,
                         onOpenConfession = { go(AppDestination.CONFESSION) },
@@ -1215,6 +1270,7 @@ fun MainApp(
                         currentLanguage = currentLanguage,
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
                         onOpenLicenses = { go(AppDestination.LICENSES) },
+                        onOpenTutorial = { go(it) },
                         showBeginner = journey.completed,
                         sections = moreSections(currentLanguage) { destination ->
                             if (destination == AppDestination.SEARCH) { openSearch(); return@moreSections }
@@ -1320,6 +1376,18 @@ fun MainApp(
                         currentLanguage = currentLanguage,
                         onOpenBibleCredits = { go(AppDestination.BIBLE_VERSIONS) }
                     )
+
+                    AppDestination.TUTORIAL_TEXT -> LandscapeListColumn {
+                        com.example.ui.screens.TutorialTextScreen(currentLanguage, ::openFromTutorial)
+                    }
+
+                    AppDestination.TUTORIAL_GUIDED -> LandscapeListColumn {
+                        com.example.ui.screens.TutorialGuidedScreen(currentLanguage, ::openFromTutorial)
+                    }
+
+                    AppDestination.TUTORIAL_VIDEO -> LandscapeListColumn {
+                        com.example.ui.screens.TutorialVideoScreen(currentLanguage)
+                    }
                 }
               }
               }

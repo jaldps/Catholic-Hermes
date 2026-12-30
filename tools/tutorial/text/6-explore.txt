@@ -1,0 +1,103 @@
+## explore | Explorar | Explore | Explorar
+@questions QUESTIONS
+t 101 preguntas | 101 questions | 101 perguntas
+w Respuestas a las preguntas más comunes sobre la fe católica, con sus fuentes. | Answers to the most common questions about the Catholic faith, with their sources. | Respostas às perguntas mais comuns sobre a fé católica, com as fontes.
+y Para resolver tus dudas y saber explicar lo que crees. | To settle your doubts and be able to explain what you believe. | Para resolver suas dúvidas e saber explicar aquilo em que você crê.
+s En Explorar, toca 101 preguntas. | In Explore, tap 101 Questions. | Em Explorar, toque em 101 perguntas.
+s Arriba está la pregunta del día. Los itinerarios las recorren en orden: toca uno. | At the top is the question of the day. The itineraries go through them in order: tap one. | No alto está a pergunta do dia. Os itinerários percorrem todas em ordem: toque em um.
+s Lee o escucha la respuesta. También puedes compartirla. | Read or listen to the answer. You can share it too. | Leia ou ouça a resposta. Você também pode compartilhar.
+e Un compañero pregunta por qué Dios permite el sufrimiento: es la número 1. | A colleague asks why God allows suffering: it is number 1. | Um colega pergunta por que Deus permite o sofrimento: é a número 1.
+@questions_page QUESTIONS
+t Buscar una respuesta | Search for an answer | Buscar uma resposta
+w El buscador encuentra las preguntas que hablan de un tema. | The search finds the questions about a topic. | A busca encontra as perguntas que falam de um tema.
+y Para ir directo a lo que te preguntan. | To go straight to what you are asked. | Para ir direto ao que perguntam a você.
+s Escribe una palabra y toca la pregunta que buscas. | Type a word and tap the question you want. | Escreva uma palavra e toque na pergunta que procura.
+e Escribe «santos» para saber por qué rezamos a María y a los santos. | Type “saints” to learn why we pray to Mary and the saints. | Escreva «santos» para saber por que rezamos a Maria e aos santos.
+@doctrine STUDY_DOCTRINE
+t Los Diez Mandamientos | The Ten Commandments | Os Dez Mandamentos
+w Cada mandamiento explicado: qué manda, qué prohíbe y qué dice la Biblia. | Each commandment explained: what it asks, what it forbids and what the Bible says. | Cada mandamento explicado: o que manda, o que proíbe e o que diz a Bíblia.
+y Para formar la conciencia. | To form your conscience. | Para formar a consciência.
+s En Explorar, toca Doctrina. | In Explore, tap Doctrine. | Em Explorar, toque em Doutrina.
+s Toca un mandamiento. | Tap a commandment. | Toque em um mandamento.
+s Lee la explicación y los párrafos del Catecismo. | Read the explanation and the Catechism paragraphs. | Leia a explicação e os parágrafos do Catecismo.
+e Lee el cuarto mandamiento y llama hoy a tus padres. | Read the fourth commandment and call your parents today. | Leia o quarto mandamento e ligue hoje para seus pais.
+@doctrine_more STUDY_DOCTRINE
+t Virtudes, pecado y Didaché | Virtues, sin and the Didache | Virtudes, pecado e Didaqué
+w También en Doctrina: los preceptos de la Iglesia, los vicios y sus virtudes, el pecado y un libro del siglo I. | Also in Doctrine: the precepts of the Church, the vices and their virtues, sin, and a first-century book. | Também em Doutrina: os mandamentos da Igreja, os vícios e suas virtudes, o pecado e um livro do século I.
+y Para distinguir, por ejemplo, un pecado venial de uno mortal. | To tell, for example, a venial sin from a mortal one. | Para distinguir, por exemplo, um pecado venial de um mortal.
+s En «El pecado y la confesión» están las diferencias y cómo prepararte. | The section on sin and confession gives the differences and how to prepare. | Na seção sobre pecado e confissão estão as diferenças e como se preparar.
+s Cada vicio capital aparece con la virtud que lo vence. | Each capital vice appears with the virtue that overcomes it. | Cada vício capital aparece com a virtude que o vence.
+s Al final está la Didaché. Tócala. | At the end is the Didache. Tap it. | No fim está a Didaqué. Toque nela.
+s Lee los dieciséis capítulos de esta enseñanza de los primeros cristianos. | Read the sixteen chapters of this teaching of the first Christians. | Leia os dezesseis capítulos deste ensinamento dos primeiros cristãos.
+e ¿Dudas si algo es grave? Lee «Las tres condiciones del pecado mortal». | Not sure whether something is serious? Read about the three conditions of mortal sin. | Tem dúvida se algo é grave? Leia sobre as três condições do pecado mortal.
+@saints SAINTS
+t Santos | Saints | Santos
+w El santoral del año y santos de todo el mundo, con buscador y filtros. | The saints of the year and of the whole world, with search and filters. | Os santos do ano e do mundo inteiro, com busca e filtros.
+y Para conocer a tu patrono y a quién celebramos cada día. | To know your patron and whom we celebrate each day. | Para conhecer seu padroeiro e quem celebramos a cada dia.
+s En Explorar, toca Santos. | In Explore, tap Saints. | Em Explorar, toque em Santos.
+s Busca por nombre. Sin buscar, puedes elegir el mes o los santos del mundo. | Search by name. Without searching, you can choose the month or the saints of the world. | Busque pelo nome. Sem buscar, você pode escolher o mês ou os santos do mundo.
+e Busca tu nombre y apunta el día de tu santo. | Search your name and note your patron’s feast day. | Busque seu nome e anote o dia do seu santo.
+@saint_page SAINTS
+t La vida de un santo | The life of a saint | A vida de um santo
+w Cada ficha trae su historia, su imagen y una oración. | Each page has the saint’s story, a picture and a prayer. | Cada ficha traz a história, a imagem e uma oração.
+y Para aprender de su vida y pedir su intercesión. | To learn from their life and ask their intercession. | Para aprender com sua vida e pedir sua intercessão.
+s Toca un santo de la lista. | Tap a saint in the list. | Toque em um santo da lista.
+s Escuchar lee su vida en voz alta. | Listen reads their life aloud. | Ouvir lê a vida em voz alta.
+s Rezar abre la oración. Baja para leer la historia. | Pray opens the prayer. Scroll down to read the story. | Rezar abre a oração. Desça para ler a história.
+e El 4 de octubre, escucha la vida de san Francisco de camino al trabajo. | On 4 October, listen to the life of Saint Francis on your way to work. | No dia 4 de outubro, ouça a vida de são Francisco a caminho do trabalho.
+@mary_jesus STUDY_MARY_JESUS
+t María y Jesús | Mary & Jesus | Maria e Jesus
+w Advocaciones de la Virgen y devociones a Cristo de todo el mundo. | Titles of Our Lady and devotions to Christ from all over the world. | Títulos de Nossa Senhora e devoções a Cristo do mundo inteiro.
+y Para conocer su historia, su santuario y su oración. | To know their story, their shrine and their prayer. | Para conhecer sua história, seu santuário e sua oração.
+s En Explorar, toca María y Jesús. | In Explore, tap Mary & Jesus. | Em Explorar, toque em Maria e Jesus.
+s Elige Nuestra Señora o Cristo, filtra por región y toca una. | Choose Our Lady or Christ, filter by region and tap one. | Escolha Nossa Senhora ou Cristo, filtre por região e toque em uma.
+s Mira la imagen y baja para leer la historia y rezar. | Look at the picture and scroll down to read the story and pray. | Veja a imagem e desça para ler a história e rezar.
+e Busca la patrona de tu país: en México, Nuestra Señora de Guadalupe. | Find the patroness of your country: in Mexico, Our Lady of Guadalupe. | Procure a padroeira do seu país: no Brasil, Nossa Senhora Aparecida.
+@history STUDY_HISTORY
+t Historia de la Iglesia | Church history | História da Igreja
+w Veinte siglos en una línea del tiempo, con papas, concilios, santos y cismas. | Twenty centuries on a timeline, with popes, councils, saints and schisms. | Vinte séculos em uma linha do tempo, com papas, concílios, santos e cismas.
+y Para entender de dónde viene lo que hoy vivimos. | To understand where what we live today comes from. | Para entender de onde vem o que vivemos hoje.
+s En Explorar, toca Historia. | In Explore, tap History. | Em Explorar, toque em História.
+s Toca una época. | Tap an age. | Toque em uma época.
+s Lee qué pasó y quiénes fueron sus protagonistas. | Read what happened and who its main figures were. | Leia o que aconteceu e quem foram os protagonistas.
+e ¿Cómo resistieron los primeros cristianos? Abre «La Iglesia Apostólica y las Persecuciones». | How did the first Christians hold firm? Open the first age, the Apostolic Church. | Como os primeiros cristãos resistiram? Abra a primeira época, a Igreja Apostólica.
+@orders STUDY_ORDERS
+t Órdenes y oficios | Orders & offices | Ordens e ofícios
+w Las órdenes religiosas y los oficios de la Iglesia: quién es quién y qué hace. | The religious orders and the offices of the Church: who is who and what they do. | As ordens religiosas e os ofícios da Igreja: quem é quem e o que faz.
+y Para conocer los carismas y discernir una vocación. | To know the charisms and discern a vocation. | Para conhecer os carismas e discernir uma vocação.
+s En Explorar, toca Órdenes y oficios. | In Explore, tap Orders & Offices. | Em Explorar, toque em Ordens e ofícios.
+s Toca una orden. En Oficios verás qué es un diácono, un obispo o un cardenal. | Tap an order. In Offices you will see what a deacon, a bishop or a cardinal is. | Toque em uma ordem. Em Ofícios você verá o que é um diácono, um bispo ou um cardeal.
+s Lee o escucha su historia y su misión. | Read or listen to its history and mission. | Leia ou ouça sua história e missão.
+e ¿En qué se distinguen un franciscano y un dominico? Abre las dos fichas. | How do a Franciscan and a Dominican differ? Open both pages. | Qual a diferença entre um franciscano e um dominicano? Abra as duas fichas.
+@parishes PARISHES
+t Parroquias cerca de ti | Parishes near you | Paróquias perto de você
+w Un buscador de iglesias católicas con sus horarios, cuando están disponibles. | A finder of Catholic churches with their times, when available. | Um buscador de igrejas católicas com os horários, quando disponíveis.
+y Para encontrar Misa, confesión o adoración también cuando viajas. | To find Mass, confession or adoration, also when you travel. | Para encontrar Missa, confissão ou adoração também quando viaja.
+s En Explorar, toca Parroquias. | In Explore, tap Parishes. | Em Explorar, toque em Paróquias.
+s Escribe la ciudad y toca Buscar parroquias. | Type the city and tap Find parishes. | Escreva a cidade e toque em Buscar paróquias.
+s Filtra por Misa hoy, confesiones o adoración. | Filter by Mass today, confession or adoration. | Filtre por Missa hoje, confissões ou adoração.
+s Parroquias cerca de mí usa tu ubicación, solo si das permiso. | Parishes near me uses your location, only if you allow it. | Paróquias perto de mim usa sua localização, só se você permitir.
+e De viaje en Sevilla, escribe la ciudad y busca la Misa del domingo. Confirma siempre el horario. | Travelling in Dublin, type the city and look for Sunday Mass. Always confirm the time. | Em viagem a Lisboa, escreva a cidade e procure a Missa do domingo. Confirme sempre o horário.
+@calendar PILGRIMAGE_HABITS:0
+t Calendario litúrgico | Liturgical calendar | Calendário litúrgico
+w El día de hoy, las próximas celebraciones y cualquier fecha que elijas. | Today, the coming celebrations and any date you choose. | O dia de hoje, as próximas celebrações e qualquer data que você escolher.
+y Para saber qué celebra la Iglesia, su color y sus lecturas. | To know what the Church celebrates, its colour and its readings. | Para saber o que a Igreja celebra, a cor e as leituras.
+s En Explorar, toca Calendario y santuarios. | In Explore, tap Calendar & Shrines. | Em Explorar, toque em Calendário e santuários.
+s Elegir fecha te lleva a cualquier día. | Choose a date takes you to any day. | Escolher data leva você a qualquer dia.
+s Toca una celebración próxima para ver sus detalles. | Tap a coming celebration to see its details. | Toque em uma celebração próxima para ver os detalhes.
+e Mira en qué día cae la próxima Pascua y organiza la Semana Santa. | See which day next Easter falls on and plan Holy Week. | Veja em que dia cai a próxima Páscoa e organize a Semana Santa.
+@shrines PILGRIMAGE_HABITS:1
+t Santuarios | Shrines | Santuários
+w Los grandes lugares de peregrinación, con su historia y sus reliquias. | The great places of pilgrimage, with their history and relics. | Os grandes lugares de peregrinação, com sua história e suas relíquias.
+y Para preparar una peregrinación o hacerla con el corazón desde casa. | To prepare a pilgrimage, or make one in your heart from home. | Para preparar uma peregrinação ou fazê-la com o coração desde casa.
+s Toca Santuarios. | Tap Shrines. | Toque em Santuários.
+s Elige uno. | Choose one. | Escolha um.
+s Lee su historia y qué hacer allí. Más abajo puedes abrirlo en el mapa. | Read its history and what to do there. Further down you can open it on the map. | Leia a história e o que fazer lá. Mais abaixo você pode abrir no mapa.
+e Vas a Fátima en mayo: lee antes la historia de los tres pastorcitos. | You are going to Fátima in May: first read the story of the three little shepherds. | Você vai a Fátima em maio: leia antes a história dos três pastorinhos.
+@news CHURCHES_NEWS
+t Noticias | News | Notícias
+w Las últimas noticias de Vatican News. | The latest from Vatican News. | As últimas do Vatican News.
+y Para seguir al Papa y rezar por lo que pasa en el mundo. | To follow the Pope and pray for what happens in the world. | Para acompanhar o Papa e rezar pelo que acontece no mundo.
+s En Explorar, toca Noticias. | In Explore, tap News. | Em Explorar, toque em Notícias.
+s Toca una noticia para leerla. Necesitas conexión. | Tap a story to read it. You need a connection. | Toque em uma notícia para ler. Você precisa de conexão.
+e Lee un titular y reza un Ave María por las personas de las que habla. | Read a headline and pray a Hail Mary for the people it speaks of. | Leia uma manchete e reze uma Ave-Maria pelas pessoas de quem ela fala.

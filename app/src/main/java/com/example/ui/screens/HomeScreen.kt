@@ -618,7 +618,7 @@ fun HomeScreen(
 
         item(key = "today_continue_rosary") {
             val session = remember(now) { RosarySessionStore.load(context) }
-            if (session != null && (session.rosaryStep > 0 || session.mercyStep > 0)) {
+            if (session != null && (session.rosaryStep > 0 || session.mercyStep > 0 || (session.devotion == Devotion.OTHER && session.chapletStep > 0))) {
                 AppListGroup {
                     AppListRow(strings("Continuar mi oración", "Continue my prayer", "Continuar minha oração"), strings("Tu lugar en el Rosario o la Coronilla está guardado", "Your place in the Rosary or Chaplet is saved", "Seu lugar no Terço ou na Coroa está salvo"), onClick = when (session.devotion) { Devotion.MERCY -> onNavigateToChaplet; Devotion.OTHER -> onNavigateToOtherChaplet; else -> onNavigateToRosary }, modifier = Modifier.testTag("today_continue_prayer"))
                 }

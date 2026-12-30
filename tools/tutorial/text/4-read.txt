@@ -1,0 +1,135 @@
+## read | Leer | Read | Ler
+@bible BIBLE:0
+t Leer la Biblia | Read the Bible | Ler a Bíblia
+w La Biblia católica completa, con sus 73 libros, para leer o escuchar sin conexión. | The complete Catholic Bible, all 73 books, to read or listen to offline. | A Bíblia católica completa, com seus 73 livros, para ler ou ouvir sem conexão.
+y Para leer la Palabra de Dios cada día donde la dejaste. | To read the Word of God each day from where you left off. | Para ler a Palavra de Deus todo dia de onde você parou.
+s En Leer, la primera tarjeta continúa tu lectura. Tócala. | In Read, the first card continues your reading. Tap it. | Em Ler, o primeiro cartão continua sua leitura. Toque nele.
+s ▶ lee el capítulo en voz alta. | ▶ reads the chapter aloud. | ▶ lê o capítulo em voz alta.
+s Las flechas cambian de capítulo. Toca el nombre para elegir otro. | The arrows change chapter. Tap the name to choose another. | As setas mudam de capítulo. Toque no nome para escolher outro.
+s Toca un número, o Libros para cambiar de libro. | Tap a number, or Books to change book. | Toque em um número, ou em Livros para mudar de livro.
+e ¿Nunca has leído la Biblia? Empieza por el Evangelio de San Juan, un capítulo al día. | Never read the Bible? Start with the Gospel of John, one chapter a day. | Nunca leu a Bíblia? Comece pelo Evangelho de São João, um capítulo por dia.
+@bible_search BIBLE:0
+t Buscar en la Biblia | Search the Bible | Buscar na Bíblia
+w Encuentra libros y versículos por las palabras que recuerdas. | Finds books and verses by the words you remember. | Encontra livros e versículos pelas palavras de que você se lembra.
+y Para localizar esa frase que oíste en Misa. | To find that phrase you heard at Mass. | Para achar aquela frase que você ouviu na Missa.
+s Escribe unas palabras. «Todos los libros» limita la búsqueda. Toca un resultado. | Type a few words. “All books” narrows the search. Tap a result. | Escreva algumas palavras. «Todos os livros» limita a busca. Toque em um resultado.
+s El capítulo se abre con el versículo resaltado. | The chapter opens with the verse highlighted. | O capítulo abre com o versículo destacado.
+e Escribe «se hizo carne» y llegas a Juan 1,14. | Type “made flesh” and you reach John 1:14. | Escreva «se fez carne» e você chega a João 1,14.
+@bible_text BIBLE:0
+t La letra del lector | The reader’s text | A letra do leitor
+w Cambia el tamaño, el tipo de letra y el espacio entre líneas de la Biblia. | Changes the size, the typeface and the line spacing of the Bible. | Muda o tamanho, o tipo de letra e o espaço entre linhas da Bíblia.
+y Para leer cómodo, de día, de noche o sin gafas. | To read comfortably, by day, by night or without glasses. | Para ler com conforto, de dia, à noite ou sem óculos.
+s En un capítulo, toca Aa. | In a chapter, tap Aa. | Em um capítulo, toque em Aa.
+s Ajusta el tamaño, la letra y el interlineado: compacto, normal o amplio. | Set the size, the typeface and the line spacing: compact, normal or relaxed. | Ajuste o tamanho, a letra e o entrelinhas: compacto, normal ou amplo.
+e Para leer en la cama, sube el tamaño dos puntos y elige el interlineado amplio. | To read in bed, raise the size two steps and choose relaxed spacing. | Para ler na cama, aumente o tamanho dois pontos e escolha o entrelinhas amplo.
+@verse BIBLE:0
+t Un versículo a fondo | A verse in depth | Um versículo a fundo
+w Toca cualquier versículo para copiarlo, compartirlo, escucharlo y ver qué otros pasajes se relacionan con él. | Tap any verse to copy it, share it, listen to it and see which other passages relate to it. | Toque em qualquer versículo para copiar, compartilhar, ouvir e ver que outras passagens se relacionam com ele.
+y Para entender la Escritura con la Escritura. | To understand Scripture through Scripture. | Para entender a Escritura com a Escritura.
+s En un capítulo, toca un versículo. | In a chapter, tap a verse. | Em um capítulo, toque em um versículo.
+s Arriba puedes copiarlo, compartirlo o escucharlo. | At the top you can copy, share or listen to it. | No alto você pode copiar, compartilhar ou ouvir.
+s Los arcos muestran sus referencias cruzadas. Toca una para leerla. Con el teléfono en horizontal, se ven junto al capítulo. | The arcs show its cross-references. Tap one to read it. With the phone on its side, they appear beside the chapter. | Os arcos mostram as referências cruzadas. Toque em uma para ler. Com o celular na horizontal, aparecem ao lado do capítulo.
+e En Juan 1,3, «todo fue hecho por Él», una referencia te lleva a Colosenses 1,16. | In John 1:3, “all things were made by him”, one reference takes you to Colossians 1:16. | Em João 1,3, «todas as coisas foram feitas por ele», uma referência leva você a Colossenses 1,16.
+@bible_versions BIBLE_VERSIONS
+t Versiones de la Biblia | Bible versions | Versões da Bíblia
+w Diez Biblias católicas en español, inglés, portugués y latín, incluidas en la app. | Ten Catholic Bibles in Spanish, English, Portuguese and Latin, included in the app. | Dez Bíblias católicas em espanhol, inglês, português e latim, incluídas no app.
+y Para leer en la traducción que prefieres o comparar dos. | To read in the translation you prefer, or compare two. | Para ler na tradução que você prefere ou comparar duas.
+s En Leer, toca el icono de traducción, arriba. | In Read, tap the translation icon at the top. | Em Ler, toque no ícone de tradução, no alto.
+s Toca la versión que quieras usar. | Tap the version you want to use. | Toque na versão que você quer usar.
+e ¿Un versículo no se entiende? Cambia de versión y vuelve a leerlo. | Is a verse hard to follow? Change version and read it again. | Um versículo ficou difícil? Mude de versão e leia de novo.
+@bookmarks BOOKMARKS
+t Mis marcadores | My bookmarks | Meus marcadores
+w Las páginas que guardas de la Biblia, el Catecismo y las oraciones, juntas. | The pages you save from the Bible, the Catechism and the prayers, all together. | As páginas que você guarda da Bíblia, do Catecismo e das orações, juntas.
+y Para volver a lo que te ayudó. | To return to what helped you. | Para voltar ao que ajudou você.
+s En la barra de lectura, toca el marcador. | In the reading bar, tap the bookmark. | Na barra de leitura, toque no marcador.
+s Un aviso confirma que se guardó. Toca Ver. | A notice confirms it was saved. Tap View. | Um aviso confirma que foi guardado. Toque em Ver.
+s Aquí están todos. Toca uno para abrirlo o la papelera para quitarlo. | Here they all are. Tap one to open it, or the bin to remove it. | Aqui estão todos. Toque em um para abrir ou na lixeira para retirar.
+e Marca el Salmo 23 y ábrelo desde Mi camino › Mis marcadores cuando te falte paz. | Bookmark Psalm 23 and open it from My path › My bookmarks when you need peace. | Marque o Salmo 23 e abra em Meu caminho › Meus marcadores quando faltar paz.
+@mass BIBLE:1
+t La Misa del día | Today’s Mass | A Missa do dia
+w Las lecturas de la Misa de hoy, con salmo y Evangelio. El sábado y las vísperas de fiesta de precepto, también las del día siguiente. | The readings of today’s Mass, with psalm and Gospel. On Saturdays and the eve of a holy day, the next day’s too. | As leituras da Missa de hoje, com salmo e Evangelho. No sábado e na véspera de festa de preceito, também as do dia seguinte.
+y Para preparar la Misa o unirte a ella cuando no puedes ir. | To prepare for Mass, or join in when you cannot go. | Para preparar a Missa ou unir-se a ela quando não puder ir.
+s En Leer, toca Misa. | In Read, tap Mass. | Em Ler, toque em Missa.
+s Toca Fuente para elegir de dónde vienen las lecturas. | Tap Source to choose where the readings come from. | Toque em Fonte para escolher de onde vêm as leituras.
+s Abajo pasas de una lectura a otra, y ▶ las lee en voz alta. | At the bottom you move between the readings, and ▶ reads them aloud. | Embaixo você passa de uma leitura a outra, e ▶ lê em voz alta.
+e El sábado por la noche, toca «Ver lecturas del domingo» y lee el Evangelio en familia. | On Saturday night, tap “See Sunday’s readings” and read the Gospel as a family. | No sábado à noite, toque em «Ver leituras do domingo» e leia o Evangelho em família.
+@mass_guide BIBLE:1
+t Cómo seguir la Misa | How to follow Mass | Como acompanhar a Missa
+w Una guía que explica cada momento de la Misa y te acompaña paso a paso. | A guide that explains each moment of the Mass and goes with you step by step. | Um guia que explica cada momento da Missa e acompanha você passo a passo.
+y Para quien va por primera vez o quiere entender mejor lo que se celebra. | For anyone going for the first time, or wanting to understand better what is celebrated. | Para quem vai pela primeira vez ou quer entender melhor o que se celebra.
+s En Misa, toca Cómo seguir la Misa. | In Mass, tap How to follow Mass. | Em Missa, toque em Como acompanhar a Missa.
+s Lee el resumen y toca Seguir paso a paso. | Read the overview and tap Follow step by step. | Leia o resumo e toque em Acompanhar passo a passo.
+s Con las flechas pasas de un momento a otro. | The arrows take you from one moment to the next. | Com as setas você passa de um momento a outro.
+s ¿La Misa ya empezó? Toca Índice y elige por dónde va. | Has Mass already begun? Tap Contents and choose where it is. | A Missa já começou? Toque em Índice e escolha onde está.
+e Llegas durante el salmo: Índice › Liturgia de la Palabra, y sigues desde ahí. | You arrive during the psalm: Contents › Liturgy of the Word, and carry on from there. | Você chega durante o salmo: Índice › Liturgia da Palavra, e segue dali.
+@study BIBLE:2
+t Cursos bíblicos | Bible courses | Cursos bíblicos
+w Ocho cursos con lecciones cortas: parábolas, sacramentos, salmos, san Pablo… | Eight courses of short lessons: parables, sacraments, psalms, Saint Paul… | Oito cursos com lições curtas: parábolas, sacramentos, salmos, são Paulo…
+y Para estudiar la fe con orden, a tu ritmo. | To study the faith in order, at your own pace. | Para estudar a fé com ordem, no seu ritmo.
+s En Leer, toca Estudio. | In Read, tap Study. | Em Ler, toque em Estudo.
+s Toca el curso para cambiarlo. | Tap the course to change it. | Toque no curso para mudar.
+s Elige uno. Cada uno dice cuántas lecciones llevas. | Choose one. Each shows how many lessons you have done. | Escolha um. Cada um mostra quantas lições você já fez.
+s Toca Empezar el itinerario; la próxima vez continuará donde lo dejaste. | Tap Begin the course; next time it carries on where you left off. | Toque em Começar o itinerário; da próxima vez ele continua de onde parou.
+s Se abre la lección, con su lectura y sus pasos. | The lesson opens, with its reading and its steps. | A lição se abre, com a leitura e os passos.
+e Una parábola por semana: el curso de las parábolas dura mes y medio. | One parable a week: the parables course lasts a month and a half. | Uma parábola por semana: o curso das parábolas dura um mês e meio.
+@lesson BIBLE:2
+t Hacer una lección | Do a lesson | Fazer uma lição
+w Cada lección sigue la lectio divina: leer, meditar, orar, contemplar y actuar. | Each lesson follows lectio divina: read, reflect, pray, contemplate and act. | Cada lição segue a lectio divina: ler, meditar, orar, contemplar e agir.
+y Para que el estudio llegue a la vida. | So that study reaches your life. | Para que o estudo chegue à vida.
+s Contenido de la lección salta a cualquier parte. | Lesson contents jumps to any part. | Conteúdo da lição salta para qualquer parte.
+s Escuchar lee el pasaje. Referencias muestra textos relacionados. | Listen reads the passage. Cross-references shows related texts. | Ouvir lê a passagem. Referências mostra textos relacionados.
+s Escribe tu nota y toca Guardar y completar lección. | Write your note and tap Save & complete lesson. | Escreva sua nota e toque em Guardar e concluir a lição.
+e Anota un propósito pequeño, como «leer cada noche un salmo». | Note a small resolution, such as “read a psalm every night”. | Anote um propósito pequeno, como «ler um salmo toda noite».
+@paths BIBLE:2
+t Itinerarios de fe | Paths of faith | Caminhos da fé
+w Preguntas y lecturas ordenadas según los cuatro pilares: Credo, Sacramentos, Vida en Cristo y Oración. | Questions and readings ordered by the four pillars: Creed, Sacraments, Life in Christ and Prayer. | Perguntas e leituras ordenadas pelos quatro pilares: Credo, Sacramentos, Vida em Cristo e Oração.
+y Para repasar lo esencial de la fe. | To go over the essentials of the faith. | Para rever o essencial da fé.
+s En Estudio, toca Itinerarios de fe. | In Study, tap Paths of faith. | Em Estudo, toque em Caminhos da fé.
+s Elige un pilar. | Choose a pillar. | Escolha um pilar.
+s Toca una pregunta para leer la respuesta y sus fuentes. | Tap a question to read the answer and its sources. | Toque em uma pergunta para ler a resposta e as fontes.
+e Preparas la catequesis de hoy: Credo › ¿Quién es Jesús? | You are preparing today’s catechism class: Creed › Who is Jesus? | Você prepara a catequese de hoje: Credo › Quem é Jesus?
+@topics BIBLE:2
+t Temas de la Biblia | Bible topics | Temas da Bíblia
+w Pasajes elegidos sobre la oración, la fe, el perdón, el miedo y muchos temas más. | Chosen passages on prayer, faith, forgiveness, fear and many other topics. | Passagens escolhidas sobre a oração, a fé, o perdão, o medo e muitos outros temas.
+y Para encontrar qué dice la Biblia sobre lo que vives. | To find what the Bible says about what you are living. | Para encontrar o que a Bíblia diz sobre o que você vive.
+s En Estudio, toca Temas de la Biblia. | In Study, tap Bible topics. | Em Estudo, toque em Temas da Bíblia.
+s Elige un tema. El número dice cuántos pasajes tiene. | Choose a topic. The number says how many passages it has. | Escolha um tema. O número diz quantas passagens tem.
+s Léelos aquí mismo. Arriba filtras por Antiguo o Nuevo Testamento. | Read them right here. At the top you filter by Old or New Testament. | Leia aqui mesmo. No alto você filtra por Antigo ou Novo Testamento.
+e No puedes dormir por una preocupación: «La confianza ante el miedo». | A worry keeps you awake: “Trust in the face of fear”. | Uma preocupação tira o seu sono: «A confiança diante do medo».
+@paintings BIBLE:2
+t Mirar para rezar | Look and pray | Olhar para rezar
+w Veinte cuadros de los misterios del Rosario, explicados detalle a detalle. | Twenty paintings of the mysteries of the Rosary, explained detail by detail. | Vinte quadros dos mistérios do Terço, explicados detalhe por detalhe.
+y Para rezar con los ojos. | To pray with your eyes. | Para rezar com os olhos.
+s En Estudio, toca Mirar para rezar. | In Study, tap Look and pray. | Em Estudo, toque em Olhar para rezar.
+s Elige un cuadro. | Choose a painting. | Escolha um quadro.
+s Mira el cuadro entero. Luego toca 1, 2 y 3 para acercarte. | Look at the whole painting. Then tap 1, 2 and 3 to come closer. | Olhe o quadro inteiro. Depois toque em 1, 2 e 3 para se aproximar.
+s Cada detalle trae una pregunta y un versículo. | Each detail brings a question and a verse. | Cada detalhe traz uma pergunta e um versículo.
+e En la Visitación, mira las manos de María e Isabel y piensa a quién podrías visitar. | In the Visitation, look at the hands of Mary and Elizabeth and think whom you could visit. | Na Visitação, olhe as mãos de Maria e Isabel e pense em quem você poderia visitar.
+@atlas BIBLE:2
+t Atlas bíblico | Bible atlas | Atlas bíblico
+w Un mapa con los lugares de los Evangelios y los viajes de san Pablo. | A map with the places of the Gospels and the journeys of Saint Paul. | Um mapa com os lugares dos Evangelhos e as viagens de são Paulo.
+y Para situar lo que lees. | To picture where it happened. | Para situar o que você lê.
+s En Estudio, toca Atlas bíblico. | In Study, tap Bible atlas. | Em Estudo, toque em Atlas bíblico.
+s Elige Evangelios, Viajes de Pablo o Todos. | Choose Gospels, Paul’s journeys or All. | Escolha Evangelhos, Viagens de Paulo ou Todos.
+s Las flechas siguen el viaje, escala a escala. | The arrows follow the journey, stop by stop. | As setas seguem a viagem, escala por escala.
+s Leer el pasaje abre el texto en la Biblia. + y − acercan o alejan el mapa. | Read the passage opens the text in the Bible. + and − zoom the map. | Ler a passagem abre o texto na Bíblia. + e − aproximam ou afastam o mapa.
+e Lee Hechos 13 y sigue en el mapa el primer viaje, de Antioquía a Chipre. | Read Acts 13 and follow the first journey on the map, from Antioch to Cyprus. | Leia Atos 13 e siga no mapa a primeira viagem, de Antioquia a Chipre.
+@plans PLANS
+t Planes de lectura | Reading plans | Planos de leitura
+w La Biblia en un año o el Catecismo en un año, repartidos por días. | The Bible in a year or the Catechism in a year, divided into days. | A Bíblia em um ano ou o Catecismo em um ano, divididos por dias.
+y Para leerlos enteros sin agobiarte. | To read them whole without feeling overwhelmed. | Para ler por inteiro sem se sobrecarregar.
+s En Explorar, toca Planes de lectura y elige uno. | In Explore, tap Reading plans and choose one. | Em Explorar, toque em Planos de leitura e escolha um.
+s Toca Empezar hoy. | Tap Start today. | Toque em Começar hoje.
+s Toca cada lectura para abrirla. | Tap each reading to open it. | Toque em cada leitura para abrir.
+s Al acabar, toca Marcar como leído. | When you finish, tap Mark as read. | Ao terminar, toque em Marcar como lido.
+s El contador sube. Mañana verás el día siguiente. | The counter goes up. Tomorrow you will see the next day. | O contador sobe. Amanhã você verá o dia seguinte.
+e Día 1 de la Biblia en un año: Génesis 1 y 2, Mateo 1 y el Salmo 1. | Day 1 of the Bible in a year: Genesis 1 and 2, Matthew 1 and Psalm 1. | Dia 1 da Bíblia em um ano: Gênesis 1 e 2, Mateus 1 e o Salmo 1.
+@catechism CATECHISM
+t Catecismo | Catechism | Catecismo
+w El Catecismo de la Iglesia Católica completo, con sus cuatro partes. | The complete Catechism of the Catholic Church, in its four parts. | O Catecismo da Igreja Católica completo, com suas quatro partes.
+y Para saber qué enseña la Iglesia y citarlo bien. | To know what the Church teaches and quote it correctly. | Para saber o que a Igreja ensina e citar corretamente.
+s En Explorar, toca Catecismo. Abre una parte para ver sus capítulos. | In Explore, tap Catechism. Open a part to see its chapters. | Em Explorar, toque em Catecismo. Abra uma parte para ver os capítulos.
+s Si ya sabes el número, toca Ir al número. | If you already know the number, tap Go to paragraph. | Se já souber o número, toque em Ir ao número.
+s Escríbelo y toca Leer. | Type it and tap Read. | Escreva e toque em Ler.
+s Si no sabes el número, escribe un tema en Buscar en el índice y toca un resultado. | If you do not know the number, type a topic in Search the index and tap a result. | Se não souber o número, escreva um tema em Pesquisar no índice e toque em um resultado.
+e En una homilía citan el 1324: escríbelo y lee por qué la Eucaristía es «fuente y culmen». | A homily quotes 1324: type it and read why the Eucharist is “source and summit”. | Numa homilia citam o 1324: escreva e leia por que a Eucaristia é «fonte e ápice».

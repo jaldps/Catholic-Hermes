@@ -155,6 +155,9 @@ import com.example.data.models.PrayerCategory
 import com.example.data.models.VaticanPrayer
 import com.example.data.prefs.UserPreferences
 import com.example.data.repository.CatholicDataRepository
+import com.example.data.repository.ChapletCatalog
+import com.example.data.repository.ChapletGroup
+import com.example.data.repository.ChapletPurpose
 import com.example.data.repository.PrayerDetailsCatalog
 import com.example.data.repository.LatinPrayers
 import com.example.data.repository.OccasionGroup
@@ -279,16 +282,19 @@ private sealed interface PrayersRoute {
     data object NovenaIndex : PrayersRoute
     data class NovenaOverview(val id: String) : PrayersRoute
     data class NovenaDay(val id: String, val day: Int) : PrayersRoute
+    data object ChapletIndex : PrayersRoute
+    data class ChapletOverview(val id: String) : PrayersRoute
     data object Morning : PrayersRoute
     data object Night : PrayersRoute
 }
 
-/** The four segments of Orar, in order. */
+/** The five segments of Orar, in order. */
 internal object PrayersSegment {
     const val PRAYERS = 0
     const val NOVENAS = 1
-    const val MORNING = 2
-    const val NIGHT = 3
+    const val CHAPLETS = 2
+    const val MORNING = 3
+    const val NIGHT = 4
 }
 
 /**
@@ -305,16 +311,14 @@ fun PrayersAndNovenasScreen(
     initialPrayerId: String? = null,
     /** Opens this novena's overview on arrival (the global search); an unknown id is ignored. */
     initialNovenaId: String? = null,
-    /** Segment opened on arrival ([PrayersSegment]: 0 = Prayers, 1 = Novenas, 2 = Morning, 3 = Night). */
+    /** Segment opened on arrival ([PrayersSegment]: 0 = Prayers, 1 = Novenas, 2 = Chaplets, 3 = Morning, 4 = Night). */
     initialTab: Int = 0,
     /** Night office opened on arrival when [initialTab] is [PrayersSegment.NIGHT]. */
     initialNightOfficeTab: Int = 0,
     onOpenRosary: () -> Unit = {},
     /** Opens the guided Divine Mercy chaplet. */
     onOpenGuidedChaplet: () -> Unit = {},
-    /** Opens the Rosary screen on «Otras coronillas» (its catalogue). */
-    onOpenOtherChaplets: () -> Unit = {},
-    /** Opens one chaplet of the catalogue by id (the St Michael row). */
+    /** Opens the guided reader on one chaplet of the catalogue. */
     onOpenChapletById: (String) -> Unit = {},
     /** Optional day when a saved reading location opens this novena. */
     initialNovenaDay: Int? = null,
@@ -368,6 +372,13 @@ fun PrayersAndNovenasScreen(
     var novenaKind by rememberSaveable { mutableStateOf(NovenaKind.ALL.name) }
     var selectedNovenaTag by rememberSaveable { mutableStateOf<String?>(null) }
     var novenaOrigin by rememberSaveable { mutableStateOf(NovenaOrigin.ALL.name) }
+
+    // ---- Chaplets segment
+    var chapletId by rememberSaveable { mutableStateOf<String?>(null) }
+    var chapletSearchQuery by rememberSaveable { mutableStateOf("") }
+    var chapletSearchOpen by rememberSaveable { mutableStateOf(false) }
+    var chapletGroup by rememberSaveable { mutableStateOf<String?>(null) }
+    var chapletPurpose by rememberSaveable { mutableStateOf<String?>(null) }
 
     // ---- Night segment: a deep link opens its office's reader directly.
     var nightOffice by rememberSaveable {
@@ -454,6 +465,8 @@ fun PrayersAndNovenasScreen(
                 else -> PrayersRoute.NovenaOverview(id)
             }
         }
+        PrayersSegment.CHAPLETS -> chapletId?.takeIf { ChapletCatalog.default.get(it) != null }
+            ?.let { PrayersRoute.ChapletOverview(it) } ?: PrayersRoute.ChapletIndex
         // Laudes opens from the Morning segment, and back returns there.
         PrayersSegment.MORNING -> morningPrayerId?.takeIf { id -> repository.vaticanPrayers.any { it.id == id } }
             ?.let { PrayersRoute.Prayer(it, fromMorning = true) } ?: PrayersRoute.Morning
@@ -472,8 +485,12 @@ fun PrayersAndNovenasScreen(
                 height = 260.dp,
                 titleTag = "prayers_title"
             ) {
-                if (selectedTab == PrayersSegment.PRAYERS || selectedTab == PrayersSegment.NOVENAS) {
-                    val open = if (selectedTab == 0) prayerSearchOpen else novenaSearchOpen
+                if (selectedTab in PrayersSegment.PRAYERS..PrayersSegment.CHAPLETS) {
+                    val open = when (selectedTab) {
+                        PrayersSegment.PRAYERS -> prayerSearchOpen
+                        PrayersSegment.NOVENAS -> novenaSearchOpen
+                        else -> chapletSearchOpen
+                    }
                     AppGlassIconButton(
                         icon = Icons.Outlined.Search,
                         contentDescription = currentLanguage.pick("Buscar", "Search", "Buscar"),
@@ -481,6 +498,9 @@ fun PrayersAndNovenasScreen(
                             if (selectedTab == 0) {
                                 prayerSearchOpen = !open
                                 if (open) prayerSearchQuery = ""
+                            } else if (selectedTab == PrayersSegment.CHAPLETS) {
+                                chapletSearchOpen = !open
+                                if (open) chapletSearchQuery = ""
                             } else {
                                 novenaSearchOpen = !open
                                 if (open) novenaSearchQuery = ""
@@ -497,17 +517,20 @@ fun PrayersAndNovenasScreen(
                 options = listOf(
                     currentLanguage.pick("Oraciones", "Prayers", "Orações"),
                     currentLanguage.pick("Novenas", "Novenas", "Novenas"),
+                    currentLanguage.pick("Coronillas", "Chaplets", "Terços"),
                     currentLanguage.pick("Mañana", "Morning", "Manhã"),
                     currentLanguage.pick("Noche", "Night", "Noite")
                 ),
                 selectedIndex = selectedTab,
                 onSelect = { selectedTab = it },
                 modifier = Modifier.testTag("prayers_segments"),
-                optionTags = listOf("prayers_segment_prayers", "prayers_segment_novenas", "prayers_segment_morning", "prayers_segment_night"),
-                // Owner, 4-dic: where the four full words cannot share the bar, clear shorter words, never a scroll.
+                optionTags = listOf("prayers_segment_prayers", "prayers_segment_novenas", "prayers_segment_chaplets",
+                    "prayers_segment_morning", "prayers_segment_night"),
+                // Owner, 4-dic: where the five full words cannot share the bar, clear shorter words, never a scroll.
                 compactOptions = listOf(
                     currentLanguage.pick("Oración", "Prayers", "Orações"),
                     currentLanguage.pick("Novenas", "Novenas", "Novenas"),
+                    currentLanguage.pick("Coronillas", "Chaplets", "Terços"),
                     currentLanguage.pick("Mañana", "Morning", "Manhã"),
                     currentLanguage.pick("Noche", "Night", "Noite")
                 )
@@ -532,6 +555,17 @@ fun PrayersAndNovenasScreen(
                     onValueChange = { novenaSearchQuery = it },
                     placeholder = currentLanguage.pick("Buscar novena", "Search novenas", "Buscar novena"),
                     tag = "novena_search_input"
+                )
+            }
+        }
+        if (selectedTab == PrayersSegment.CHAPLETS && (chapletSearchOpen || chapletSearchQuery.isNotEmpty())) {
+            item(key = "chaplet_search") {
+                Spacer(Modifier.height(LocalAppDesign.current.spacing.cardGap))
+                AppSearchBar(
+                    value = chapletSearchQuery,
+                    onValueChange = { chapletSearchQuery = it },
+                    placeholder = currentLanguage.pick("Buscar coronilla", "Search chaplets", "Buscar terço"),
+                    tag = "chaplet_search_input"
                 )
             }
         }
@@ -560,14 +594,7 @@ fun PrayersAndNovenasScreen(
                 )
             }
             Spacer(Modifier.height(spacing.cardGap))
-            com.example.ui.design.AppListGroup(Modifier.testTag("pray_other_chaplets")) {
-                com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Otras coronillas", "Other chaplets", "Outros terços"),
-                    subtitle = currentLanguage.pick("Con hilo de cuentas, voces y guía paso a paso", "With a string of beads, voices and a step-by-step guide", "Com fio de contas, vozes e guia passo a passo"),
-                    leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.ROSARY).first,
-                    onClick = onOpenOtherChaplets,
-                    modifier = Modifier.testTag("nav_other_chaplets")
-                )
+            com.example.ui.design.AppListGroup {
                 Column(Modifier.testTag("pray_beginner_start")) {
                     com.example.ui.design.AppListRow(
                         currentLanguage.pick("Ayúdame a orar", "Help me pray", "Ajude-me a rezar"),
@@ -679,7 +706,12 @@ fun PrayersAndNovenasScreen(
                     )
                 }
 
-                PrayersRoute.NovenaIndex -> NovenaIndexView(
+                PrayersRoute.NovenaIndex -> {
+                    AppBackHandler(enabled = novenaKind != NovenaKind.ALL.name || selectedNovenaTag != null || novenaOrigin != NovenaOrigin.ALL.name || novenaSearchOpen || novenaSearchQuery.isNotEmpty()) {
+                        novenaKind = NovenaKind.ALL.name; selectedNovenaTag = null; novenaOrigin = NovenaOrigin.ALL.name
+                        novenaSearchOpen = false; novenaSearchQuery = ""
+                    }
+                    NovenaIndexView(
                     header = header,
                     novenas = novenas,
                     currentLanguage = currentLanguage,
@@ -702,6 +734,7 @@ fun PrayersAndNovenasScreen(
                     hasError = catalogError,
                     onRetry = repository::reloadNovenas
                 )
+                }
 
                 is PrayersRoute.NovenaOverview -> {
                     AppBackHandler { if (onExitContext != null && novenaId == initialNovenaId && consumedNovenaLink == novenaLink) onExitContext() else novenaId = null }
@@ -741,6 +774,38 @@ fun PrayersAndNovenasScreen(
                         onOpenRosary = onOpenNovenaRosary
                     )
                     }
+                }
+
+                PrayersRoute.ChapletIndex -> {
+                    // Back undoes a choice or a search before it leaves the section.
+                    AppBackHandler(enabled = chapletPurpose != null || chapletGroup != null || chapletSearchOpen || chapletSearchQuery.isNotEmpty()) {
+                        chapletPurpose = null; chapletGroup = null; chapletSearchOpen = false; chapletSearchQuery = ""
+                    }
+                    ChapletIndexView(
+                    header = header,
+                    currentLanguage = currentLanguage,
+                    searchQuery = chapletSearchQuery,
+                    onSearchQueryChange = { chapletSearchQuery = it },
+                    group = ChapletGroup.parse(chapletGroup),
+                    onGroup = { chapletGroup = it?.key },
+                    purpose = ChapletPurpose.parse(chapletPurpose),
+                    onPurpose = { chapletPurpose = it?.key },
+                    onOpenChaplet = { chapletId = it.id },
+                    onOpenDivineMercy = onOpenGuidedChaplet,
+                    bottomPadding = bottomPadding
+                )
+                }
+
+                is PrayersRoute.ChapletOverview -> {
+                    AppBackHandler { chapletId = null }
+                    ChapletOverviewView(
+                        chaplet = ChapletCatalog.default.get(r.id)!!,
+                        repository = repository,
+                        currentLanguage = currentLanguage,
+                        onPray = { onOpenChapletById(r.id) },
+                        onOpenPurpose = { chapletPurpose = it.key; chapletGroup = null; chapletSearchQuery = ""; chapletId = null },
+                        bottomPadding = bottomPadding
+                    )
                 }
 
                 PrayersRoute.Morning -> MorningPrayersPage(
@@ -2418,7 +2483,7 @@ private fun NovenaGrid(
 }
 
 /** How many novena cards share a row, and the art ratio each card keeps as its minimum height. */
-private data class NovenaGridSpec(val perRow: Int, val aspectRatio: Float)
+internal data class NovenaGridSpec(val perRow: Int, val aspectRatio: Float)
 
 /**
  * Portrait: two cards per row, but one when large text or a very narrow phone would leave each title a sliver of
@@ -2427,7 +2492,7 @@ private data class NovenaGridSpec(val perRow: Int, val aspectRatio: Float)
  * shorter art ratio, and large text gets wide cards two or three to a row.
  */
 @Composable
-private fun novenaGridSpec(): NovenaGridSpec {
+internal fun novenaGridSpec(): NovenaGridSpec {
     val largeText = com.example.ui.design.appLargeText()
     val width = LocalConfiguration.current.screenWidthDp
     if (com.example.ui.design.appIsLandscapePhone()) {
@@ -2540,7 +2605,7 @@ private fun NovenaCard(
  * [AppImageCard] has no fallback under a remote image).
  */
 @Composable
-private fun RemoteArtCard(
+internal fun RemoteArtCard(
     title: String,
     eyebrow: String?,
     meta: String?,
@@ -2661,7 +2726,7 @@ private fun NovenaOriginBadge(label: String, tag: String?) {
 
 /** Header for remote art (with bundled fallback): the shared detail header. */
 @Composable
-private fun RemoteArtHeader(
+internal fun RemoteArtHeader(
     title: String,
     imageUrl: String?,
     fallbackAsset: String?,

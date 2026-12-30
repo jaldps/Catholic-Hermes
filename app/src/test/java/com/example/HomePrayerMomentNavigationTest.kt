@@ -14,6 +14,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.audio.LiturgicalTtsManager
@@ -157,6 +159,8 @@ class HomePrayerMomentNavigationTest {
         compose.onNodeWithTag("morning_ritual").assertIsDisplayed()
         compose.onNodeWithTag("morning_ritual_1").assertIsDisplayed()
         compose.onNodeWithTag("prayers_morning").performScrollToNode(hasTestTag("morning_segment_laudes"))
+        // The row can stop behind the dock; one more swipe lifts it clear, as a finger would.
+        compose.onNodeWithTag("prayers_morning").performTouchInput { swipeUp() }
         compose.onNodeWithTag("morning_segment_laudes").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("prayer_detail_laudes").assertIsDisplayed()

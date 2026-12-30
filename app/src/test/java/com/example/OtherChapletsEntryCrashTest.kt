@@ -6,10 +6,13 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ChapletCatalog
+import com.example.ui.screens.ChapletLaunch
 import com.example.ui.screens.RosaryScreen
 import com.example.ui.theme.SanctaFidesTheme
 import org.junit.After
@@ -23,7 +26,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Orar → «Otras coronillas» on the real path: bundled assets, real images, no inspection mode
+ * Orar › Coronillas on the real path: bundled assets, real images, no inspection mode
  * (the force close of 1.9.1 happened only there).
  */
 @RunWith(RobolectricTestRunner::class)
@@ -40,23 +43,20 @@ class OtherChapletsEntryCrashTest {
     }
     @After fun close() { voice?.release() }
 
-    @Test fun openingOtherChapletsFromPrayersShowsTheCatalogueAndAChaplet() {
+    @Test fun aRequestedChapletOpensInTheReader() {
         assertTrue("bundled chaplets load", ChapletCatalog.default.all.size == 55)
         val repo = CatholicDataRepository(compose.activity).apply { setLanguage(AppLanguage.ES) }
         val audio = LiturgicalTtsManager(compose.activity).also { voice = it }
+        ChapletLaunch.request("siete-dolores-corona")
         compose.setContent { SanctaFidesTheme(reduceMotion = true) { RosaryScreen(repo, audio, AppLanguage.ES, initialTab = 2) } }
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(2_000)
         compose.waitForIdle()
-        compose.onNodeWithTag("chaplet_catalog").assertExists()
-        compose.onNodeWithTag("chaplet_row_siete-dolores-corona").performScrollTo().performClick()
-        compose.waitForIdle()
-        compose.mainClock.advanceTimeBy(2_000)
-        compose.waitForIdle()
+        compose.onNodeWithTag("chaplet_bead_counter").assertExists()
         compose.onNodeWithTag("prayer_leader_text").assertExists()
     }
 
-    @Test fun theOrarRowOpensOtherChapletsInsideTheWholeApp() {
+    @Test fun thePurposeTilesLeadToAChapletInsideTheWholeApp() {
         val context = compose.activity.application
         val repository = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES) }
         val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.local.SanctaFidesDatabase::class.java)
@@ -77,12 +77,18 @@ class OtherChapletsEntryCrashTest {
         compose.waitForIdle()
         compose.onNodeWithTag("nav_prayers").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("nav_other_chaplets").performScrollTo().performClick()
+        compose.onNodeWithTag("prayers_segment_chaplets").performScrollTo().performClick()
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(3_000)
         compose.waitForIdle()
-        compose.onNodeWithTag("chaplet_catalog").assertExists()
-        compose.onNodeWithTag("chaplet_row_corona-san-miguel-raccolta").performScrollTo().performClick()
+        compose.onNodeWithTag("chaplet_index").performScrollToNode(hasTestTag("chaplet_purposes"))
+        compose.onNodeWithTag("chaplet_purpose_protection").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("chaplet_index").performScrollToNode(hasTestTag("chaplet_card_corona-san-miguel-raccolta"))
+        compose.onNodeWithTag("chaplet_card_corona-san-miguel-raccolta").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("chaplet_title", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("chaplet_start_button").performScrollTo().performClick()
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(3_000)
         compose.waitForIdle()

@@ -1,0 +1,464 @@
+# The tutorial's pictures, topic by topic. Drawn by screenshots.TutorialShotsATest/BTest/CTest.
+# @topic DESTINATION   the screen it starts on
+#   tap TAG    picture with TAG marked, then touches it      point TAG  picture with TAG marked
+#   «today» after the destination: the topic uses the real date, because it records something
+#   look [TAG] plain picture, scrolled to TAG                do TAG     touches it without a picture
+#   type TAG text (es|en|pt)   enter TAG   back   wait MS     try TAG   touches it if present
+# TAG may be «text:…». Each picture is one step of the same topic in app/src/main/assets/tutorial/tutorial.json.
+# Then tools/tutorial/oratory.cjs adds the rest of «oratory», and tools/tutorial/build.py makes «widgets».
+
+# ---- 1. Empezar
+@tabs HOME
+tap nav_prayers
+tap nav_bible
+tap nav_my_path
+tap nav_more
+look
+@first_steps HOME
+tap today_begin
+point text:=Paso siguiente|Next step|Próximo passo
+tap text:=Paso siguiente|Next step|Próximo passo
+look journey_step_3
+@tutorial MORE
+point nav_tutorial_guided
+@profile MORE
+tap settings_welcome_profile
+point welcome_profile_1
+tap welcome_minutes_10
+tap welcome_profile_done
+@search HOME
+tap global_search_button
+do search_field
+type search_field paz|peace|paz
+wait 6000
+point search_field
+look search_group_bible
+@listen PRAYERS
+do prayer_row_our_father
+point play_prayer_audio_our_father
+tap prayer_text_settings
+look
+back
+point reader_bookmark_toggle
+
+# ---- 2. Inicio
+@home_moment HOME
+point home_prayer_moment_heading
+tap home_morning_prayers_tile
+look
+@home_church HOME
+tap liturgical_calendar_widget
+back
+point home_martyrology
+tap today_more_toggle
+look verse_of_the_day_card
+@home_verse HOME
+do today_more_toggle
+tap home_read_daily_verse
+back
+point home_daily_question_read
+@home_practices HOME
+point home_fidelity_card
+point home_open_temptations
+tap home_weekly_mercy
+look
+@home_saint HOME
+do today_more_toggle
+look saint_of_the_day_card
+do nav_prayers
+do nav_rosary
+do next_bead_button
+do next_bead_button
+back
+do nav_home
+point today_continue_prayer
+@martyrology HOME
+tap home_martyrology
+tap martyrology_latin
+tap martyrology_next
+look
+
+# ---- 3. Orar
+@prayers PRAYERS
+tap prayers_search_toggle
+type prayer_search_input ave|hail|ave
+tap prayer_row_hail_mary
+look
+@prayer_page PRAYERS
+tap prayer_row_our_father
+tap prayer_latin
+look
+@occasions PRAYERS
+tap text:Ver todas las ocasiones|See all occasions|Ver todas as ocasiões
+look
+@prayer_guides PRAYERS
+tap prayer_situations_entry
+tap prayer_need_sick
+look
+@gospel_prayer PRAYERS
+do prayer_situations_entry
+tap prayer_situation_gospel
+look
+@hours PRAYERS
+tap prayer_hours_entry
+point prayer_hour_lauds
+@help_pray PRAYERS
+tap pray_beginner_start
+look
+@rosary PRAYERS
+tap nav_rosary
+tap next_bead_button
+point toggle_prayer_audio_button
+tap rosary_mystery_picker
+look
+@rosary_options ROSARY
+tap rosary_options_button
+point rosary_voice_mode_picker
+tap rosary_latin_toggle
+point rosary_large_bead_feedback
+@rosary_help ROSARY
+do next_bead_button
+do next_bead_button
+do rosary_options_button
+point prayer_instructions_toggle
+point rosary_reading_settings
+point rosary_loop_map
+back
+point rosary_restart_button
+@mercy PRAYERS
+tap open_chaplet_row
+tap next_mercy_step_button
+look
+@chaplets PRAYERS
+tap prayers_segment_chaplets
+tap chaplet_purpose_healing
+tap chaplet_card_san-rafael-coronilla
+tap chaplet_start_button
+tap next_chaplet_step_button
+look
+@chaplet_names PRAYERS
+do prayers_segment_chaplets
+do chaplet_purpose_departed
+tap chaplet_card_coronilla-difuntos-45
+do chaplet_start_button
+type chaplet_answer_name Carmen
+point chaplet_variables_confirm
+@novenas PRAYERS
+tap prayers_segment_novenas
+tap novena_kind_picker
+tap novena_filter_popular
+wait 3000
+do prayers_search_toggle
+type novena_search_input sagrado cora|sacred heart|sagrado cora
+wait 5000
+tap novena_card_novena-al-corazon-sagrado-de-jesus
+tap novena_start_button
+look
+@novena_day PRAYERS
+do prayers_segment_novenas
+do prayers_search_toggle
+type novena_search_input sagrado cora|sacred heart|sagrado cora
+wait 5000
+do novena_card_novena-al-corazon-sagrado-de-jesus
+do novena_start_button
+point novena_day_strip
+point novena_listen_button
+tap complete_novena_day_button
+look
+@morning PRAYERS
+tap prayers_segment_morning
+point morning_ritual_1
+point morning_segment_laudes
+@night PRAYERS
+tap prayers_segment_night
+point night_office_picker
+do night_office_examen
+look
+
+# ---- 4. Leer
+@bible BIBLE
+tap bible_continue_reading
+point bible_reader_listen
+tap choose_chapter_header_button
+look
+@bible_search BIBLE
+type bible_search_input se hizo carne|made flesh|se fez carne
+tap bible_verse_result_0
+look
+@bible_text BIBLE
+do bible_continue_reading
+tap bible_reader_text_button
+point bible_reader_spacing
+@verse BIBLE
+do bible_continue_reading
+tap verse_3
+point verse_copy
+look
+@bible_versions BIBLE
+tap bible_versions_row
+look
+@bookmarks BIBLE
+do bible_continue_reading
+tap reader_bookmark_toggle
+tap text:=Ver|View|Ver
+look
+@mass BIBLE
+tap text:Misa|Mass|Missa
+point mass_source_selector
+look
+@mass_guide BIBLE
+do text:Misa|Mass|Missa
+tap text:Cómo seguir la Misa|How to follow Mass|Como acompanhar a Missa
+tap mass_guide_start
+point mass_guide_next
+do mass_guide_next
+point mass_guide_index
+@study BIBLE
+tap text:Estudio|Study|Estudo
+tap study_track_picker
+tap track_row_track_parables
+tap study_continue_button
+look
+@lesson BIBLE
+do text:Estudio|Study|Estudo
+do study_continue_button
+point lesson_section_picker
+point lesson_listen_button
+type lesson_notes_field Leer cada noche un salmo.|Read a psalm every night.|Ler um salmo toda noite.
+tap save_lesson_button
+@paths BIBLE
+do text:Estudio|Study|Estudo
+tap study_faith_paths
+tap faith_pillar_creed
+look
+@topics BIBLE
+do text:Estudio|Study|Estudo
+tap study_bible_topics
+tap bible_topic_prayer
+look
+@paintings BIBLE
+do text:Estudio|Study|Estudo
+tap study_paintings
+tap painting_joyful_2_visitation
+tap painting_step_2
+look
+@atlas BIBLE
+do text:Estudio|Study|Estudo
+tap study_atlas
+tap atlas_filter_1
+tap atlas_next
+point atlas_read
+@plans PLANS
+tap plan_card_bible_year
+tap plan_start
+point plan_reading_0
+tap plan_mark_done
+look
+@catechism CATECHISM
+tap catechism_part_1
+back
+tap catechism_goto_open
+type catechism_goto_input 1324
+point catechism_goto_button
+back
+type ccc_search_input oración|prayer|oração
+point catechism_search_count
+
+# ---- 5. Mi camino
+@my_path MY_PATH
+point my_path_today
+point my_path_sections
+@habits MY_PATH
+tap my_path_today_habits
+tap toggle_habit_daily_offering
+look
+point fidelity_calendar
+@habits_summary HABITS_VIRTUES
+do toggle_habit_daily_offering
+tap habits_stats_button
+look
+@temptations MY_PATH today
+tap my_path_section_temptations
+tap emergency_overcome_button
+type victory_note Recé un Ave María.|I prayed a Hail Mary.|Rezei uma Ave-Maria.
+tap confirm_victory_button
+wait 2500
+look text:Victorias registradas|Recorded victories|Vitórias registradas
+@overcome MY_PATH
+do my_path_section_temptations
+tap card_overcome_ANGER
+look
+@diary MY_PATH
+tap my_path_section_diary
+tap add_first_journal_entry
+type journal_title_field Por mi familia|For my family|Pela minha família
+type journal_body_field Señor, cuida de mis padres.|Lord, look after my parents.|Senhor, cuida dos meus pais.
+tap journal_save_button
+look
+@stations MY_PATH
+tap my_path_section_practices
+tap practice_2
+tap via_crucis_next_button
+point via_crucis_narrate_button
+@quiz MY_PATH
+do my_path_section_practices
+tap practice_1
+tap text:73 libros|73 books|73 livros
+look
+@chant MY_PATH
+do my_path_section_practices
+tap practice_3
+tap chant_salve_regina
+point chant_melody
+look chant_stanza_0
+@bouquet MY_PATH
+tap my_path_section_bouquet
+tap bouquet_new
+type bouquet_person mamá|Mum|mamãe
+tap bouquet_save
+tap bouquet_add
+do gift_kind_rosary
+tap bouquet_gift_save
+tap bouquet_card
+look
+@confession MY_PATH
+tap my_path_confession_entry
+tap confession_profile_button
+back
+tap confession_section_c1
+tap confession_question_single:c1:0
+point confession_tabs
+@confession_list CONFESSION
+do confession_section_c1
+do confession_question_single:c1:0
+tap text:Mi lista|My list|Minha lista
+point confession_finish_erase
+@first_months FIRST_FRIDAYS
+tap first_month_start_FIRST_FRIDAYS
+point first_month_segments
+point first_fridays_reminders
+
+# ---- 6. Explorar
+@questions MORE
+tap nav_questions
+tap qa_track_0
+look
+@questions_page QUESTIONS
+type qa_search_input santos|saints|santos
+wait 1500
+look
+@doctrine MORE
+tap nav_study_doctrine
+tap commandment_row_4
+look
+@doctrine_more STUDY_DOCTRINE
+point sin_row_0
+point vice_row_0
+tap didache_card
+look
+@mary_jesus MORE
+tap nav_study_mary_jesus
+tap devotion_card_guadalupe
+wait 6000
+look
+@history MORE
+tap nav_study_history
+tap epoch_row_apostolic
+look
+@orders MORE
+tap nav_study_orders
+tap order_franciscanos-ofm
+look
+@saints MORE
+tap nav_saints
+type saints_search Rita
+wait 2500
+look
+@saint_page SAINTS
+tap saint_row_francis_of_assisi
+point saint_listen_button
+look
+@news MORE
+tap nav_churches_news
+look
+@parishes MORE
+tap nav_parishes
+type parish_place_field Sevilla|Dublin|Lisboa
+point parish_search_button
+point parish_filter_confession
+point gps_nearby_maps_button
+@calendar MORE
+tap nav_pilgrimage
+tap calendar_choose_date
+back
+point calendar_day_Octubre_28|calendar_day_October_28|calendar_day_Outubro_28
+@shrines PILGRIMAGE_HABITS
+tap text:=Santuarios|Shrines|Santuários
+wait 800
+tap shrine_card_fatima_sanctuary
+look
+
+# ---- 7. Avisos y ajustes
+@reminders HOME
+tap home_reminders_button
+tap reminder_switch_morning_prayer
+tap reminder_time_morning_prayer
+look
+point gcal_morning_prayer
+@reminders_novena REMINDERS today
+type novena_name San José|Saint Joseph|São José
+tap novena_start
+look
+@notices REMINDERS
+point notice_row_season_weekly
+point notice_row_sunday_mass
+tap notice_row_holy_day_of_obligation
+look
+@reminders_check REMINDERS
+point test_notification
+@appearance MORE
+tap app_bar_theme_button
+point appearance_mode
+point appearance_dock_icon_tint
+point appearance_text_size
+@voices MORE
+do app_bar_theme_button
+point appearance_narration_speed
+do offline_voice_picker
+tap offline_voice_supertonic_{lang}
+point offline_voice_pack
+point voice_leader_picker
+point narration_sleep_timer
+@voices_manage MORE
+do app_bar_theme_button
+point generated_audio_clear
+point voice_get_more
+@accessibility MORE
+do app_bar_theme_button
+tap appearance_reduce_transparency
+point appearance_high_contrast
+@fonts MORE
+tap font_settings_button
+tap font_choice_INTER
+look
+@language MORE
+tap app_bar_lang_button
+point language_sheet
+@calendar_rules MORE
+tap calendar_rules_settings
+point transfer_ascension
+@backup MORE
+tap backup_entry
+point backup_export_button
+point backup_import_button
+@updates MORE
+tap app_update_entry
+point app_update_auto
+@support MORE
+tap error_report_entry
+look
+@licenses MORE
+tap settings_licenses
+look
+@oratory MY_PATH
+point nav_oratory_explore

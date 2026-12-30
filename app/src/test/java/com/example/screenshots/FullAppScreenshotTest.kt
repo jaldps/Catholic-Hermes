@@ -658,6 +658,18 @@ class FullAppScreenshotTest {
                             detail("latin") { compose.onNodeWithTag("martyrology_latin").performClick() }
                             detail("end") { compose.onNodeWithTag("martyrology_screen").performScrollToNode(hasTestTag("martyrology_next_end")) }
                         }
+                        AppDestination.TUTORIAL_TEXT -> {
+                            detail("page") { compose.onNodeWithTag("tutorial_topic_tabs").performClick() }
+                            detail("page_end") { compose.onNodeWithTag("tutorial_page_tabs").performScrollToNode(hasTestTag("tutorial_next")) }
+                        }
+                        AppDestination.TUTORIAL_GUIDED -> {
+                            detail("lesson", includeDialog = true) { compose.onNodeWithTag("tutorial_continue").performClick() }
+                            detail("miss", includeDialog = true) { compose.onNodeWithTag("tutorial_picture").performClick() }
+                            detail("ending", includeDialog = true) { repeat(5) { compose.onNodeWithTag("tutorial_step_next").performClick(); compose.waitForIdle() } }
+                        }
+                        AppDestination.TUTORIAL_VIDEO -> if (compose.onAllNodesWithTag("tutorial_video_play").fetchSemanticsNodes().isNotEmpty()) {
+                            detail("player", includeDialog = true) { compose.onNodeWithTag("tutorial_video_play").performClick() }
+                        }
                         AppDestination.LICENSES -> detail("reader") {
                             compose.onNodeWithTag("license_plus_jakarta").performClick()
                         }

@@ -1,0 +1,159 @@
+## pray | Orar | Pray | Orar
+@help_pray PRAYERS:0
+t Ayúdame a orar | Help me pray | Ajude-me a rezar
+w Una guía de cinco pasos para aprender a rezar. | A five-step guide to learning to pray. | Um guia de cinco passos para aprender a rezar.
+y Para quien quiere hablar con Dios y no sabe cómo empezar. | For anyone who wants to speak with God and does not know how to begin. | Para quem quer falar com Deus e não sabe como começar.
+s En Orar, toca Ayúdame a orar. | In Pray, tap Help me pray. | Em Orar, toque em Ajude-me a rezar.
+s Sigue los pasos: qué hacer, qué decir, cómo pedir, dar gracias y guardar silencio. | Follow the steps: what to do, what to say, how to ask, giving thanks and keeping silence. | Siga os passos: o que fazer, o que dizer, como pedir, dar graças e fazer silêncio.
+e Siéntate en un lugar tranquilo, haz la señal de la cruz y dile a Dios con tus palabras cómo ha ido el día. | Sit somewhere quiet, make the sign of the cross and tell God in your own words how the day went. | Sente-se num lugar tranquilo, faça o sinal da cruz e conte a Deus, com suas palavras, como foi o dia.
+@prayers PRAYERS:0
+t Las oraciones | The prayers | As orações
+w La colección de oraciones: fundamentales, marianas, de protección, de sanación, por la familia y muchas más. | The collection of prayers: essential, Marian, for protection, for healing, for the family and many more. | A coleção de orações: fundamentais, marianas, de proteção, de cura, pela família e muitas mais.
+y Para encontrar en segundos la oración que buscas. | To find the prayer you want in seconds. | Para encontrar em segundos a oração que você procura.
+s En Orar puedes entrar por categorías. Para buscar, toca la lupa. | In Pray you can browse by category. To search, tap the magnifying glass. | Em Orar você pode entrar por categorias. Para buscar, toque na lupa.
+s Escribe parte del nombre y toca la oración. | Type part of the name and tap the prayer. | Escreva parte do nome e toque na oração.
+s Lee el texto y, debajo, cómo se reza. Abajo puedes escucharla, compartirla o guardarla. | Read the text and, below it, how to pray it. At the bottom you can listen, share or save it. | Leia o texto e, abaixo, como se reza. Embaixo você pode ouvir, compartilhar ou guardar.
+e Escribe «ave» y aparecen el Ave María y otras oraciones a la Virgen. | Type “hail” and the Hail Mary and other prayers to Our Lady appear. | Escreva «ave» e aparecem a Ave-Maria e outras orações a Nossa Senhora.
+@prayer_page PRAYERS:0
+t Rezar en latín | Pray in Latin | Rezar em latim
+w Muchas oraciones muestran el latín debajo de cada párrafo. | Many prayers show the Latin under each paragraph. | Muitas orações mostram o latim abaixo de cada parágrafo.
+y Para aprender las oraciones tradicionales entendiendo lo que dices. | To learn the traditional prayers while understanding what you say. | Para aprender as orações tradicionais entendendo o que você diz.
+s Abre una oración, por ejemplo el Padre Nuestro. | Open a prayer, for example the Our Father. | Abra uma oração, por exemplo o Pai-Nosso.
+s Toca Ver latín. | Tap Show Latin. | Toque em Ver latim.
+s Cada párrafo lleva debajo su texto latino. Ocultar latín lo quita. | Each paragraph has its Latin text below. Hide Latin removes it. | Cada parágrafo traz abaixo o texto latino. Ocultar latim o retira.
+e Aprende el Pater Noster en una semana: una frase nueva cada día. | Learn the Pater Noster in a week: one new phrase a day. | Aprenda o Pater Noster em uma semana: uma frase nova por dia.
+@occasions PRAYERS:0
+t ¿Por qué quieres rezar? | What are you praying for? | Por que você quer rezar?
+w Oraciones agrupadas por ocasión: pedir ayuda, dar gracias, calma, trabajo, santos, la Virgen… | Prayers grouped by occasion: asking for help, giving thanks, peace, work, saints, Our Lady… | Orações agrupadas por ocasião: pedir ajuda, dar graças, calma, trabalho, santos, Nossa Senhora…
+y Para rezar por lo que vives hoy, aunque no conozcas el nombre de la oración. | To pray for what you are living today, even if you do not know the name of the prayer. | Para rezar pelo que você vive hoje, mesmo sem saber o nome da oração.
+s En Orar, baja a «¿Por qué quieres rezar?» y toca Ver todas las ocasiones. | In Pray, scroll to “What are you praying for?” and tap See all occasions. | Em Orar, desça até «Por que você quer rezar?» e toque em Ver todas as ocasiões.
+s Elige lo que necesitas. Cada ocasión reúne sus oraciones y novenas. | Choose what you need. Each occasion gathers its prayers and novenas. | Escolha o que você precisa. Cada ocasião reúne suas orações e novenas.
+e Antes de un examen, entra en «Pedir ayuda»; si lo aprobaste, en «Dar gracias». | Before an exam, open “Asking for help”; once you pass it, “Giving thanks”. | Antes de uma prova, entre em «Pedir ajuda»; se passou, em «Dar graças».
+@prayer_guides PRAYERS:0
+t ¿Qué puedo rezar hoy? | What can I pray today? | O que posso rezar hoje?
+w Una lista de situaciones reales con la oración que mejor les va. | A list of real situations with the prayer that suits each one. | Uma lista de situações reais com a oração que combina com cada uma.
+y Para acompañar un duelo, una enfermedad o una causa difícil, con orientación de la Iglesia. | To go through grief, illness or a difficult cause, with guidance from the Church. | Para acompanhar um luto, uma doença ou uma causa difícil, com orientação da Igreja.
+s En Orar, toca ¿Qué puedo rezar hoy? | In Pray, tap What can I pray today? | Em Orar, toque em O que posso rezar hoje?
+s Elige tu situación. Aquí, «Acompaño a un enfermo». | Choose your situation. Here, “I’m caring for someone who is ill”. | Escolha a sua situação. Aqui, «Acompanho um doente».
+s Verás las oraciones y una orientación; en este caso, cuándo llamar al sacerdote. | You will see the prayers and some guidance; in this case, when to call the priest. | Você verá as orações e uma orientação; neste caso, quando chamar o padre.
+e Visitas a tu abuela en el hospital: abre la guía y recen juntos la oración a María, Salud de los enfermos. | You visit your grandmother in hospital: open the guide and pray together to Mary, Health of the Sick. | Você visita sua avó no hospital: abra o guia e rezem juntos a oração a Maria, Saúde dos Enfermos.
+@gospel_prayer PRAYERS:0
+t Rezar con el Evangelio | Pray with the Gospel | Rezar com o Evangelho
+w Un pasaje corto con cuatro pasos: leer, meditar, orar y guardar silencio. | A short passage with four steps: read, reflect, pray and keep silence. | Uma passagem curta com quatro passos: ler, meditar, orar e fazer silêncio.
+y Para que la lectura se convierta en conversación con Jesús. | So that reading becomes a conversation with Jesus. | Para que a leitura se torne conversa com Jesus.
+s En ¿Qué puedo rezar hoy?, toca Quiero rezar con el Evangelio. | In What can I pray today?, tap I want to pray with the Gospel. | Em O que posso rezar hoje?, toque em Quero rezar com o Evangelho.
+s Lee el pasaje con calma y sigue las preguntas, una a una. | Read the passage calmly and follow the questions, one by one. | Leia a passagem com calma e siga as perguntas, uma a uma.
+e Elige una palabra, como «permaneced», y repítela durante el día. | Choose one word, such as “abide”, and repeat it through the day. | Escolha uma palavra, como «permanecei», e repita-a durante o dia.
+@hours PRAYERS:0
+t Liturgia de las Horas | Liturgy of the Hours | Liturgia das Horas
+w Un acceso a Laudes, Vísperas y Completas del día en iBreviary. | A shortcut to today’s Lauds, Vespers and Compline on iBreviary. | Um acesso a Laudes, Vésperas e Completas do dia no iBreviary.
+y Para unirte a la oración de toda la Iglesia. | To join the prayer of the whole Church. | Para se unir à oração de toda a Igreja.
+s En Orar, toca Liturgia de las Horas. | In Pray, tap Liturgy of the Hours. | Em Orar, toque em Liturgia das Horas.
+s Elige la hora. Se abre en el navegador y necesita conexión. | Choose the hour. It opens in the browser and needs a connection. | Escolha a hora. Ela abre no navegador e precisa de conexão.
+e Al volver del trabajo, abre Vísperas y termina la jornada dando gracias. | When you get home from work, open Vespers and end the day giving thanks. | Ao voltar do trabalho, abra as Vésperas e termine o dia dando graças.
+@rosary ROSARY
+t El Santo Rosario | The Holy Rosary | O Santo Terço
+w El Rosario guiado cuenta a cuenta, con el misterio del día, su imagen y el texto. | The guided Rosary, bead by bead, with the mystery of the day, its picture and the text. | O Terço guiado conta a conta, com o mistério do dia, a imagem e o texto.
+y Para rezarlo sin perderte, solo o acompañado por la voz. | To pray it without losing your place, alone or with the voice beside you. | Para rezar sem se perder, sozinho ou acompanhado pela voz.
+s En Orar, toca Rosario. | In Pray, tap Rosary. | Em Orar, toque em Terço.
+s El botón dorado pasa a la cuenta siguiente. El de su izquierda reproduce la voz. | The gold button moves to the next bead. The one to its left plays the voice. | O botão dourado passa à próxima conta. O da esquerda toca a voz.
+s Toca ▶ y la app reza contigo y avanza sola. | Tap ▶ and the app prays with you and moves on by itself. | Toque em ▶ e o app reza com você e avança sozinho.
+s La app elige los misterios del día. Toca su nombre para cambiarlos. | The app picks the mysteries of the day. Tap their name to change them. | O app escolhe os mistérios do dia. Toque no nome para mudar.
+s Elige gozosos, dolorosos, gloriosos o luminosos. | Choose Joyful, Sorrowful, Glorious or Luminous. | Escolha gozosos, dolorosos, gloriosos ou luminosos.
+e En un viaje, toca ▶ y responde en voz alta mientras la voz guía las decenas. | In the car, tap ▶ and answer aloud while the voice leads the decades. | No carro, toque em ▶ e responda em voz alta enquanto a voz conduz as dezenas.
+@rosary_options ROSARY
+t Opciones del Rosario | Rosary options | Opções do Terço
+w Elige las voces, el latín, la letra y cómo vibra el teléfono. | Choose the voices, the Latin, the text and how the phone vibrates. | Escolha as vozes, o latim, a letra e como o celular vibra.
+y Para rezarlo a tu manera, incluso sin mirar la pantalla. | To pray it your way, even without looking at the screen. | Para rezar do seu jeito, mesmo sem olhar para a tela.
+s En el Rosario, toca el icono de ajustes, abajo a la derecha. | In the Rosary, tap the settings icon at the bottom right. | No Terço, toque no ícone de ajustes, embaixo à direita.
+s Voces: ambas partes, solo la guía o solo la respuesta. Tú rezas la otra. | Voices: both parts, only the leader or only the response. You pray the other. | Vozes: as duas partes, só o guia ou só a resposta. Você reza a outra.
+s Toca Texto en latín para ver también el latín. | Tap Latin text to see the Latin as well. | Toque em Texto em latim para ver também o latim.
+s La vibración avisa de cada cuenta grande: Larga, o Por número, con tantos toques como el misterio. | The vibration marks each large bead: Long, or Counted, with as many pulses as the mystery. | A vibração avisa cada conta grande: Longa, ou Por número, com tantos toques quanto o mistério.
+e Con el teléfono en el bolsillo: voz en «Guía» y tú respondes; la vibración te dice por qué misterio vas. | With the phone in your pocket: set the voice to “Leader” and you answer; the vibration tells you which mystery you are on. | Com o celular no bolso: voz em «Guia» e você responde; a vibração diz em que mistério você está.
+@rosary_help ROSARY
+t Ayudas para rezar el Rosario | Help while praying the Rosary | Ajudas para rezar o Terço
+w Una guía que explica cada oración, el mapa de las cuentas, la letra y el botón para volver a empezar. | Guidance that explains each prayer, the map of the beads, the text size and a button to start over. | Um guia que explica cada oração, o mapa das contas, a letra e o botão para recomeçar.
+y Para aprender a rezarlo y volver a cualquier misterio. | To learn to pray it and return to any mystery. | Para aprender a rezar e voltar a qualquer mistério.
+s En las opciones, Guía de oración explica qué se hace en cada paso. Cuando ya lo sepas, puedes apagarla. | In the options, Prayer guidance explains what to do at each step. Once you know it, you can turn it off. | Nas opções, Guia de oração explica o que se faz em cada passo. Quando já souber, você pode desligá-lo.
+s Tamaño y tipo de letra cambia el texto del Rosario. | Text size and font changes the text of the Rosary. | Tamanho e tipo de letra muda o texto do Terço.
+s Toca una cuenta del mapa para ir directo a ella. | Tap a bead on the map to go straight to it. | Toque em uma conta do mapa para ir direto a ela.
+s Esta flecha vuelve al principio. | This arrow goes back to the beginning. | Esta seta volta ao início.
+e Enseñas el Rosario a un niño: deja encendida la Guía de oración y avancen cuenta a cuenta. | You are teaching a child the Rosary: leave Prayer guidance on and go bead by bead. | Você ensina o Terço a uma criança: deixe ligado o Guia de oração e avancem conta a conta.
+@mercy PRAYERS:0
+t Coronilla de la Divina Misericordia | Divine Mercy Chaplet | Terço da Divina Misericórdia
+w La coronilla que Jesús enseñó a santa Faustina, guiada paso a paso. | The chaplet Jesus taught Saint Faustina, guided step by step. | O terço que Jesus ensinou a santa Faustina, guiado passo a passo.
+y Para confiar en su misericordia, sobre todo a las tres de la tarde. | To trust in his mercy, above all at three in the afternoon. | Para confiar na sua misericórdia, sobretudo às três da tarde.
+s En Orar, toca Coronilla de la Divina Misericordia. | In Pray, tap Chaplet of Divine Mercy. | Em Orar, toque em Terço da Divina Misericórdia.
+s Lee o escucha cada oración y avanza con el botón dorado. | Read or listen to each prayer and move on with the gold button. | Leia ou ouça cada oração e avance com o botão dourado.
+s Las oraciones opcionales tienen un botón Saltar. | Optional prayers have a Skip button. | As orações opcionais têm um botão Pular.
+e A las tres, reza la coronilla por alguien que esté muriendo hoy. | At three o’clock, pray the chaplet for someone who is dying today. | Às três horas, reze o terço por alguém que esteja morrendo hoje.
+@chaplets PRAYERS:2
+t Coronillas | Chaplets | Terços e coroas
+w Más de cincuenta coronillas, agrupadas por a quién se rezan y para qué. | More than fifty chaplets, grouped by whom they are prayed to and what for. | Mais de cinquenta terços, agrupados por a quem se reza e para quê.
+y Para encontrar la que necesitas y saber cómo se reza antes de empezar. | To find the one you need and know how to pray it before you begin. | Para encontrar o que você precisa e saber como se reza antes de começar.
+s En Orar, toca Coronillas. | In Pray, tap Chaplets. | Em Orar, toque em Terços.
+s Elige para qué quieres rezar. Aquí, «Salud y sanación». También hay filtros y buscador. | Choose what you want to pray for. Here, “Health and healing”. There are filters and a search too. | Escolha para que quer rezar. Aqui, «Saúde e cura». Há também filtros e busca.
+s Cada tarjeta dice el nombre y cuántas oraciones tiene. Toca una. | Each card gives the name and how many prayers it has. Tap one. | Cada cartão mostra o nome e quantas orações tem. Toque em um.
+s Lee cuándo, cómo y para qué se reza. Toca Rezar. | Read when, how and what it is prayed for. Tap Pray. | Leia quando, como e para que se reza. Toque em Rezar.
+s Avanza con el botón dorado, como en el Rosario. | Move on with the gold button, as in the Rosary. | Avance com o botão dourado, como no Terço.
+s V. es la parte del guía y R. la respuesta. ▶ reza en voz alta. | V. is the leader’s part and R. the response. ▶ prays aloud. | V. é a parte do guia e R. a resposta. ▶ reza em voz alta.
+e Un amigo está enfermo: «Salud y sanación» › Coronilla de San Rafael Arcángel. | A friend is ill: “Health and healing” › Chaplet of Saint Raphael the Archangel. | Um amigo está doente: «Saúde e cura» › Coroa de São Rafael Arcanjo.
+@chaplet_names PRAYERS:2
+t Coronillas con nombre o intención | Chaplets with a name or intention | Terços com nome ou intenção
+w Algunas coronillas preguntan por quién rezas o qué pides, y lo dicen en la oración. | Some chaplets ask for whom or for what you are praying, and say it in the prayer. | Alguns terços perguntam por quem você reza ou o que pede, e dizem isso na oração.
+y Para rezar por esa persona con su nombre. | To pray for that person by name. | Para rezar por essa pessoa pelo nome.
+s En «Difuntos», abre la Coronilla por los difuntos y toca Rezar. | In “The departed”, open the Chaplet for the Dead and tap Pray. | Em «Defuntos», abra a Coroa pelos defuntos e toque em Rezar.
+s Escribe el nombre, elige Él o Ella y toca Empezar. No se guarda: al cerrar la app se olvida. | Type the name, choose Him or Her and tap Begin. It is not saved: closing the app forgets it. | Escreva o nome, escolha Ele ou Ela e toque em Começar. Não é guardado: ao fechar o app, é esquecido.
+e En el aniversario de tu abuela Carmen, escribe su nombre y la coronilla la nombrará. | On the anniversary of your grandmother Carmen, type her name and the chaplet will mention her. | No aniversário da sua avó Carmen, escreva o nome dela e a coroa a mencionará.
+@novenas PRAYERS:1
+t Novenas | Novenas | Novenas
+w Más de 260 novenas, con filtros por a quién, intención y origen. | More than 260 novenas, with filters by whom, intention and origin. | Mais de 260 novenas, com filtros por a quem, intenção e origem.
+y Para rezar nueve días seguidos por una gracia o preparar una fiesta. | To pray for nine days in a row for a grace, or to prepare for a feast. | Para rezar nove dias seguidos por uma graça ou preparar uma festa.
+s En Orar, toca Novenas. | In Pray, tap Novenas. | Em Orar, toque em Novenas.
+s Toca A quién para filtrar la lista. | Tap To whom to filter the list. | Toque em A quem para filtrar a lista.
+s Elige, por ejemplo, Populares. | Choose, for example, Popular. | Escolha, por exemplo, Populares.
+s La lupa busca por nombre. Toca una tarjeta para abrir la novena. | The magnifying glass searches by name. Tap a card to open the novena. | A lupa busca por nome. Toque em um cartão para abrir a novena.
+s Lee de qué trata y toca Comenzar novena. | Read what it is about and tap Begin novena. | Leia do que se trata e toque em Começar novena.
+s Se abre el día 1. Mañana, Inicio te llevará al día 2. | Day 1 opens. Tomorrow, Home will take you to day 2. | O dia 1 se abre. Amanhã, o Início levará você ao dia 2.
+e Empieza la novena al Sagrado Corazón nueve días antes de su fiesta. | Start the Sacred Heart novena nine days before the feast. | Comece a novena ao Sagrado Coração nove dias antes da festa.
+@novena_day PRAYERS:1
+t Seguir una novena | Keep up a novena | Acompanhar uma novena
+w Cada día tiene su oración, y la app recuerda por cuál vas. | Each day has its prayer, and the app remembers where you are. | Cada dia tem sua oração, e o app lembra em qual você está.
+y Para llegar al noveno día sin perder la cuenta. | To reach the ninth day without losing count. | Para chegar ao nono dia sem perder a conta.
+s Los números de arriba son los días. Toca uno para verlo. | The numbers at the top are the days. Tap one to see it. | Os números no alto são os dias. Toque em um para ver.
+s ▶ lee en voz alta la oración del día. | ▶ reads the day’s prayer aloud. | ▶ lê em voz alta a oração do dia.
+s Al terminar, toca Completar día. | When you finish, tap Complete day. | Ao terminar, toque em Completar dia.
+s El día queda como rezado. Si te equivocaste, Deshacer día. | The day is marked as prayed. If it was a mistake, Undo day. | O dia fica como rezado. Se foi engano, Desfazer dia.
+e Activa en Recordatorios el aviso «Día de la novena» para no olvidarla. | Turn on the “Novena day” notice in Reminders so you do not forget it. | Ative em Lembretes o aviso «Dia da novena» para não esquecer.
+@morning PRAYERS:3
+t Oraciones de la mañana | Morning prayers | Orações da manhã
+w Un ritual breve para empezar el día y el acceso a Laudes. | A short ritual to begin the day, and a way into Lauds. | Um ritual breve para começar o dia e o acesso a Laudes.
+y Para ofrecer el día a Dios antes de hacer nada más. | To offer the day to God before anything else. | Para oferecer o dia a Deus antes de qualquer outra coisa.
+s En Orar, toca Mañana. | In Pray, tap Morning. | Em Orar, toque em Manhã.
+s Reza el ritual en orden, empezando por persignarte. | Pray the ritual in order, beginning with the sign of the cross. | Reze o ritual em ordem, começando pelo sinal da cruz.
+s Al final tienes la guía de Laudes y el oficio completo de hoy. | At the end you have the guide to Lauds and today’s full office. | No fim há o guia de Laudes e o ofício completo de hoje.
+e Antes de mirar los mensajes, abre Mañana y reza hasta «Gracias por el día». | Before checking your messages, open Morning and pray down to the thanksgiving for the day. | Antes de ver as mensagens, abra Manhã e reze até o agradecimento pelo dia.
+@night PRAYERS:4
+t Oraciones de la noche | Night prayers | Orações da noite
+w Tres formas de terminar el día: el ritual, el devocional y el examen de san Ignacio. | Three ways to end the day: the ritual, the devotional and the examen of Saint Ignatius. | Três formas de terminar o dia: o ritual, o devocional e o exame de santo Inácio.
+y Para revisar el día con Dios y dormir en paz. | To look back on the day with God and sleep in peace. | Para rever o dia com Deus e dormir em paz.
+s En Orar, toca Noche. | In Pray, tap Night. | Em Orar, toque em Noite.
+s Elige el ritual, el devocional o el examen. | Choose the ritual, the devotional or the examen. | Escolha o ritual, o devocional ou o exame.
+s El examen tiene cinco pasos. La barra de abajo te lleva de uno a otro. | The examen has five steps. The bar at the bottom takes you from one to the next. | O exame tem cinco passos. A barra de baixo leva você de um a outro.
+e En la cama, haz el examen: da gracias por tres cosas y pide perdón por una. | In bed, make the examen: give thanks for three things and ask forgiveness for one. | Na cama, faça o exame: agradeça por três coisas e peça perdão por uma.
+@oratory ORATORY
+t Mi oratorio | My oratory | Meu oratório
+w Un lugar en silencio con una vela encendida, una imagen de fondo y sonidos suaves. | A quiet place with a lit candle, a sacred picture and soft sounds. | Um lugar em silêncio com uma vela acesa, uma imagem de fundo e sons suaves.
+y Para estar un rato con Dios sin distracciones. | To spend a while with God without distractions. | Para estar um tempo com Deus sem distrações.
+s En Mi camino, toca Mi oratorio. | In My path, tap My oratory. | Em Meu caminho, toque em Meu oratório.
+s Mantén la mirada en la vela. El altavoz enciende o apaga el sonido. | Rest your eyes on the candle. The speaker turns the sound on or off. | Descanse o olhar na vela. O alto-falante liga ou desliga o som.
+s El icono de la vela la cambia por otra. Apagar la apaga. | The candle icon swaps it for another. The middle button puts it out. | O ícone da vela troca por outra. O botão do meio a apaga.
+s Toca Ambiente para ver todos los ajustes. | Tap Settings to see all the options. | Toque em Ambiente para ver todos os ajustes.
+s Elige unos minutos de silencio y toca Empezar: la vela se apaga al terminar. | Choose some minutes of silence and tap Begin: the candle goes out when they end. | Escolha alguns minutos de silêncio e toque em Começar: a vela se apaga ao terminar.
+s Mantener la pantalla encendida evita que el teléfono se bloquee mientras rezas. | Keep the screen on stops the phone locking while you pray. | Manter a tela ligada evita que o celular bloqueie enquanto você reza.
+s En Más ajustes de la vela, Apagar soplando usa el micrófono: sopla y se apaga. No graba nada. | In More candle settings, Blow to put out uses the microphone: blow and it goes out. Nothing is recorded. | Em Mais ajustes da vela, Apagar soprando usa o microfone: sopre e ela se apaga. Nada é gravado.
+s En Sonido, combina una vela con música. Suenan también mientras usas la app. | In Sound, combine a candle with music. They also play while you use the app. | Em Som, combine uma vela com música. Tocam também enquanto você usa o app.
+s Guarda la combinación en Mis ambientes. El amplificador te deja oír tu voz con auriculares. | Save the combination in My ambiences. The amplifier lets you hear your own voice through headphones. | Guarde a combinação em Meus ambientes. O amplificador deixa você ouvir sua voz com fones.
+s En Cambiar fondo, busca un santo o una advocación y tócalo. La estrella lo guarda en Favoritos; Personalizar pone tu propia foto. | In Change backdrop, search for a saint or a title of Our Lady and tap it. The star keeps it in Favourites; Customize uses your own photo. | Em Trocar fundo, busque um santo ou um título de Nossa Senhora e toque nele. A estrela guarda em Favoritos; Personalizar usa sua própria foto.
+s Tu oratorio queda listo. Si dejas sonido, una velita te acompaña por la app: tócala para pausarlo. | Your oratory is ready. If you leave the sound on, a small candle follows you through the app: tap it to pause. | Seu oratório está pronto. Se deixar o som, uma velinha acompanha você pelo app: toque nela para pausar.
+e Diez minutos antes de dormir: vela votiva, Santa Rita de fondo y órgano sereno. | Ten minutes before sleep: a votive candle, Saint Rita behind it and serene organ. | Dez minutos antes de dormir: vela votiva, Santa Rita ao fundo e órgão sereno.

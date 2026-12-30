@@ -4,9 +4,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicDataRepository
@@ -20,7 +21,7 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Orar → «Otras coronillas» inside the whole app, in every identity and both modes, on Android 16. */
+/** Orar › Coronillas inside the whole app, in every identity and both modes, on Android 16. */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w411dp-h891dp-xhdpi")
@@ -43,7 +44,7 @@ class OtherChapletsEntryMatrixTest(private val identity: String, private val dar
         voice?.release(); db?.close()
     }
 
-    @Test fun orarRowOpensTheCatalogueAndAChaplet() {
+    @Test fun theChapletsTabOpensACardItsPageAndTheReader() {
         ChapletCatalog.override = null
         ChapletCatalog.install(compose.activity)
         val context = compose.activity.application
@@ -66,23 +67,18 @@ class OtherChapletsEntryMatrixTest(private val identity: String, private val dar
         compose.waitForIdle()
         compose.onNodeWithTag("nav_prayers").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("nav_other_chaplets").performScrollTo().performClick()
+        compose.onNodeWithTag("prayers_segment_chaplets").performScrollTo().performClick()
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(3_000)
         compose.waitForIdle()
-        compose.onNodeWithTag("chaplet_catalog").assertExists()
-        compose.onNodeWithTag("chaplet_row_coronilla-difuntos-45").performScrollTo().performClick()
+        compose.onNodeWithTag("chaplet_index").performScrollToNode(hasTestTag("chaplet_card_coronilla-difuntos-45"))
+        compose.onNodeWithTag("chaplet_card_coronilla-difuntos-45").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("chaplet_start_button").performScrollTo().performClick()
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(3_000)
         compose.waitForIdle()
-        // Back to the Rosary screen's own «Otras ▾» segment, the other way in.
-        compose.activity.onBackPressedDispatcher.let { d -> compose.runOnUiThread { d.onBackPressed() } }
-        compose.waitForIdle()
-        if (compose.onAllNodesWithTag("other_chaplets_segment").fetchSemanticsNodes().isNotEmpty()) {
-            compose.onNodeWithTag("other_chaplets_segment").performClick()
-            compose.waitForIdle()
-            compose.mainClock.advanceTimeBy(3_000)
-            compose.waitForIdle()
-        }
+        // It names the departed, so its questions come before the first prayer.
+        compose.onNodeWithTag("chaplet_variables_sheet").assertExists()
     }
 }

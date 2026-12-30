@@ -11,50 +11,36 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.repository.Chaplet
-import com.example.data.repository.ChapletCatalog
 import com.example.data.repository.ChapletGroup
 import com.example.data.repository.ChapletVariable
 import com.example.ui.design.AppChip
-import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppPrimaryButton
-import com.example.ui.design.AppSearchField
 import com.example.ui.design.AppSecondaryButton
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppWindowClass
 import com.example.ui.design.appWindowClass
 import com.example.ui.design.lumenGlass
-import com.example.ui.design.lumenPress
 import com.example.ui.design.rememberAssetBitmap
 import com.example.ui.design.rememberHeroMeta
 import com.example.ui.theme.LocalAppDesign
@@ -62,9 +48,9 @@ import com.example.ui.theme.LocalAppTextStyles
 import java.text.Normalizer
 
 // ---------------------------------------------------------------------------
-// «Otras coronillas»: the catalogue sheet, the questions sheet and the
-// information sheet. They are slot content of the Rosary screen; nothing here
-// owns a session.
+// The chaplets inside the Rosary reader: the questions sheet and the
+// information sheet, which are slot content of that screen and own no session.
+// They are chosen in Orar › Coronillas (ChapletSection.kt).
 // ---------------------------------------------------------------------------
 
 private fun AppLanguage.pick(es: String, en: String, pt: String): String = when (this) {
@@ -74,7 +60,7 @@ private fun AppLanguage.pick(es: String, en: String, pt: String): String = when 
 }
 
 /**
- * Orar can ask the Rosary screen to open a given chaplet (the St Michael row). The request is read once,
+ * Orar asks the Rosary screen to open a given chaplet. The request is read once,
  * when the screen is entered, and nothing is stored.
  */
 internal object ChapletLaunch {
@@ -115,120 +101,6 @@ internal fun searchChaplets(all: List<Chaplet>, query: String, lang: AppLanguage
     return all.filter { c ->
         val hay = searchKey(listOf(c.title.get(lang), c.summary.get(lang), c.whenToPray.get(lang), groupTitle(c.group, lang)).joinToString(" "))
         words.all { it in hay }
-    }
-}
-
-/** One catalogue row: the picture as a thumbnail, the name and when it is prayed. */
-@Composable
-private fun ChapletRow(chaplet: Chaplet, lang: AppLanguage, selected: Boolean, tag: String, onClick: () -> Unit) {
-    val design = LocalAppDesign.current
-    val p = design.palette
-    val styles = LocalAppTextStyles.current
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .lumenPress(onClick, 0.99f)
-            .semantics { this.selected = selected }
-            .testTag(tag)
-            .heightIn(min = 64.dp)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        ArtThumb(chaplet.imagePath, Modifier.size(48.dp), maxWidthPx = 144)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(chaplet.title.get(lang), style = styles.body, fontWeight = FontWeight.SemiBold, color = p.textPrimary)
-            val whenText = chaplet.whenToPray.get(lang)
-            if (whenText.isNotBlank()) {
-                Spacer(Modifier.height(2.dp))
-                Text(whenText, style = styles.subhead, color = p.textSecondary)
-            }
-        }
-        if (selected) {
-            Spacer(Modifier.width(10.dp))
-            Icon(Icons.Rounded.Check, null, tint = p.brand, modifier = Modifier.size(22.dp))
-        }
-    }
-}
-
-@Composable
-private fun CatalogHeader(text: String, tag: String) {
-    val design = LocalAppDesign.current
-    Text(
-        text,
-        style = LocalAppTextStyles.current.title3,
-        color = design.palette.textPrimary,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = design.spacing.gutter + 4.dp)
-            .padding(top = design.spacing.sectionGap, bottom = design.spacing.cardGap)
-            .testTag(tag)
-            .semantics { heading() }
-    )
-}
-
-/**
- * The catalogue: a search field, «Para hoy» (the chaplets suggested for the day of the week) and the six groups.
- * A search shows the matching chaplets in one list.
- */
-@Composable
-internal fun ChapletCatalogSheet(
-    lang: AppLanguage,
-    catalog: ChapletCatalog,
-    currentId: String?,
-    isoToday: Int,
-    onPick: (Chaplet) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val design = LocalAppDesign.current
-    val p = design.palette
-    val styles = LocalAppTextStyles.current
-    val landscape = appWindowClass() == AppWindowClass.LandscapePhone
-    var query by rememberSaveable { mutableStateOf("") }
-    AppSheet(
-        onDismiss = onDismiss,
-        title = lang.pick("Otras coronillas", "Other chaplets", "Outros terços"),
-        tag = "chaplet_catalog",
-        wide = landscape
-    ) {
-        AppSearchField(
-            value = query, onValueChange = { query = it },
-            placeholder = lang.pick("Buscar coronilla", "Search chaplets", "Buscar terço"),
-            modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("chaplet_search")
-        )
-        Spacer(Modifier.height(design.spacing.cardGap))
-        val list: @Composable (List<Chaplet>, String) -> Unit = { items, prefix ->
-            AppListGroup {
-                items.forEachIndexed { i, c ->
-                    ChapletRow(c, lang, c.id == currentId, "$prefix${c.id}") { onPick(c) }
-                    if (i < items.lastIndex) Box(Modifier.fillMaxWidth().padding(start = 74.dp).height(0.5.dp).background(p.separator))
-                }
-            }
-        }
-        if (query.isNotBlank()) {
-            val found = searchChaplets(catalog.all, query, lang)
-            if (found.isEmpty()) {
-                Text(
-                    lang.pick("Ninguna coronilla coincide.", "No chaplet matches.", "Nenhum terço corresponde."),
-                    style = styles.subhead, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp, vertical = 16.dp)
-                )
-            } else list(found, "chaplet_row_")
-        } else {
-            val today = catalog.forWeekday(isoToday)
-            if (today.isNotEmpty()) {
-                CatalogHeader(lang.pick("Para hoy", "For today", "Para hoje"), "chaplet_group_today")
-                list(today, "chaplet_today_row_")
-            }
-            ChapletGroup.entries.forEach { group ->
-                val items = catalog.inGroup(group)
-                if (items.isNotEmpty()) {
-                    CatalogHeader(groupTitle(group, lang), "chaplet_group_${group.key}")
-                    list(items, "chaplet_row_")
-                }
-            }
-        }
-        Spacer(Modifier.height(16.dp))
     }
 }
 

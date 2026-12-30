@@ -1,0 +1,125 @@
+## settings | Avisos y ajustes | Reminders and settings | Avisos e ajustes
+@reminders REMINDERS
+t Recordatorios | Reminders | Lembretes
+w Avisos diarios para rezar, leer o hacer el examen, a la hora que elijas. | Daily notices to pray, read or make the examen, at the time you choose. | Avisos diários para rezar, ler ou fazer o exame, na hora que você escolher.
+y Para que el día no se lleve por delante la oración. | So that the day does not sweep prayer away. | Para que o dia não leve embora a oração.
+s En Inicio, toca la campana. | On Home, tap the bell. | No Início, toque no sino.
+s Permite las notificaciones y enciende el aviso que quieras. | Allow notifications and turn on the notice you want. | Permita as notificações e ligue o aviso que quiser.
+s Toca su nombre para cambiar la hora. | Tap its name to change the time. | Toque no nome para mudar a hora.
+s Elige la hora y el estilo: discreto, o a pantalla completa con la oración. Toca Guardar. | Choose the time and the style: discreet, or full screen with the prayer. Tap Save. | Escolha a hora e o estilo: discreto, ou em tela cheia com a oração. Toque em Salvar.
+s Elegir calendario lleva el aviso también a tu Google Calendar. | Choose calendar adds the reminder to your Google Calendar too. | Escolher calendário leva o aviso também ao seu Google Calendar.
+e Ángelus a las 12:00 en pantalla completa: el teléfono te muestra la oración. | Angelus at 12:00, full screen: the phone shows you the prayer. | Ângelus às 12:00 em tela cheia: o celular mostra a oração.
+@notices REMINDERS
+t Avisos litúrgicos | Liturgical notices | Avisos litúrgicos
+w Avisos que siguen el calendario de la Iglesia: tiempos, fiestas, domingo, precepto y ayuno. | Notices that follow the Church’s calendar: seasons, feasts, Sunday, holy days and fasting. | Avisos que seguem o calendário da Igreja: tempos, festas, domingo, preceito e jejum.
+y Para no enterarte tarde de una fiesta o de un día de ayuno. | So you do not find out late about a feast or a fast day. | Para não descobrir tarde uma festa ou um dia de jejum.
+s Baja en Recordatorios. Aquí eliges los avisos de cada tiempo y de las fiestas. | Scroll down in Reminders. Here you choose the notices for seasons and feasts. | Desça em Lembretes. Aqui você escolhe os avisos dos tempos e das festas.
+s Activa Misa del domingo, Ayuno y abstinencia, Día del plan de lectura y otros. | Turn on Sunday Mass, Fasting and abstinence, Reading plan day and others. | Ative Missa do domingo, Jejum e abstinência, Dia do plano de leitura e outros.
+s Los días de precepto cambian según el país. Toca la fila para elegir los tuyos. | Holy days of obligation vary from country to country. Tap the row to choose yours. | Os dias de preceito mudam de país para país. Toque na linha para escolher os seus.
+s Marca los días que obligan en tu país y toca Guardar. | Tick the days that oblige in your country and tap Save. | Marque os dias que obrigam no seu país e toque em Salvar.
+e Activa Ayuno y abstinencia: la víspera del Miércoles de Ceniza te avisará. | Turn on Fasting and abstinence: it will tell you on the eve of Ash Wednesday. | Ative Jejum e abstinência: ele avisará na véspera da Quarta-feira de Cinzas.
+@reminders_check REMINDERS
+t Comprobar que los avisos llegan | Check that the reminders arrive | Verificar se os avisos chegam
+w Muestra qué permisos faltan y envía un aviso de prueba. | Shows which permissions are missing and sends a test notice. | Mostra quais permissões faltam e envia um aviso de teste.
+y Para que los recordatorios suenen de verdad y a su hora. | So the reminders really arrive, and on time. | Para que os lembretes cheguem de verdade e na hora certa.
+s Toca Enviar notificación de prueba y mira tu panel. Si falta algún permiso, un aviso arriba te lo pide. | Tap Send test notification and look at your panel. If a permission is missing, a notice at the top asks for it. | Toque em Enviar notificação de teste e veja seu painel. Se faltar alguma permissão, um aviso no alto a pede.
+e ¿El Ángelus llega tarde? Permite las alarmas exactas y envía una prueba. | Does the Angelus arrive late? Allow exact alarms and send a test. | O Ângelus chega atrasado? Permita os alarmes exatos e envie um teste.
+@reminders_novena REMINDERS
+t Contar una novena propia | Count your own novena | Contar uma novena sua
+w Lleva la cuenta de los nueve días de una novena que rezas con otro texto. | Keeps count of the nine days of a novena you pray from another text. | Conta os nove dias de uma novena que você reza com outro texto.
+y Para novenas de tu parroquia o de un libro. | For novenas from your parish or a book. | Para novenas da sua paróquia ou de um livro.
+s En Recordatorios, baja a Novena, escribe el nombre y toca Iniciar novena. | In Reminders, scroll to Novena, type the name and tap Start novena. | Em Lembretes, desça até Novena, escreva o nome e toque em Iniciar novena.
+s La barra avanza cada día. Terminar novena la cierra. | The bar moves on each day. Finish novena closes it. | A barra avança a cada dia. Encerrar novena a fecha.
+e Tu parroquia empieza hoy la novena a San José: escribe el nombre y tendrás la cuenta. | Your parish starts the novena to Saint Joseph today: type the name and the count is kept. | Sua paróquia começa hoje a novena a São José: escreva o nome e a conta fica feita.
+@appearance SETTINGS:APPEARANCE
+t Apariencia | Appearance | Aparência
+w El modo claro u oscuro, el color de los iconos de la barra y el tamaño del texto. | Light or dark mode, the colour of the bar’s icons and the text size. | O modo claro ou escuro, a cor dos ícones da barra e o tamanho do texto.
+y Para que la app sea cómoda a tus ojos. | To make the app easy on your eyes. | Para que o app seja confortável para os seus olhos.
+s En Explorar, baja a Ajustes y toca Apariencia. | In Explore, scroll to Settings and tap Appearance. | Em Explorar, desça até Ajustes e toque em Aparência.
+s Automático sigue al teléfono; también puedes fijar Claro u Oscuro. | Automatic follows the phone; you can also fix Light or Dark. | Automático segue o celular; você também pode fixar Claro ou Escuro.
+s Los iconos de la barra pueden llevar el color litúrgico del día o el del tema. | The bar’s icons can take the liturgical colour of the day or the theme’s. | Os ícones da barra podem ter a cor litúrgica do dia ou a do tema.
+s Cuatro tamaños de texto para toda la app. | Four text sizes for the whole app. | Quatro tamanhos de texto para todo o app.
+e En Adviento, con «Litúrgico», los iconos de la barra se vuelven morados. | In Advent, with “Liturgical”, the bar’s icons turn purple. | No Advento, com «Litúrgico», os ícones da barra ficam roxos.
+@voices SETTINGS:APPEARANCE
+t Voces y temporizador | Voices and sleep timer | Vozes e temporizador
+w La velocidad, las voces descargables, quién guía y quién responde, y cuándo se apaga. | The speed, the downloadable voices, who leads and who answers, and when it stops. | A velocidade, as vozes para baixar, quem guia e quem responde, e quando se desliga.
+y Para rezar con una voz agradable, también sin internet. | To pray with a pleasant voice, even without internet. | Para rezar com uma voz agradável, também sem internet.
+s En Apariencia, elige la velocidad de la voz. | In Appearance, choose the speed of the voice. | Em Aparência, escolha a velocidade da voz.
+s En Voces sin conexión, elige una voz. Supertonic 3 tiene diez, en tres idiomas. | In Offline voices, choose a voice. Supertonic 3 has ten, in three languages. | Em Vozes offline, escolha uma voz. Supertonic 3 tem dez, em três idiomas.
+s Toca Descargar una sola vez, mejor con wifi. Son voces sintéticas. | Tap Download just once, preferably on Wi-Fi. These are synthetic voices. | Toque em Baixar uma única vez, de preferência no wifi. São vozes sintéticas.
+s Elige quién lee y guía, y quién responde. ▶ deja oír una muestra. | Choose who reads and leads, and who answers. ▶ plays a sample. | Escolha quem lê e guia, e quem responde. ▶ toca uma amostra.
+s El temporizador apaga la voz pasado el tiempo que digas. | The sleep timer stops the voice after the time you set. | O temporizador desliga a voz depois do tempo que você disser.
+e Rosario en la cama: voz a 0,75×, dos voces distintas y temporizador de media hora. | Rosary in bed: voice at 0.75×, two different voices and a half-hour timer. | Terço na cama: voz a 0,75×, duas vozes diferentes e temporizador de meia hora.
+@voices_manage SETTINGS:APPEARANCE
+t Administrar las voces | Manage the voices | Gerenciar as vozes
+w Borra el audio que la app fue guardando y abre las voces del propio Android. | Deletes the audio the app has been keeping and opens Android’s own voices. | Apaga o áudio que o app foi guardando e abre as vozes do próprio Android.
+y Para liberar espacio o usar las voces que ya tiene tu teléfono. | To free space or use the voices your phone already has. | Para liberar espaço ou usar as vozes que o celular já tem.
+s Borrar audio generado libera espacio. La app lo vuelve a crear cuando haga falta. | Delete generated audio frees space. The app makes it again when needed. | Apagar áudio gerado libera espaço. O app cria de novo quando precisar.
+s Configurar voces de Android abre los ajustes de voz del teléfono. | Manage Android voices opens the phone’s voice settings. | Configurar vozes do Android abre os ajustes de voz do celular.
+e Te queda poco espacio: borra el audio generado y conserva la voz descargada. | You are short of space: delete the generated audio and keep the downloaded voice. | Você está com pouco espaço: apague o áudio gerado e mantenha a voz baixada.
+@accessibility SETTINGS:APPEARANCE
+t Accesibilidad | Accessibility | Acessibilidade
+w Menos movimiento, menos transparencia y más contraste. | Less motion, less transparency and more contrast. | Menos movimento, menos transparência e mais contraste.
+y Para leer sin mareos ni esfuerzo. | To read without dizziness or strain. | Para ler sem tontura nem esforço.
+s Al final de Apariencia, enciende Reducir movimiento o Reducir transparencia. | At the end of Appearance, turn on Reduce motion or Reduce transparency. | No fim de Aparência, ligue Reduzir movimento ou Reduzir transparência.
+s Mayor contraste refuerza los textos y los bordes. | Higher contrast strengthens text and edges. | Maior contraste reforça os textos e as bordas.
+e Para tus abuelos: texto en A++ y Mayor contraste. | For your grandparents: text at A++ and higher contrast. | Para seus avós: texto em A++ e maior contraste.
+@fonts SETTINGS:FONT
+t Fuente | Font | Fonte
+w La tipografía de toda la app y de la lectura. | The typeface for the whole app and for reading. | A tipografia de todo o app e da leitura.
+y Para leer con la letra que te resulte más clara. | To read in the letterforms you find clearest. | Para ler com a letra que for mais clara para você.
+s En Ajustes, toca Fuente. | In Settings, tap Font. | Em Ajustes, toque em Fonte.
+s Toca una tipografía. | Tap a typeface. | Toque em uma tipografia.
+s La muestra de arriba cambia. Toca Listo cuando te guste. | The sample at the top changes. Tap Done when you like it. | A amostra no alto muda. Toque em Concluir quando gostar.
+e Para leer despacio, como en un libro, elige EB Garamond. | To read slowly, as in a book, choose EB Garamond. | Para ler devagar, como em um livro, escolha EB Garamond.
+@language SETTINGS:LANGUAGE
+t Idioma | Language | Idioma
+w Cambia toda la app entre español, inglés y portugués. | Switches the whole app between Spanish, English and Portuguese. | Muda todo o app entre espanhol, inglês e português.
+y Para rezar en tu lengua o en la de quien te acompaña. | To pray in your language, or in that of the person beside you. | Para rezar na sua língua ou na de quem está com você.
+s En Ajustes, toca Idioma. | In Settings, tap Language. | Em Ajustes, toque em Idioma.
+s Elige uno y toca Listo. Cambian también las oraciones y las lecturas. | Choose one and tap Done. The prayers and the readings change too. | Escolha um e toque em Concluir. Mudam também as orações e as leituras.
+e Rezas el Rosario con una amiga brasileña: pasa la app a portugués y sigan juntos. | You pray the Rosary with a Brazilian friend: switch the app to Portuguese and pray together. | Você reza o Terço com um amigo argentino: passe o app para espanhol e rezem juntos.
+@calendar_rules SETTINGS:CALENDAR
+t Traslados del calendario | Calendar transfers | Transferências do calendário
+w Pasa al domingo la Epifanía, la Ascensión y el Corpus Christi. | Moves Epiphany, the Ascension and Corpus Christi to Sunday. | Passa para o domingo a Epifania, a Ascensão e o Corpus Christi.
+y Para que la app coincida con lo que se celebra en tu diócesis. | So the app matches what your diocese celebrates. | Para que o app coincida com o que se celebra na sua diocese.
+s En Ajustes, toca Calendario litúrgico. | In Settings, tap Liturgical calendar. | Em Ajustes, toque em Calendário litúrgico.
+s Enciende las fiestas que tu diócesis pasa al domingo. | Turn on the feasts your diocese moves to Sunday. | Ligue as festas que sua diocese passa para o domingo.
+e En España la Ascensión se celebra en domingo: enciende «Ascensión al domingo». | In most of the United States the Ascension is kept on Sunday: turn on its switch. | No Brasil a Ascensão é celebrada no domingo: ligue a opção.
+@backup SETTINGS:BACKUP
+t Copia de seguridad | Backup | Cópia de segurança
+w Un archivo cifrado con tu diario, hábitos, novenas y marcadores. | An encrypted file with your journal, habits, novenas and bookmarks. | Um arquivo criptografado com seu diário, hábitos, novenas e marcadores.
+y Para no perder nada si cambias de teléfono. | So you lose nothing if you change phones. | Para não perder nada se trocar de celular.
+s En Ajustes, toca Copia de seguridad. | In Settings, tap Backup. | Em Ajustes, toque em Cópia de segurança.
+s Toca Crear copia, pon una contraseña y elige dónde guardarla. | Tap the gold button, set a password and choose where to save it. | Toque no botão dourado, defina uma senha e escolha onde guardar.
+s En el teléfono nuevo, toca Abrir una copia. Sin la contraseña no se puede abrir. | On the new phone, tap the second button to open the copy. Without the password it cannot be opened. | No celular novo, toque no segundo botão para abrir a cópia. Sem a senha ela não abre.
+e Antes de cambiar de teléfono, crea la copia y guárdala en tu nube. | Before changing phones, make the backup and keep it in your cloud. | Antes de trocar de celular, crie a cópia e guarde na sua nuvem.
+@updates SETTINGS:UPDATES
+t Actualizaciones | Updates | Atualizações
+w Dice qué versión tienes y descarga la nueva cuando sale. | Tells you which version you have and downloads the new one when it comes out. | Diz qual versão você tem e baixa a nova quando sai.
+y Para tener las mejoras y correcciones más recientes. | To have the latest improvements and fixes. | Para ter as melhorias e correções mais recentes.
+s En Ajustes, toca Actualizaciones. | In Settings, tap Updates. | Em Ajustes, toque em Atualizações.
+s Toca Buscar de nuevo, o deja que la app busque una vez al día. | Tap the button to check again, or let the app check once a day. | Toque no botão para buscar de novo, ou deixe o app buscar uma vez por dia.
+e Si ves una versión disponible, descárgala con wifi: tus datos se conservan. | If you see a version available, download it on Wi-Fi: your data is kept. | Se aparecer uma versão disponível, baixe no wifi: seus dados são mantidos.
+@widgets NONE
+t Widgets | Widgets | Widgets
+w Seis tarjetas para la pantalla de inicio del teléfono. | Six cards for your phone’s home screen. | Seis cartões para a tela inicial do celular.
+y Para ver lo esencial y entrar con un toque, sin abrir la app. | To see the essentials and enter with one tap, without opening the app. | Para ver o essencial e entrar com um toque, sem abrir o app.
+s Día litúrgico muestra la celebración y el Evangelio. Mi camino, tus hábitos y tu novena o plan. | Liturgical day shows the celebration and the Gospel. My path, your habits and your novena or plan. | Dia litúrgico mostra a celebração e o Evangelho. Meu caminho, seus hábitos e sua novena ou plano.
+s Mis prácticas cuenta lo hecho hoy. Tentaciones y victorias registra una victoria con un toque. | My practices counts what you did today. Temptations and victories records a victory with one tap. | Minhas práticas conta o que foi feito hoje. Tentações e vitórias registra uma vitória com um toque.
+s Los relojes añaden la oración del momento, los hábitos, la abstinencia y el clima de tu ciudad. | The clocks add the prayer of the moment, the habits, abstinence and your city’s weather. | Os relógios acrescentam a oração do momento, os hábitos, a abstinência e o clima da sua cidade.
+e Mantén pulsada la pantalla de inicio, toca Widgets, busca Catholic1 y arrastra «Día litúrgico». | Press and hold the home screen, tap Widgets, find Catholic1 and drag “Liturgical day”. | Mantenha pressionada a tela inicial, toque em Widgets, procure Catholic1 e arraste «Dia litúrgico».
+@support SETTINGS:ERRORS
+t Enviar un informe de errores | Send an error report | Enviar um relatório de erros
+w Prepara un informe técnico de los fallos, sin tu diario ni tus notas. | Prepares a technical report of any failures, without your journal or notes. | Prepara um relatório técnico das falhas, sem seu diário nem suas notas.
+y Para ayudar a corregir un problema. | To help fix a problem. | Para ajudar a corrigir um problema.
+s En Ajustes, toca Enviar informe de errores. | In Settings, tap Send error report. | Em Ajustes, toque em Enviar relatório de erros.
+s Lee qué incluye y toca Compartir informe. Tú eliges con quién. | Read what it includes and share it. You choose with whom. | Leia o que inclui e compartilhe. Você escolhe com quem.
+e La app se cerró durante el Rosario: envía el informe y di qué estabas haciendo. | The app closed during the Rosary: send the report and say what you were doing. | O app fechou durante o Terço: envie o relatório e diga o que estava fazendo.
+@licenses LICENSES
+t Créditos y licencias | Credits and licences | Créditos e licenças
+w De dónde vienen las imágenes, los textos, las tipografías y las voces. | Where the pictures, the texts, the typefaces and the voices come from. | De onde vêm as imagens, os textos, as tipografias e as vozes.
+y Para reconocer a sus autores y consultar las fuentes. | To credit their authors and check the sources. | Para reconhecer os autores e consultar as fontes.
+s Al final de Ajustes, toca Licencias o Créditos de las imágenes. | At the end of Settings, tap Licenses or Image credits. | No fim de Ajustes, toque em Licenças ou Créditos das imagens.
+s Toca una fila para leer la licencia completa. | Tap a row to read the full licence. | Toque em uma linha para ler a licença completa.
+e ¿Te gustó un cuadro? Busca su autor en Créditos de las imágenes. | Did you like a painting? Find its author in Image credits. | Gostou de um quadro? Procure o autor em Créditos das imagens.

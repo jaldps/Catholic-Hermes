@@ -1,0 +1,53 @@
+# t title · w what it does · y what it is for · s one line per picture of scenes.txt · e example.  Always es | en | pt.
+## start | Empezar | Getting started | Começar
+@tabs HOME
+t Las cinco pestañas | The five tabs | As cinco abas
+w La barra de abajo lleva a las cinco partes de la app: Inicio, Orar, Leer, Mi camino y Explorar. | The bar at the bottom takes you to the five parts of the app: Home, Pray, Read, Path and Explore. | A barra de baixo leva às cinco partes do app: Início, Orar, Ler, Rota e Explorar.
+y Para saber siempre dónde estás y llegar a todo en uno o dos toques. | So you always know where you are and reach everything in one or two taps. | Para saber sempre onde você está e chegar a tudo em um ou dois toques.
+s Inicio reúne lo de hoy. Toca Orar para ir a las oraciones. | Home gathers what is for today. Tap Pray to reach the prayers. | O Início reúne o que é de hoje. Toque em Orar para ir às orações.
+s En Orar están las oraciones, el Rosario, las novenas y las coronillas. Toca Leer. | Pray holds the prayers, the Rosary, the novenas and the chaplets. Tap Read. | Em Orar estão as orações, o Terço, as novenas e outros terços. Toque em Ler.
+s En Leer están la Biblia, la Misa y el estudio. Toca Mi camino. | Read holds the Bible, the Mass and the study courses. Tap Path. | Em Ler estão a Bíblia, a Missa e o estudo. Toque em Rota.
+s Mi camino guarda tus hábitos, tu diario y tus prácticas. Toca Explorar. | My path keeps your habits, your journal and your practices. Tap Explore. | Meu caminho guarda seus hábitos, seu diário e suas práticas. Toque em Explorar.
+s Explorar tiene el Catecismo, los santos, las parroquias, los ajustes y este tutorial. | Explore has the Catechism, the saints, the parishes, the settings and this tutorial. | Explorar tem o Catecismo, os santos, as paróquias, os ajustes e este tutorial.
+e ¿Quieres rezar el Rosario? Orar › Rosario. ¿Cambiar el tamaño de letra? Explorar › Apariencia. | Want to pray the Rosary? Pray › Rosary. Change the text size? Explore › Appearance. | Quer rezar o Terço? Orar › Terço. Mudar o tamanho da letra? Explorar › Aparência.
+@first_steps BEGINNER
+t Primeros pasos | First steps | Primeiros passos
+w Un camino de siete pasos cortos para empezar o volver a la fe. | A path of seven short steps to begin the faith, or return to it. | Um caminho de sete passos curtos para começar na fé ou voltar a ela.
+y Para quien no sabe por dónde empezar: cada paso propone una sola cosa. | For anyone unsure where to start: each step suggests just one thing. | Para quem não sabe por onde começar: cada passo propõe uma única coisa.
+s En Inicio, busca «Comienza aquí» y toca Dar un primer paso. | On Home, find “Start here” and tap Take a first step. | No Início, procure «Comece aqui» e toque em Dar um primeiro passo.
+s Lee el paso. El botón dorado abre lo que propone; Paso siguiente avanza. | Read the step. The gold button opens what it suggests; Next step moves on. | Leia o passo. O botão dourado abre o que ele propõe; Próximo passo avança.
+s Cuando termines, toca Paso siguiente. Puedes saltar cualquiera. | When you finish, tap Next step. You can skip any of them. | Quando terminar, toque em Próximo passo. Você pode pular qualquer um.
+s Más abajo ves el camino entero: toca un paso para ir directo a él. | Further down you see the whole path: tap a step to go straight to it. | Mais abaixo você vê o caminho inteiro: toque em um passo para ir direto a ele.
+e Hoy solo tienes cinco minutos: abre «Conoce a Jesús», lee Juan 1,35-39 y quédate con una frase. | You only have five minutes today: open “Meet Jesus”, read John 1:35-39 and keep one phrase. | Hoje você só tem cinco minutos: abra «Conheça Jesus», leia João 1,35-39 e guarde uma frase.
+@profile SETTINGS:PROFILE
+t Tu perfil | Your profile | Seu perfil
+w Dos preguntas: cómo vienes a la fe y cuánto tiempo tienes. | Two questions: how you come to the faith and how much time you have. | Duas perguntas: como você chega à fé e quanto tempo tem.
+y Para que Inicio te proponga algo a tu medida. | So Home suggests something that fits you. | Para que o Início proponha algo na sua medida.
+s En Explorar, baja a Ajustes y toca Tu perfil. | In Explore, scroll down to Settings and tap Your profile. | Em Explorar, desça até Ajustes e toque em Seu perfil.
+s Elige cómo vienes: explorando, regresando o practicando. | Choose how you come: exploring, returning or practising. | Escolha como você chega: explorando, voltando ou praticando.
+s Elige el tiempo que tienes hoy: 2, 5 o 10 minutos. | Choose the time you have today: 2, 5 or 10 minutes. | Escolha o tempo que você tem hoje: 2, 5 ou 10 minutos.
+s Toca Listo. Puedes cambiarlo cuando quieras. | Tap Done. You can change it whenever you like. | Toque em Pronto. Você pode mudar quando quiser.
+e Vuelves a la Iglesia después de años y tienes poco tiempo: «Estoy regresando» y «2 min». | You are coming back to the Church after years and have little time: “I'm returning” and “2 min”. | Você volta à Igreja depois de anos e tem pouco tempo: «Estou voltando» e «2 min».
+@search SEARCH
+t Buscar en toda la app | Search the whole app | Buscar em todo o app
+w Un solo buscador para oraciones, santos, Catecismo, cursos, órdenes, Biblia y más. | One search for prayers, saints, the Catechism, courses, orders, the Bible and more. | Uma única busca para orações, santos, Catecismo, cursos, ordens, Bíblia e mais.
+y Para encontrar algo cuando no sabes en qué parte está. | To find something when you do not know where it is. | Para encontrar algo quando você não sabe onde está.
+s Toca la lupa, arriba en Inicio. | Tap the magnifying glass at the top of Home. | Toque na lupa, no alto do Início.
+s Escribe una palabra. También vale una cita, como «Jn 3,16». | Type a word. A reference such as “Jn 3:16” works too. | Escreva uma palavra. Também vale uma citação, como «Jo 3,16».
+s Los resultados salen agrupados: cursos, órdenes, Biblia… Toca uno para abrirlo. | Results come in groups: courses, orders, the Bible… Tap one to open it. | Os resultados vêm agrupados: cursos, ordens, Bíblia… Toque em um para abrir.
+e Escribe «paz» y verás lecciones, órdenes religiosas y versículos que hablan de la paz. | Type “peace” and you will see lessons, religious orders and verses about peace. | Escreva «paz» e verá lições, ordens religiosas e versículos que falam da paz.
+@listen PRAYERS
+t Escuchar, ampliar y guardar | Listen, enlarge and save | Ouvir, ampliar e guardar
+w Todas las páginas de lectura tienen la misma barra: escuchar, letra (Aa) y marcador. | Reading pages share one bar: listen, text (Aa) and bookmark. | As páginas de leitura têm a mesma barra: ouvir, letra (Aa) e marcador.
+y Para rezar con los ojos cerrados, leer sin esfuerzo y volver luego a la página. | To pray with your eyes closed, read without strain and return to the page later. | Para rezar de olhos fechados, ler sem esforço e voltar depois à página.
+s Toca ▶ para que la app lea en voz alta; vuelve a tocar para pausar. | Tap ▶ and the app reads aloud; tap again to pause. | Toque em ▶ para o app ler em voz alta; toque de novo para pausar.
+s Toca Aa para cambiar la letra. | Tap Aa to change the text. | Toque em Aa para mudar a letra.
+s Elige el tamaño y la tipografía. El cambio se ve al momento. | Choose the size and the font. The change shows at once. | Escolha o tamanho e a fonte. A mudança aparece na hora.
+s Toca el marcador para guardar la página en Mis marcadores. | Tap the bookmark to save the page in My bookmarks. | Toque no marcador para guardar a página em Meus marcadores.
+e De noche, abre el Padre Nuestro, toca ▶ y rézalo sin mirar la pantalla. | At night, open the Our Father, tap ▶ and pray it without looking at the screen. | À noite, abra o Pai-Nosso, toque em ▶ e reze sem olhar para a tela.
+@tutorial MORE
+t Este tutorial | This tutorial | Este tutorial
+w Explica toda la app de tres maneras: en texto, interactivo y en video. | It explains the whole app in three ways: written, interactive and on video. | Explica todo o app de três maneiras: em texto, interativo e em vídeo.
+y Para aprender a tu manera y volver a cualquier tema cuando lo necesites. | To learn in the way that suits you and return to any topic when you need it. | Para aprender do seu jeito e voltar a qualquer tema quando precisar.
+s En Explorar, baja a «Tutorial de la app» y elige: En texto, Interactivo o En video. | In Explore, scroll to “App tutorial” and choose: Written, Interactive or Video. | Em Explorar, desça até «Tutorial do app» e escolha: Em texto, Interativo ou Em vídeo.
+e ¿No recuerdas cómo se hace un ramillete? Abre En texto y busca «ramillete». | Can’t remember how to make a bouquet? Open Written and search “bouquet”. | Não lembra como se faz um ramalhete? Abra Em texto e busque «ramalhete».

@@ -12,6 +12,7 @@ import com.example.data.repository.ChapletCatalog
 import com.example.data.repository.ChapletPrayers
 import com.example.data.repository.PrayerAndNovenaData
 import com.example.data.repository.PrayerDetailsCatalog
+import com.example.ui.screens.ChapletLaunch
 import com.example.ui.screens.ChapletVariables
 import com.example.ui.screens.ChapletVariablesMemory
 import com.example.ui.screens.DeceasedGender
@@ -70,10 +71,10 @@ class ChapletVariablesTest {
         val activity = compose.activity
         val repo = CatholicDataRepository(activity).apply { setLanguage(AppLanguage.ES) }
         val audio = LiturgicalTtsManager(activity).also { voice = it }
+        ChapletLaunch.request("coronilla-difuntos-45")
         compose.setContent { SanctaFidesTheme(reduceMotion = true) {
             CompositionLocalProvider(LocalInspectionMode provides true) { RosaryScreen(repo, audio, AppLanguage.ES, initialTab = 2) }
         } }
-        compose.onNodeWithTag("chaplet_row_coronilla-difuntos-45").performScrollTo().performClick()
         compose.onNodeWithTag("chaplet_variables_sheet").assertExists()
         compose.onNodeWithTag("chaplet_answer_name").performTextInput("Zacarías Quimbaya")
         compose.onNodeWithText("Ella").performClick()

@@ -30,6 +30,9 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Article
+import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.Collections
 import androidx.compose.material.icons.outlined.Description
@@ -142,6 +145,7 @@ fun MoreScreen(
     sections: List<MoreSection>,
     onOpenBeginner: () -> Unit = {},
     onOpenLicenses: (() -> Unit)? = null,
+    onOpenTutorial: ((AppDestination) -> Unit)? = null,
     showBeginner: Boolean = false
 ) {
     val insets = AppEdgeToEdge()
@@ -183,6 +187,14 @@ fun MoreScreen(
         tag = "nav_beginner",
         onOpen = onOpenBeginner
     )
+    val tutorialTitle = pick("Tutorial de la app", "App tutorial", "Tutorial do app")
+    val tutorials = onOpenTutorial?.let { open ->
+        listOf(
+            Triple(AppDestination.TUTORIAL_TEXT, pick("En texto", "Written", "Em texto"), Icons.AutoMirrored.Outlined.Article),
+            Triple(AppDestination.TUTORIAL_GUIDED, pick("Interactivo", "Interactive", "Interativo"), Icons.Outlined.TouchApp),
+            Triple(AppDestination.TUTORIAL_VIDEO, pick("En video", "Video", "Em vídeo"), Icons.Outlined.PlayCircle)
+        ).map { (to, label, icon) -> MoreEntry(label, to.iconSlot, to.tag, icon = icon) { open(to) } }
+    }.orEmpty()
     val information = listOfNotNull(
         MoreEntry(
             title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
@@ -252,6 +264,12 @@ fun MoreScreen(
                 Column(Modifier.weight(0.54f).fillMaxHeight().landscapeTopFade(false, rightScroll.canScrollBackward).verticalScroll(rightScroll).padding(end = 8.dp, bottom = safeBottom + 16.dp)
                     .testTag("more_screen")) {
                   LandscapeGutter(Modifier.testTag("more_sections_grid")) {
+                    if (tutorials.isNotEmpty()) {
+                        AppSectionHeader(tutorialTitle)
+                        AppGrid(tutorials, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
+                            LandscapeTile(label = entry.title, icon = glyphFor(entry), onClick = entry.onOpen, modifier = m, tag = entry.tag)
+                        }
+                    }
                     rightGroups.forEachIndexed { i, (title, entries) ->
                         AppSectionHeader(title)
                         EntryGroup(entries, currentLanguage, modeFallback)
@@ -328,6 +346,14 @@ fun MoreScreen(
                         modifier = m,
                         tag = entry.tag
                     )
+                }
+            }
+        }
+        if (tutorials.isNotEmpty()) {
+            header("tutorial", tutorialTitle)
+            item(key = "more_tutorial") {
+                AppGrid(tutorials, columns = 3, spacing = 12.dp) { entry, m ->
+                    AppCategoryTile(label = entry.title, icon = glyphFor(entry), onClick = entry.onOpen, modifier = m, tag = entry.tag)
                 }
             }
         }
@@ -440,7 +466,7 @@ private fun studyCardInfo(tag: String, language: AppLanguage): StudyCardInfo? {
         "nav_study_doctrine" -> StudyCardInfo(
             "heroes/lumen/doctrine.jpg",
             pick("Doctrina", "Doctrine", "Doutrina"),
-            pick("Mandamientos, virtudes y la Didaché", "Commandments, virtues and the Didache", "Mandamentos, virtudes e a Didaché")
+            pick("Mandamientos, virtudes y la Didaché", "Commandments, virtues and the Didache", "Mandamentos, virtudes e a Didaqué")
         )
         "nav_study_mary_jesus" -> StudyCardInfo(
             "heroes/lumen/mary_jesus.jpg",

@@ -63,9 +63,6 @@ class T071ChapletShotsTest {
                     compose.onNodeWithTag("chaplet_image_credit", useUnmergedTree = true).performScrollTo()
                     shot("siete_dolores_credito")
                 }
-                compose.onNodeWithTag("other_chaplets_segment").performScrollTo().performClick()
-                compose.waitForIdle()
-                shot("catalogo")
             }
         } finally {
             ChapletCatalog.override = null

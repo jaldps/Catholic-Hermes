@@ -1304,6 +1304,38 @@ object LumenKit : AppKit {
                     w + spare * w / widths.sum() + selectedExtra * (1f - kotlin.math.abs(at - i)).coerceIn(0f, 1f)
                 }
             }
+            // Five or more words that cannot share one line even compact take two, so none hides off the edge.
+            if (scrolling && compact && options.size >= 5) {
+                val perRow = (options.size + 1) / 2
+                val room = maxWidth.value - 8f - (perRow - 1) * 4f
+                val rowLabels = if (textWidthsOf(options).max() + 16f <= room / perRow) options else compactOptions
+                Column(Modifier.fillMaxWidth().lumenGlass(shape, lifted = false).clip(shape).padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    options.indices.chunked(perRow).forEach { row ->
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            row.forEach { index ->
+                                val active = index == selectedIndex
+                                val description = optionDescriptions.getOrNull(index) ?: options[index].takeIf { it != rowLabels[index] }
+                                Box(
+                                    Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp)
+                                        .then(if (!active) Modifier else if (design.isSanctuary) Modifier.clip(shape).background(p.action) else Modifier.liquidPane(shape, thumb))
+                                        .clip(shape)
+                                        .lumenPress({ onSelect(index) }, role = Role.Tab, shape = shape)
+                                        .semantics { selected = active; description?.let { contentDescription = it } }
+                                        .then(optionTags.getOrNull(index)?.let { Modifier.testTag(it) } ?: Modifier)
+                                        .padding(horizontal = 4.dp, vertical = 11.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(rowLabels[index], style = styles.subhead.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
+                                        color = if (active) onThumb else if (design.isCatholic1) p.textPrimary else p.textSecondary,
+                                        textAlign = TextAlign.Center,
+                                        modifier = if (description != null) Modifier.clearAndSetSemantics {} else Modifier)
+                                }
+                            }
+                        }
+                    }
+                }
+                return@BoxWithConstraints
+            }
             // A scrolling track keeps the chosen segment in view (centred when it can be).
             if (scrolling) LaunchedEffect(selectedIndex) {
                 val i = selectedIndex.coerceIn(0, options.lastIndex)

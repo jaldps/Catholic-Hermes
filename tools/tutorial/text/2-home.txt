@@ -1,0 +1,50 @@
+## home | Inicio | Home | Início
+@home_moment HOME
+t La oración del momento | The prayer of the moment | A oração do momento
+w Inicio propone la oración que toca según la hora y la siguiente del día. | Home suggests the prayer for this hour and the next one of the day. | O Início propõe a oração desta hora e a próxima do dia.
+y Para rezar a lo largo del día sin tener que pensar qué toca. | To pray through the day without having to think what comes next. | Para rezar ao longo do dia sem precisar pensar no que vem.
+s En Inicio, busca «Oración del momento». | On Home, find “Pray now”. | No Início, procure «Oração do momento».
+s Toca una fila para abrirla. Aquí, el Ritual de la mañana. | Tap a row to open it. Here, the Morning ritual. | Toque em uma linha para abrir. Aqui, o Ritual da manhã.
+s Reza las oraciones en orden, bajando por la página. | Pray the prayers in order, moving down the page. | Reze as orações em ordem, descendo pela página.
+e Al mediodía verás el Ángelus; a las tres, la Coronilla de la Divina Misericordia; de noche, el Ritual de la noche. | At noon you will see the Angelus; at three, the Divine Mercy Chaplet; at night, the Night ritual. | Ao meio-dia você verá o Ângelus; às três, o Terço da Divina Misericórdia; à noite, o Ritual da noite.
+@home_church HOME
+t Hoy en la Iglesia | Today in the Church | Hoje na Igreja
+w El día litúrgico, las lecturas de la Misa, los santos de hoy y las parroquias cercanas. | The liturgical day, the Mass readings, today’s saints and nearby parishes. | O dia litúrgico, as leituras da Missa, os santos de hoje e as paróquias próximas.
+y Para vivir el día unido a la Iglesia. | To live the day united with the Church. | Para viver o dia unido à Igreja.
+s La primera tarjeta dice el tiempo litúrgico y la celebración. Tócala para ver el calendario. | The first card gives the liturgical season and celebration. Tap it to see the calendar. | O primeiro cartão mostra o tempo litúrgico e a celebração. Toque para ver o calendário.
+s Debajo tienes la Liturgia del día, el Martirologio y las parroquias. | Below are today’s liturgy, the Martyrology and the parishes. | Abaixo estão a Liturgia de hoje, o Martirológio e as paróquias.
+s Toca «Más para hoy» para abrir otras lecturas. | Tap “More for today” to open other readings. | Toque em «Mais para hoje» para abrir outras leituras.
+s Aparecen el versículo y la pregunta del día. | The verse and the question of the day appear. | Aparecem o versículo e a pergunta do dia.
+e Antes de ir a trabajar, toca Liturgia del día y lee el Evangelio. | Before work, tap Today’s liturgy and read the Gospel. | Antes do trabalho, toque em Liturgia de hoje e leia o Evangelho.
+@home_verse HOME
+t Versículo y pregunta del día | Verse and question of the day | Versículo e pergunta do dia
+w Un versículo de la Biblia y una pregunta sobre la fe, nuevos cada día. | A Bible verse and a question about the faith, new each day. | Um versículo da Bíblia e uma pergunta sobre a fé, novos a cada dia.
+y Para tener una idea con la que rezar y aprender algo en un minuto. | To have a thought to pray with and learn something in a minute. | Para ter uma ideia com que rezar e aprender algo em um minuto.
+s En «Más para hoy», toca Leer este pasaje para verlo en su capítulo. | In “More for today”, tap Read this passage to see it in its chapter. | Em «Mais para hoje», toque em Ler esta passagem para vê-la no capítulo.
+s Toca Leer respuesta para abrir la explicación. El icono de al lado comparte la pregunta. | Tap Read answer to open the explanation. The icon beside it shares the question. | Toque em Ler resposta para abrir a explicação. O ícone ao lado compartilha a pergunta.
+e Comparte la pregunta del día en el grupo de la familia y coméntenla en la cena. | Share the question of the day with your family group and talk about it at dinner. | Compartilhe a pergunta do dia no grupo da família e conversem no jantar.
+@home_practices HOME
+t Mis prácticas en Inicio | My practices on Home | Minhas práticas no Início
+w Un resumen de tus hábitos de hoy, un acceso a Tentaciones y victorias, y la obra de misericordia de la semana. | A summary of today’s habits, a shortcut to Temptations and victories, and the work of mercy of the week. | Um resumo dos seus hábitos de hoje, um acesso a Tentações e vitórias e a obra de misericórdia da semana.
+y Para ver de un vistazo cómo va el día y qué puedes hacer por alguien. | To see at a glance how the day is going and what you can do for someone. | Para ver num relance como vai o dia e o que você pode fazer por alguém.
+s El círculo cuenta las prácticas hechas hoy. Tócalo para marcar tus hábitos. | The circle counts today’s practices. Tap it to tick your habits. | O círculo conta as práticas feitas hoje. Toque nele para marcar seus hábitos.
+s Tentaciones y victorias abre la ayuda para un momento difícil. | Temptations and victories opens help for a hard moment. | Tentações e vitórias abre a ajuda para um momento difícil.
+s Toca la obra de misericordia de la semana para leerla. | Tap the work of mercy of the week to read it. | Toque na obra de misericórdia da semana para ler.
+s Lee la propuesta concreta y busca un momento para hacerla. | Read the concrete suggestion and find a moment to do it. | Leia a proposta concreta e procure um momento para fazê-la.
+e Esta semana: «Corregir con caridad». Habla a solas con un amigo, sin herirlo. | This week: “Correct with charity”. Speak privately with a friend, without hurting them. | Nesta semana: «Corrigir com caridade». Fale a sós com um amigo, sem feri-lo.
+@home_saint HOME
+t Santo del día y seguir donde ibas | Saint of the day and picking up where you left off | Santo do dia e continuar de onde parou
+w Inicio presenta al santo de hoy y te devuelve al Rosario o la coronilla que dejaste a medias. | Home introduces today’s saint and takes you back to the Rosary or chaplet you left unfinished. | O Início apresenta o santo de hoje e leva você de volta ao Terço ou à coroa que deixou pela metade.
+y Para conocer a un amigo del cielo cada día y no empezar de cero si te interrumpen. | To meet a friend in heaven each day, and not start again if you are interrupted. | Para conhecer um amigo do céu a cada dia e não recomeçar do zero se for interrompido.
+s Toca «Más para hoy» y baja hasta «Santo del día» para leer su vida en breve. | Tap “More for today” and scroll to “Saint of the day” to read a short life. | Toque em «Mais para hoje» e desça até «Santo do dia» para ler sua vida em resumo.
+s Si dejaste una oración a medias, aparece «Continuar mi oración»: tócala. | If you left a prayer unfinished, “Continue my prayer” appears: tap it. | Se você deixou uma oração pela metade, aparece «Continuar minha oração»: toque nela.
+e Te llaman en el tercer misterio: al volver, toca «Continuar mi oración» y sigues en la misma cuenta. | The phone rings at the third mystery: afterwards, tap “Continue my prayer” and you are on the same bead. | O telefone toca no terceiro mistério: ao voltar, toque em «Continuar minha oração» e você segue na mesma conta.
+@martyrology MARTYROLOGY
+t Martirologio romano | Roman Martyrology | Martirológio Romano
+w La lista tradicional de los santos y mártires de cada día. | The traditional list of the saints and martyrs of each day. | A lista tradicional dos santos e mártires de cada dia.
+y Para recordar cada día a quienes vivieron y murieron por Cristo. | To remember each day those who lived and died for Christ. | Para lembrar a cada dia os que viveram e morreram por Cristo.
+s En Inicio, toca Martirologio romano. | On Home, tap Roman Martyrology. | No Início, toque em Martirológio Romano.
+s Lee los santos de hoy. Ver latín añade el texto original. | Read today’s saints. Show Latin adds the original text. | Leia os santos de hoje. Ver latim acrescenta o texto original.
+s Anterior y Siguiente cambian de día. | Previous and Next change the day. | Anterior e Seguinte mudam o dia.
+s Arriba eliges entre la traducción propia y la de Divinum Officium. | Each day has its own page. Previous takes you back. | Cada dia tem sua página. Anterior leva você de volta.
+e Busca el día de tu cumpleaños con Siguiente y descubre qué santos se recuerdan. | Move to your birthday with Next and discover which saints are remembered. | Vá até o dia do seu aniversário com Seguinte e descubra quais santos são lembrados.

@@ -13,12 +13,12 @@ import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ChapletCatalog
-import com.example.data.repository.ChapletGroup
 import com.example.data.repository.ChapletPrayers
 import com.example.data.repository.PrayerAndNovenaData
 import com.example.data.repository.PrayerDetailsCatalog
 import com.example.ui.screens.buildChapletGuide
 import com.example.ui.screens.searchChaplets
+import com.example.ui.screens.ChapletLaunch
 import com.example.ui.screens.ChapletPlan
 import com.example.ui.screens.ChapletVariablesMemory
 import com.example.ui.screens.RosaryScreen
@@ -34,7 +34,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** «Otras ▾» → the catalogue → a chaplet prayed from its first line to its last, on three different strings. */
+/** A chaplet asked for by Orar › Coronillas, prayed from its first line to its last, on three different strings. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-xhdpi")
@@ -42,6 +42,8 @@ class ChapletFlowTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private var voice: LiturgicalTtsManager? = null
     private var readerEntry by mutableIntStateOf(0)
+    private var tab by mutableIntStateOf(0)
+    private var openedChaplets = 0
 
     @Before fun fresh() {
         ChapletCatalog.override = chapletFileCatalog
@@ -50,25 +52,22 @@ class ChapletFlowTest {
     }
     @After fun close() { ChapletCatalog.override = null; ChapletVariablesMemory.clear(); voice?.release() }
 
-    private fun launch(tab: Int = 0) {
+    private fun launch(initial: Int = 0) {
+        tab = initial
         val repo = CatholicDataRepository(compose.activity).apply { setLanguage(AppLanguage.EN) }
         val audio = LiturgicalTtsManager(compose.activity).also { voice = it }
         compose.setContent { SanctaFidesTheme(reduceMotion = true) {
             CompositionLocalProvider(LocalInspectionMode provides true) {
-                key(readerEntry) { RosaryScreen(repo, audio, AppLanguage.EN, initialTab = tab) }
+                key(readerEntry) { RosaryScreen(repo, audio, AppLanguage.EN, initialTab = tab, onOpenChaplets = { openedChaplets++ }) }
             }
         } }
         compose.waitForIdle()
     }
 
-    private fun openCatalog() {
-        compose.onNodeWithTag("rosary_options_button").performClick()
-        compose.onNodeWithTag("other_chaplets_segment").performScrollTo().performClick()
-        compose.onNodeWithTag("chaplet_catalog").assertExists()
-    }
-
-    private fun pick(id: String) {
-        compose.onNodeWithTag("chaplet_row_$id").performScrollTo().performClick()
+    /** What the information page does on «Rezar»: names the chaplet and enters the reader. */
+    private fun pray(id: String) {
+        ChapletLaunch.request(id)
+        compose.runOnIdle { tab = 2; readerEntry++ }
         compose.waitForIdle()
     }
 
@@ -85,12 +84,12 @@ class ChapletFlowTest {
         compose.onNodeWithTag("prev_chaplet_step_button").assertIsEnabled()
     }
 
-    @Test fun catalogShowsSixGroupsAndSearches() {
+    @Test fun theReaderOptionsLeaveForTheChapletSection() {
         launch()
-        openCatalog()
-        ChapletGroup.entries.forEach { compose.onNodeWithTag("chaplet_group_${it.key}").performScrollTo().assertExists() }
-        compose.onNodeWithTag("chaplet_row_siete-dolores-corona").performScrollTo().assertExists()
-        compose.onNodeWithTag("chaplet_search").assertExists()
+        compose.onNodeWithTag("rosary_options_button").performClick()
+        compose.onNodeWithTag("other_chaplets_segment").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(1, openedChaplets)
     }
 
     @Test fun searchFindsByTitleSummaryAndGroupIgnoringAccents() {
@@ -102,14 +101,13 @@ class ChapletFlowTest {
     }
 
     @Test fun sevenSorrowsWalksFromFirstToLastPrayer() {
-        launch(); openCatalog(); pick("siete-dolores-corona")
-        compose.onNodeWithTag("chaplet_catalog").assertDoesNotExist()
+        launch(); pray("siete-dolores-corona")
         compose.onNodeWithTag("chaplet_bead_counter").assertExists()
         walk("siete-dolores-corona")
     }
 
     @Test fun restartingAnotherChapletKeepsTheSelectedDevotion() {
-        launch(); openCatalog(); pick("siete-dolores-corona")
+        launch(); pray("siete-dolores-corona")
         compose.onNodeWithTag("next_chaplet_step_button").performClick()
         compose.onNodeWithTag("rosary_restart_button").assertIsEnabled().performClick()
         val total = ChapletPlan(chapletFileCatalog.get("siete-dolores-corona")!!).stepCount
@@ -118,7 +116,7 @@ class ChapletFlowTest {
     }
 
     @Test fun saintAnnesChapletHasNoStringAndAsksForAnIntentionFirst() {
-        launch(); openCatalog(); pick("santa-ana-coronilla")
+        launch(); pray("santa-ana-coronilla")
         compose.onNodeWithTag("chaplet_variables_sheet").assertExists()
         compose.onNodeWithTag("chaplet_answer_intention").performTextInput("for my family")
         compose.onNodeWithTag("chaplet_variables_confirm").performClick()
@@ -128,7 +126,7 @@ class ChapletFlowTest {
     }
 
     @Test fun tearsChapletPraysVersicleAndResponseToTheEnd() {
-        launch(); openCatalog(); pick("coronilla-lagrimas")
+        launch(); pray("coronilla-lagrimas")
         // The first V/R step shows both voices: the versicle and, below it, the response.
         val steps = buildChapletGuide(chapletFileCatalog.get("coronilla-lagrimas")!!, AppLanguage.EN,
             ChapletPrayers.of(PrayerDetailsCatalog.default.mergeInto(PrayerAndNovenaData.vaticanOfficialPrayers))).guide.steps
@@ -143,19 +141,19 @@ class ChapletFlowTest {
     }
 
     @Test fun theChapletInProgressSurvivesGoingBackToTheRosary() {
-        launch(); openCatalog(); pick("san-charbel")
+        launch(); pray("san-charbel")
         repeat(4) { compose.onNodeWithTag("next_chaplet_step_button").performClick() }
         compose.onNodeWithTag("chaplet_step_counter", useUnmergedTree = true).assertTextEquals("Step 5 of ${ChapletPlan(chapletFileCatalog.get("san-charbel")!!).stepCount}")
         // The Rosary now opens from a separate entry, which recreates the reader.
-        compose.runOnIdle { readerEntry++ }
+        compose.runOnIdle { tab = 0; readerEntry++ }
         compose.onNodeWithTag("next_bead_button").assertExists()
-        openCatalog(); pick("san-charbel")
+        pray("san-charbel")
         compose.onNodeWithTag("chaplet_step_counter", useUnmergedTree = true).assertTextEquals("Step 5 of ${ChapletPlan(chapletFileCatalog.get("san-charbel")!!).stepCount}")
     }
 
-    @Test fun orarOpensTheCatalogueWhenNothingIsInProgress() {
-        launch(tab = 2)
-        compose.onNodeWithTag("chaplet_catalog").assertExists()
+    @Test fun withNoChapletAskedForOrInProgressTheReaderShowsTheRosary() {
+        launch(initial = 2)
+        compose.onNodeWithTag("next_bead_button").assertExists()
         assertTrue(chapletFileCatalog.all.isNotEmpty())
         assertEquals(55, chapletFileCatalog.all.size)
     }

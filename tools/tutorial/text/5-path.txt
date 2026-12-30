@@ -1,0 +1,112 @@
+## path | Mi camino | My path | Meu caminho
+@my_path MY_PATH
+t Tu espacio personal | Your personal space | Seu espaço pessoal
+w Reúne tus hábitos, tu oratorio, tu diario, tus prácticas, los ramilletes, los marcadores y la confesión. | It gathers your habits, your oratory, your journal, your practices, the bouquets, the bookmarks and confession. | Reúne seus hábitos, seu oratório, seu diário, suas práticas, os ramalhetes, os marcadores e a confissão.
+y Para cuidar tu vida espiritual en un solo lugar. Lo que escribes se queda en tu teléfono. | To care for your spiritual life in one place. What you write stays on your phone. | Para cuidar da sua vida espiritual em um só lugar. O que você escreve fica no seu celular.
+s Arriba ves cómo van tus hábitos de hoy. | At the top you see how today’s habits are going. | No alto você vê como vão os hábitos de hoje.
+s En Secciones está todo lo demás. | Sections holds everything else. | Em Seções está todo o resto.
+e Cada noche, entra aquí dos minutos: marca tus hábitos y escribe una línea en el diario. | Each night, come here for two minutes: tick your habits and write one line in the journal. | Toda noite, entre aqui dois minutos: marque seus hábitos e escreva uma linha no diário.
+@habits MY_PATH:HABITS
+t Hábitos | Habits | Hábitos
+w Una regla de vida con doce prácticas, de la mañana a la noche. | A rule of life with twelve practices, from morning to night. | Uma regra de vida com doze práticas, da manhã à noite.
+y Para ser constante en la oración, sin que sea una obligación. | To be constant in prayer, without it being an obligation. | Para ser constante na oração, sem que seja uma obrigação.
+s En Mi camino, toca Hábitos. | In My path, tap Habits. | Em Meu caminho, toque em Hábitos.
+s Toca el círculo de una práctica cuando la hagas. | Tap a practice’s circle when you do it. | Toque no círculo de uma prática quando a fizer.
+s Queda marcada y el contador sube. Tocar el nombre abre la oración. | It is ticked and the counter goes up. Tapping the name opens the prayer. | Ela fica marcada e o contador sobe. Tocar no nome abre a oração.
+s Más abajo, el calendario Fidelidad muestra los días en que rezaste. | Further down, the Fidelity calendar shows the days you prayed. | Mais abaixo, o calendário Fidelidade mostra os dias em que você rezou.
+e Empieza solo con dos: el ofrecimiento del día y el examen de la noche. | Begin with just two: the offering of the day and the night examen. | Comece só com dois: o oferecimento do dia e o exame da noite.
+@habits_summary MY_PATH:HABITS
+t Resumen de hábitos | Habits summary | Resumo de hábitos
+w Cuántas prácticas llevas hoy, este mes y en cuántos días. | How many practices you have done today, this month and on how many days. | Quantas práticas você fez hoje, neste mês e em quantos dias.
+y Para ver con serenidad qué te cuesta más. | To see calmly what you find hardest. | Para ver com serenidade o que custa mais a você.
+s En Hábitos, toca el gráfico, arriba a la derecha. | In Habits, tap the chart at the top right. | Em Hábitos, toque no gráfico, no alto à direita.
+s Cada práctica tiene su propia barra. | Each practice has its own bar. | Cada prática tem sua própria barra.
+e Si la lectura espiritual va a cero, pon un recordatorio de lectura a las nueve de la noche. | If spiritual reading is at zero, set a reading reminder for nine in the evening. | Se a leitura espiritual está em zero, ponha um lembrete de leitura às nove da noite.
+@temptations MY_PATH:TEMPTATIONS
+t En la tentación | In temptation | Na tentação
+w Ayuda para el momento difícil y un registro privado de victorias y caídas. | Help for the hard moment, and a private record of victories and falls. | Ajuda para o momento difícil e um registro privado de vitórias e quedas.
+y Para detenerte, rezar y volver a empezar sin desanimarte. | To stop, pray and begin again without losing heart. | Para parar, rezar e recomeçar sem desanimar.
+s En Mi camino, toca Tentaciones y victorias. | In My path, tap Temptations and victories. | Em Meu caminho, toque em Tentações e vitórias.
+s Reza el Ave María. Si venciste, toca Registrar victoria. | Pray the Hail Mary. If you overcame it, tap Record victory. | Reze a Ave-Maria. Se venceu, toque em Registrar vitória.
+s Puedes decir frente a qué y añadir una nota. Vuelve a tocar para guardar. | You can say against what, and add a note. Tap again to save. | Você pode dizer diante de quê e acrescentar uma nota. Toque de novo para salvar.
+s Queda en el calendario y en tu lista de victorias. Solo tú lo ves. | It stays in the calendar and in your list of victories. Only you see it. | Fica no calendário e na sua lista de vitórias. Só você vê.
+e Estás a punto de contestar con ira: abre esta página, reza un Ave María y espera un minuto. | You are about to answer in anger: open this page, pray a Hail Mary and wait a minute. | Você está prestes a responder com raiva: abra esta página, reze uma Ave-Maria e espere um minuto.
+@overcome MY_PATH:TEMPTATIONS
+t Vencer una tentación concreta | Overcome a particular temptation | Vencer uma tentação concreta
+w Siete guías, una por vicio, con la virtud que lo vence y consejos prácticos. | Seven guides, one for each vice, with the virtue that overcomes it and practical advice. | Sete guias, um por vício, com a virtude que o vence e conselhos práticos.
+y Para luchar con un plan, no solo con fuerza de voluntad. | To fight with a plan, not only with willpower. | Para lutar com um plano, não só com força de vontade.
+s Baja a la lista y toca la virtud que necesitas. Aquí, Paciencia. | Scroll to the list and tap the virtue you need. Here, Patience. | Desça até a lista e toque na virtude de que precisa. Aqui, Paciência.
+s Lee el consejo, reza y, si quieres, toca Más para la guía completa. | Read the advice, pray and, if you like, tap More for the full guide. | Leia o conselho, reze e, se quiser, toque em Mais para o guia completo.
+e Contra la ira, la app propone callar antes de hablar y pronunciar el nombre de Jesús. | Against anger, the app suggests silence before speaking and saying the name of Jesus. | Contra a ira, o app propõe calar antes de falar e pronunciar o nome de Jesus.
+@diary MY_PATH:DIARY
+t Diario espiritual | Spiritual journal | Diário espiritual
+w Un cuaderno privado para intenciones, agradecimientos y gracias recibidas. | A private notebook for intentions, thanks and graces received. | Um caderno privado para intenções, agradecimentos e graças recebidas.
+y Para recordar por quién rezas y cómo responde Dios. | To remember whom you pray for and how God answers. | Para lembrar por quem você reza e como Deus responde.
+s En Mi camino, toca Diario. | In My path, tap Journal. | Em Meu caminho, toque em Diário.
+s Toca Escribir la primera entrada. | Tap the button to write your first entry. | Toque no botão para escrever a primeira entrada.
+s Elige la categoría, escribe y toca Guardar. | Choose the category, write and tap Save. | Escolha a categoria, escreva e toque em Salvar.
+s Cuando Dios la conceda, toca Marcar como concedida. El lápiz corrige y la papelera borra. | When God grants it, tap Mark as granted. The pencil edits and the bin deletes. | Quando Deus conceder, toque em Marcar como concedida. O lápis corrige e a lixeira apaga.
+e Escribe «Por mi familia» hoy y vuelve a leerlo dentro de un mes. | Write “For my family” today and read it again in a month. | Escreva «Pela minha família» hoje e leia de novo daqui a um mês.
+@stations MY_PATH:PRACTICES
+t Vía Crucis | Stations of the Cross | Via-Sacra
+w Las catorce estaciones, con lectura, meditación y oración. | The fourteen stations, with reading, reflection and prayer. | As catorze estações, com leitura, meditação e oração.
+y Para acompañar a Jesús en su Pasión, sobre todo los viernes y en Cuaresma. | To go with Jesus in his Passion, above all on Fridays and in Lent. | Para acompanhar Jesus em sua Paixão, sobretudo às sextas-feiras e na Quaresma.
+s En Mi camino, toca Prácticas. | In My path, tap Practices. | Em Meu caminho, toque em Práticas.
+s Toca Vía Crucis. | Tap Stations of the Cross. | Toque em Via-Sacra.
+s Reza la estación y pasa a la siguiente con el botón de la derecha. | Pray the station and move on with the button on the right. | Reze a estação e passe à seguinte com o botão da direita.
+s ▶ la lee en voz alta. | ▶ reads it aloud. | ▶ lê em voz alta.
+e Un viernes a las tres, recorre las estaciones en tu parroquia con la app en la mano. | One Friday at three, walk the stations in your parish with the app in your hand. | Numa sexta-feira às três, percorra as estações na sua paróquia com o app na mão.
+@quiz MY_PATH:PRACTICES
+t Preguntas de fe | Faith quiz | Perguntas de fé
+w Un repaso con 104 preguntas y la explicación de cada respuesta. | A review of 104 questions, with each answer explained. | Uma revisão com 104 perguntas e a explicação de cada resposta.
+y Para aprender jugando, solo, en familia o en catequesis. | To learn by playing, alone, as a family or in catechism class. | Para aprender brincando, sozinho, em família ou na catequese.
+s En Prácticas, toca Preguntas de fe. | In Practices, tap Faith quiz. | Em Práticas, toque em Perguntas de fé.
+s Elige tu respuesta. | Choose your answer. | Escolha sua resposta.
+s Ves si acertaste y por qué. Toca Siguiente pregunta. | You see whether you were right, and why. Tap Next question. | Você vê se acertou e por quê. Toque em Próxima pergunta.
+e De viaje con los niños: uno lee, todos responden y gana quien explique mejor. | In the car with the children: one reads, all answer, and the best explanation wins. | No carro com as crianças: um lê, todos respondem e ganha quem explicar melhor.
+@chant MY_PATH:PRACTICES
+t Canto gregoriano | Gregorian chant | Canto gregoriano
+w Doce cantos tradicionales con partitura, melodía y letra traducida. | Twelve traditional chants with score, melody and translated words. | Doze cantos tradicionais com partitura, melodia e letra traduzida.
+y Para aprender a cantar lo que la Iglesia canta desde hace siglos. | To learn to sing what the Church has sung for centuries. | Para aprender a cantar o que a Igreja canta há séculos.
+s En Prácticas, toca Canto gregoriano. | In Practices, tap Gregorian chant. | Em Práticas, toque em Canto gregoriano.
+s Elige un canto. | Choose a chant. | Escolha um canto.
+s Toca Escuchar la melodía y elige tono grave o agudo. | Tap Hear the melody and choose a low or high pitch. | Toque em Ouvir a melodia e escolha tom grave ou agudo.
+s Sigue la partitura. Leer la letra muestra el latín y su traducción. | Follow the score. Read the words shows the Latin and its translation. | Siga a partitura. Ler a letra mostra o latim e a tradução.
+e Aprende la Salve Regina: escucha una línea, cántala y pasa a la siguiente. | Learn the Salve Regina: listen to one line, sing it and go on to the next. | Aprenda a Salve Regina: ouça uma linha, cante e passe à seguinte.
+@bouquet MY_PATH:BOUQUET
+t Ramillete espiritual | Spiritual bouquet | Ramalhete espiritual
+w Un regalo hecho de Misas, Rosarios y sacrificios ofrecidos por alguien, con una tarjeta para enviar. | A gift made of Masses, Rosaries and sacrifices offered for someone, with a card to send. | Um presente feito de Missas, Terços e sacrifícios oferecidos por alguém, com um cartão para enviar.
+y Para regalar oración en un cumpleaños, una boda o un duelo. | To give prayer for a birthday, a wedding or a time of grief. | Para dar oração de presente num aniversário, num casamento ou num luto.
+s En Mi camino, toca Ramillete espiritual. | In My path, tap Spiritual bouquet. | Em Meu caminho, toque em Ramalhete espiritual.
+s Toca Crear un ramillete. | Tap Create a bouquet. | Toque em Criar um ramalhete.
+s Escribe para quién es y toca Crear. | Write whom it is for and tap Create. | Escreva para quem é e toque em Criar.
+s Toca Añadir una ofrenda. | Tap Add an offering. | Toque em Adicionar uma oferenda.
+s Elige qué ofreces y cuántas veces. Toca Añadir. | Choose what you offer and how many times. Tap Add. | Escolha o que você oferece e quantas vezes. Toque em Adicionar.
+s Marca cada ofrenda cuando la cumplas. Toca Ver tarjeta. | Tick each offering when you fulfil it. Tap See card. | Marque cada oferenda quando a cumprir. Toque em Ver cartão.
+s Toca Enviar tarjeta para compartirla. | Tap Send card to share it. | Toque em Enviar cartão para compartilhar.
+e Para el cumpleaños de mamá: un Rosario y una Misa, y la tarjeta por mensaje. | For Mum’s birthday: a Rosary and a Mass, and the card by message. | No aniversário da mamãe: um Terço e uma Missa, e o cartão por mensagem.
+@confession CONFESSION
+t Preparar la confesión | Prepare for confession | Preparar a confissão
+w Un examen de conciencia según tu estado de vida, mandamiento a mandamiento. | An examination of conscience for your state of life, commandment by commandment. | Um exame de consciência conforme o seu estado de vida, mandamento por mandamento.
+y Para llegar al sacramento con paz y sin olvidos. | To come to the sacrament at peace and without forgetting anything. | Para chegar ao sacramento com paz e sem esquecimentos.
+s En Mi camino, toca Confesión. | In My path, tap Confession. | Em Meu caminho, toque em Confissão.
+s Toca Elegir perfil y di tu estado de vida: las preguntas cambian. | Tap the profile button and give your state of life: the questions change. | Toque no botão de perfil e diga seu estado de vida: as perguntas mudam.
+s Abre un mandamiento. | Open a commandment. | Abra um mandamento.
+s Marca lo que quieras confesar. | Tick what you want to confess. | Marque o que você quer confessar.
+s Arriba tienes Mi lista y Sacramento, que explica cómo confesarse. | At the top are My list and Sacrament, which explains how to go to confession. | No alto estão Minha lista e Sacramento, que explica como se confessar.
+e Hace años que no te confiesas: haz el examen con calma y lee antes la pestaña Sacramento. | It has been years since your last confession: make the examination calmly and read the Sacrament tab first. | Faz anos que você não se confessa: faça o exame com calma e leia antes a aba Sacramento.
+@confession_list CONFESSION
+t Mi lista para confesar | My list for confession | Minha lista para confessar
+w Lo que marcaste, reunido en una lista que se borra sola al salir. | What you ticked, gathered in a list that erases itself when you leave. | O que você marcou, reunido em uma lista que se apaga sozinha ao sair.
+y Para llevarla al confesionario con total privacidad. | To take it to the confessional in complete privacy. | Para levá-la ao confessionário com total privacidade.
+s Toca Mi lista. | Tap My list. | Toque em Minha lista.
+s Al terminar la confesión, toca Terminar y borrar. No se guarda en ninguna copia. | After confession, tap the red button to finish and erase. It is never kept in a backup. | Depois da confissão, toque no botão vermelho para terminar e apagar. Nada fica em cópias.
+e Abre la lista en la fila del confesionario y bórrala al salir. | Open the list while you queue for confession and erase it when you come out. | Abra a lista na fila do confessionário e apague ao sair.
+@first_months FIRST_FRIDAYS
+t Primeros viernes y sábados | First Fridays and Saturdays | Primeiras sextas e sábados
+w El seguimiento de los nueve primeros viernes y los cinco primeros sábados. | A record of the nine First Fridays and the five First Saturdays. | O acompanhamento das nove primeiras sextas-feiras e dos cinco primeiros sábados.
+y Para vivir estas devociones de reparación sin perder la cuenta de los meses. | To live these devotions of reparation without losing count of the months. | Para viver estas devoções de reparação sem perder a conta dos meses.
+s En Prácticas, abre Primeros viernes y sábados y toca Empezar. | In Practices, open First Fridays and Saturdays and tap the gold button to begin. | Em Práticas, abra Primeiras sextas-feiras e primeiros sábados e toque no botão dourado.
+s Arriba cambias entre viernes y sábados. | At the top you switch between Fridays and Saturdays. | No alto você alterna entre sextas e sábados.
+s Avisos opcionales te lo recuerda la víspera. | Optional notices remind you the evening before. | Avisos opcionais lembram você na véspera.
+e Empieza este mes y en nueve meses habrás completado los primeros viernes. | Begin this month and in nine months you will have completed the First Fridays. | Comece este mês e em nove meses você terá completado as primeiras sextas-feiras.
