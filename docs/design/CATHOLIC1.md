@@ -247,7 +247,7 @@ Anillo de 72 dp con pista `text.secondary` al 22 % (visible también a 0) y arco
 Segunda forma de acompañar, a elección de la persona: una oración sola, iluminada por la vela (`CandlelightPrayer`).
 
 - **Dónde:** Rosario, Coronilla de la Misericordia, todas las coronillas, oraciones, días de novena, ritual de la mañana y los tres oficios de la noche.
-- **Paleta propia** (`DesignTokens.candlelight`): negro cálido `#0B0705`, texto `#F6E7C8`, oro `#F1C77B`. Es la misma de día y de noche. El oro de la acción sigue llevando texto marino.
+- **Paleta propia** (`DesignTokens.candlelight`): el oscuro toma el color que manda en la imagen (`ImageHue`), nunca más claro que el marrón de la vela `#0B0705`, que queda para las imágenes sin color. Texto `#F6E7C8` y oro `#F1C77B`, siempre iguales, de día y de noche. El oro de la acción sigue llevando texto marino.
 - **Reparto:** la imagen arriba se retira al avanzar; el texto ocupa casi todo el alto con 22 dp de margen; la vela, un 19 %. Las oraciones cortas van en letra mayor.
 - **Uso:** un toque sigue; la vela abre los controles unos segundos (fijos con TalkBack). Los textos largos van por párrafos: el que se reza, iluminado.
 - **La página de debajo sigue siendo la dueña** del progreso, la voz y las cuentas.

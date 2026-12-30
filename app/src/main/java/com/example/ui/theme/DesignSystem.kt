@@ -9,6 +9,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.models.LocalizedText
@@ -575,7 +576,28 @@ object DesignTokens {
         brand = Color(0xFFF6E7C8), onBrand = Color(0xFF1D130C)
     )
 
-    fun candlelight(design: AppDesign): AppDesign = design.copy(isDark = true, palette = Catholic1Candlelight)
+    /**
+     * The palette of candlelight. The dark takes the [hue] (0–360) of the image over the prayer; without one it stays
+     * the warm brown. Each tinted dark is never brighter than the brown it replaces, so the text reads the same on all.
+     */
+    fun candlelight(design: AppDesign, hue: Float? = null): AppDesign = design.copy(isDark = true, palette = if (hue == null) Catholic1Candlelight else {
+        val b = Catholic1Candlelight
+        fun Color.dyed(saturation: Float) = candleDark(hue, saturation, this)
+        val surface = b.groupedSurface.dyed(0.45f); val raised = b.raised.dyed(0.42f); val line = b.hairline.dyed(0.36f)
+        val soft = Color.hsl(hue, 0.28f, 0.76f)
+        b.copy(canvas = b.canvas.dyed(0.50f), canvasTop = b.canvas.dyed(0.50f), canvasBottom = b.canvas.dyed(0.50f),
+            groupedSurface = surface, raised = raised, pane = surface, glass = surface, glassStrong = raised, sunken = raised, selectionTint = raised,
+            hairline = line, separator = line, glassEdgeTop = line, glassEdgeBottom = line, accentMuted = raised,
+            textSecondary = soft, textTertiary = soft, inkQuiet = b.inkQuiet.dyed(0.24f), onBrand = surface)
+    })
+
+    /** [hue] as dark as [reference]: the same lightness, lowered when the hue is a brighter one. */
+    fun candleDark(hue: Float, saturation: Float, reference: Color): Color {
+        val lightness = (maxOf(reference.red, reference.green, reference.blue) + minOf(reference.red, reference.green, reference.blue)) / 2f
+        var l = lightness
+        while (l > 0.01f && Color.hsl(hue, saturation, l).luminance() > reference.luminance()) l -= 0.005f
+        return Color.hsl(hue, saturation, l)
+    }
 
     fun of(language: DesignLanguage, isDark: Boolean): AppDesign {
         val sanctuary = language == DesignLanguage.SANCTUARY

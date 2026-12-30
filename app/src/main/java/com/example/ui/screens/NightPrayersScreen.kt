@@ -605,7 +605,7 @@ private fun ComplineView(
     )
     }
 
-    if (showReading) CandlelightTheme(candle.open) { PrayerReadingSheet(currentLanguage) { showReading = false } }
+    if (showReading) CandlelightTheme(candle) { PrayerReadingSheet(currentLanguage) { showReading = false } }
 }
 
 /** One part of the office: its text on the page and by candlelight, and what the voice says of it. */
@@ -950,7 +950,7 @@ internal fun MorningCandlelight(state: CandlelightState, prayers: List<VaticanPr
     RitualCandlelight(state, language, language.pick("Ritual de la mañana", "Morning ritual", "Ritual da manhã"), steps,
         index.coerceIn(0, steps.lastIndex), "heroes/lumen/habits.jpg", onPrayed = { if (index == steps.lastIndex) index = 0 }, onSelect = { index = it },
         onText = { showReading = true })
-    if (showReading) CandlelightTheme(state.open) { PrayerReadingSheet(language) { showReading = false } }
+    if (showReading) CandlelightTheme(state) { PrayerReadingSheet(language) { showReading = false } }
 }
 
 /**
@@ -1245,7 +1245,7 @@ private fun GuidedOfficeView(
     )
     }
 
-    if (showReading) CandlelightTheme(candle.open) { PrayerReadingSheet(currentLanguage) { showReading = false } }
+    if (showReading) CandlelightTheme(candle) { PrayerReadingSheet(currentLanguage) { showReading = false } }
 }
 
 @Composable

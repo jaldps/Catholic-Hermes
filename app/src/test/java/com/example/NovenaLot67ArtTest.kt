@@ -60,13 +60,13 @@ class NovenaLot67ArtTest {
         }
     }
 
-    @Test fun bundledMaryArtAppearsInPortugueseRosaryReaderWhenTheRequestedImageFails() {
+    @Test fun bundledMaryArtAppearsInPortugueseRosaryReaderWhenItsOwnIsMissing() {
         val original = catalog.preload("novena-a-la-virgen-del-rosario")
-        assertEquals("https://catholicnovenaapp.com/assets/images/our-lady-of-the-rosary-novena.png",original.imageUrl)
+        assertEquals("saints/images/our_lady_of_the_rosary.jpg",original.image)
         val fallback = compose.activity.assets.open("heroes/lumen/mary.jpg").use { BitmapFactory.decodeStream(it) }
         assertNotNull("Bundled fallback cannot decode",fallback)
         fallback!!.recycle()
-        val n = original.copy(imageUrl="file:///android_asset/heroes/lumen/lot67-deliberately-missing.jpg")
+        val n = original.copy(image="heroes/lumen/lot67-deliberately-missing.jpg")
         assertTrue(runCatching { compose.activity.assets.open("heroes/lumen/lot67-deliberately-missing.jpg").close() }.isFailure)
         compose.setContent {
             SanctaFidesTheme(designLanguage="CATHOLIC1",darkModeSetting="DARK",reduceMotion=true,fontScale=1.8f) {

@@ -1573,7 +1573,7 @@ fun RosaryScreen(
         onOptions = { sheet = RosarySheet.OPTIONS }
     ))
 
-    if (sheet != null) CandlelightTheme(candle.open) { when (sheet) {
+    if (sheet != null) CandlelightTheme(candle) { when (sheet) {
         RosarySheet.MYSTERIES -> MysteriesSheet(
             lang = lang,
             selected = selectedMysteryType,

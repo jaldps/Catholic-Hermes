@@ -1118,6 +1118,8 @@ fun AppRemoteImage(imageUrl: String?, fallbackAssetPath: String?, modifier: Modi
     val painter = fallback?.let { BitmapPainter(it) }
     if (imageUrl.isNullOrBlank()) {
         if (fallback != null) androidx.compose.foundation.Image(fallback, null, modifier, contentScale = contentScale, alignment = rememberHeroMeta(fallbackAssetPath).alignment)
+        // Its place is kept while it is decoded.
+        else Box(modifier)
         return
     }
     AsyncImage(model = imageUrl, contentDescription = null, placeholder = painter, error = painter, fallback = painter,

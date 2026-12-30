@@ -20,7 +20,7 @@ internal data class NovenaMetadata(
     val id: String, val title: LocalizedText, val patron: LocalizedText,
     val category: LocalizedText, val description: LocalizedText,
     val miraculousHistory: LocalizedText, val promises: LocalizedText,
-    val imageUrl: String?, val tags: List<String>, val bodyFile: String, val dayNumbers: List<Int>
+    val image: String?, val tags: List<String>, val bodyFile: String, val dayNumbers: List<Int>
 )
 internal data class NovenaBody(val days: List<NovenaDay>)
 internal data class RawPromise(
@@ -101,7 +101,7 @@ class NovenaCatalog(private val open: (String) -> InputStream) {
         metadata.map { metadata ->
             Novena(metadata.id,metadata.title,metadata.patron,metadata.category,metadata.description,
                 metadata.miraculousHistory,metadata.promises,
-                CatalogDays(metadata.dayNumbers) { loadBody(metadata) },metadata.imageUrl,metadata.tags,provenance[metadata.id])
+                CatalogDays(metadata.dayNumbers) { loadBody(metadata) },metadata.image,metadata.tags,provenance[metadata.id])
         }
     }
 

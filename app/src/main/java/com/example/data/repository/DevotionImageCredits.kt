@@ -94,6 +94,17 @@ class DevotionImageCredits(
             )
         }
         val orders: DevotionImageCredits get() = ordersOverride ?: bundledOrders
+
+        private val byFolder = java.util.concurrent.ConcurrentHashMap<String, DevotionImageCredits>()
+        /** The credit of any bundled picture whose folder carries its credits, such as those of the novenas. */
+        fun forAsset(path: String): DevotionImageCredit? {
+            val folder = path.substringBeforeLast('/', "")
+            val credit = byFolder.getOrPut(folder) {
+                DevotionImageCredits(open = { assets?.open("$folder/$it") ?: error("Image credits unavailable") }, folder = folder)
+            }.credit(path.substringAfterLast('/').substringBeforeLast('.')) ?: return null
+            // «Imagen ya presente en la app» is a production note, not a source for the reader.
+            return if (credit.source.startsWith("Imagen ya presente", ignoreCase = true)) credit.copy(source = "") else credit
+        }
     }
 
     private val credits: Map<String, DevotionImageCredit> by lazy {

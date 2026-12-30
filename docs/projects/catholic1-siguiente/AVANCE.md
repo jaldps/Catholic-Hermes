@@ -96,6 +96,7 @@ Rama `claude/eloquent-franklin-5ie2sj`. Las ideas 1 y 2 de las cinco propuestas 
 
 - **Vela en el encabezado.** La vela elegida en Mi oratorio, con la misma cera y la misma llama, arde en el banner mientras hay sonido. Al tocarla: pausa, volumen de vela y música, cambiar música, Mi oratorio, apagar y la elección.
 - **A la luz de la vela.** Pantalla en penumbra con la imagen, el texto y la vela, en todas las oraciones de Orar. Con sonido y esta opción elegida se abre sola al entrar en una oración; sin sonido, desde las opciones del Rosario, «Aa» o el botón de Mañana y Noche.
+- **Fondo del color de la imagen** (elección del dueño frente al marrón fijo): azul con la Virgen de Sassoferrato, violeta con la Divina Misericordia. Las imágenes en blanco y negro conservan el marrón de la vela.
 - **Dónde se elige.** En la tarjeta de la vela y en Mi oratorio → Ambiente → «Vela fuera del oratorio». Por defecto, el encabezado.
 - **Cómo.** `OratoryFlame.kt` (la llama del oratorio, llevada a la app), `candles/*.webp` (las cinco ceras, 64 KB), `OratoryCompanion.kt`, `Candlelight.kt` y `AppLayers.kt`.
 - **En los rituales**, pasar de paso a la luz de la vela lo marca como hecho; el día de una novena solo se completa con su botón.

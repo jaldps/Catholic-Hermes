@@ -80,7 +80,8 @@ data class Novena(
     val miraculousHistory: LocalizedText,
     val promises: LocalizedText,
     val days: List<NovenaDay>,
-    val imageUrl: String? = null,
+    /** Its bundled picture, as an asset path. Nothing is fetched for a novena. */
+    val image: String? = null,
     val tags: List<String> = emptyList(),
     val provenance: NovenaProvenance? = null
 )

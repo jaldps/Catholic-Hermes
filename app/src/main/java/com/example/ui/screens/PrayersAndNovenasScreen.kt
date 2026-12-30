@@ -154,6 +154,7 @@ import com.example.data.models.PromiseKind
 import com.example.data.models.PrayerCategory
 import com.example.data.models.VaticanPrayer
 import com.example.data.prefs.UserPreferences
+import com.example.data.repository.DevotionImageCredits
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ChapletCatalog
 import com.example.data.repository.ChapletGroup
@@ -1970,7 +1971,7 @@ internal fun PrayerDetailView(
         onListen = if (speaking) onStopAudio else onPlayAudio,
         onText = { showReading = true }
     ))
-    if (showReading) CandlelightTheme(candle.open) {
+    if (showReading) CandlelightTheme(candle) {
         PrayerReadingSheet(currentLanguage, onCandlelight = if (candle.open) null else candle::enter) { showReading = false }
     }
 }
@@ -2210,8 +2211,8 @@ private fun novenaKindOf(novena: Novena): NovenaKind {
     }
 }
 
-/** Bundled art behind a novena's own image (offline, loading, renders). */
-private fun novenaFallbackArt(novena: Novena): String = when {
+/** The novena's own bundled picture, or the art of its kind. */
+private fun novenaArt(novena: Novena): String = novena.image ?: when {
     novena.id.contains("misericordia") -> ArtDivineMercy
     novena.id.contains("espiritu-santo") -> ArtPentecost
     novena.id.contains("navidad") || novena.id.contains("aguinaldo") || novena.id.contains("nino") -> ArtNativity
@@ -2628,8 +2629,8 @@ private fun NovenaCard(
         title = split.subject,
         eyebrow = split.eyebrow,
         meta = label,
-        imageUrl = novena.imageUrl,
-        fallbackAsset = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
+        imageUrl = null,
+        fallbackAsset = rememberFirstAsset(novenaArt(novena), ArtLily),
         progress = if (!novena.editoriallySuspended() && prayed.isNotEmpty() && !finished) prayed.size.toFloat() / novena.days.size.coerceAtLeast(1) else null,
         done = finished,
         aspectRatio = aspectRatio,
@@ -2840,8 +2841,8 @@ internal fun NovenaOverviewView(
         item(key = "hero") {
             RemoteArtHeader(
                 title = title,
-                imageUrl = novena.imageUrl,
-                fallbackAsset = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
+                imageUrl = null,
+                fallbackAsset = rememberFirstAsset(novenaArt(novena), ArtLily),
                 meta = listOfNotNull(
                     days.takeIf { it.isNotEmpty() }?.let { currentLanguage.pick("$total días", "$total days", "$total dias") },
                     started?.let { currentLanguage.pick("comenzada el $it", "started $it", "iniciada em $it") }
@@ -2945,6 +2946,13 @@ internal fun NovenaOverviewView(
                         else currentLanguage.pick("Pendiente", "Pending", "Pendente")
                     }
                 )
+            }
+        }
+        novena.image?.let { path ->
+            item(key = "image_credit") {
+                val credit = remember(path) { DevotionImageCredits.install(context); DevotionImageCredits.forAsset(path) }
+                if (credit != null) Text(imageCreditLine(credit, currentLanguage), style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 16.dp).testTag("novena_image_credit"))
             }
         }
         val provenance = novena.provenance
@@ -3410,8 +3418,8 @@ internal fun NovenaDayView(
             ) else RemoteArtHeader(
                 title = dayLabel,
                 eyebrow = novena.title.get(currentLanguage),
-                imageUrl = novena.imageUrl,
-                fallbackAsset = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
+                imageUrl = null,
+                fallbackAsset = rememberFirstAsset(novenaArt(novena), ArtLily),
                 meta = if (prayed) currentLanguage.pick("de $total · Rezado", "of $total · Prayed", "de $total · Rezado")
                 else currentLanguage.pick("de $total", "of $total", "de $total"),
                 titleTag = "novena_day_title"
@@ -3586,13 +3594,13 @@ internal fun NovenaDayView(
             }
             }
         }
-        if (portrait && !novena.imageUrl.isNullOrBlank()) item(key = "day_art") {
+        if (portrait && novena.image != null) item(key = "day_art") {
             Spacer(Modifier.height(design.spacing.cardGap))
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
             AppCard(Modifier.widthIn(max = sheetWidth)) {
                 AppRemoteImage(
-                    imageUrl = novena.imageUrl,
-                    fallbackAssetPath = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
+                    imageUrl = null,
+                    fallbackAssetPath = rememberFirstAsset(novenaArt(novena), ArtLily),
                     modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card).testTag("novena_day_art"),
                     alignment = if (novena.id == MercyNovenaInvitation.NOVENA_ID) Alignment.TopCenter else BiasAlignment(0f, -0.4f)
                 )
@@ -3647,8 +3655,7 @@ internal fun NovenaDayView(
     val meditationParagraphs = remember(meditation) { prayerParagraphs(meditation) }
     CandlelightPrayer(candle, currentLanguage, CandlelightPage(
         key = "${novena.id}/${dayData.dayNumber}",
-        artAsset = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
-        artUrl = novena.imageUrl,
+        artAsset = rememberFirstAsset(novenaArt(novena), ArtLily),
         place = fullDayLabel,
         kicker = novena.title.get(currentLanguage).takeIf { theme != null },
         title = theme ?: novena.title.get(currentLanguage),
@@ -3689,7 +3696,7 @@ internal fun NovenaDayView(
             }
         }
     ))
-    if (showReading) CandlelightTheme(candle.open) {
+    if (showReading) CandlelightTheme(candle) {
         PrayerReadingSheet(currentLanguage, onCandlelight = if (candle.open) null else candle::enter) { showReading = false }
     }
 }

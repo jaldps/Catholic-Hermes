@@ -5,31 +5,31 @@ import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.InteractionSource
-import androidx.compose.foundation.IndicationNodeFactory
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.union
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -53,22 +54,26 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.inset
-import androidx.compose.ui.node.DrawModifierNode
-import androidx.compose.ui.node.ObserverModifierNode
-import androidx.compose.ui.node.observeReads
-import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.ObserverModifierNode
+import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.node.observeReads
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalAppDesign
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -437,9 +442,26 @@ data class HeroMeta(
     val zoom: Float = 1f,
     /** Where, in the hero box (0..1), the focus point lands when [zoom] > 1. */
     val anchorX: Float = 0.5f,
-    val anchorY: Float = 0.5f
+    val anchorY: Float = 0.5f,
+    /** Where the figure is, marked by eye picture by picture, in fractions of it (`image_frames.json`). */
+    val subject: Rect? = null,
+    /** The heroes' crops are set by hand; the other pictures are cropped around their figure. */
+    private val cropsToSubject: Boolean = false
 ) {
-    val alignment: Alignment get() = BiasAlignment(focusX * 2f - 1f, focusY * 2f - 1f)
+    val alignment: Alignment get() =
+        if (subject != null && cropsToSubject) SubjectAlignment(subject) else BiasAlignment(focusX * 2f - 1f, focusY * 2f - 1f)
+}
+
+/** Centres the figure in the crop; when it does not fit, its head and what is above the cut come first. */
+data class SubjectAlignment(val subject: Rect) : Alignment {
+    override fun align(size: IntSize, space: IntSize, layoutDirection: LayoutDirection): IntOffset {
+        fun place(from: Float, to: Float, full: Int, room: Int, fromStart: Boolean): Int {
+            val start = from * full; val length = (to - from) * full
+            val at = if (fromStart && length > room) room * 0.06f - start else room / 2f - (start + length / 2f)
+            return if (full <= room) (room - full) / 2 else at.roundToInt().coerceIn(room - full, 0)
+        }
+        return IntOffset(place(subject.left, subject.right, size.width, space.width, false), place(subject.top, subject.bottom, size.height, space.height, true))
+    }
 }
 
 /**
@@ -601,16 +623,29 @@ private object HeroCache {
                 JSONObject(context.assets.open("$dir/manifest.json").bufferedReader().use { it.readText() })
             }.getOrElse { JSONObject() }
         }
-        val entry = manifest.optJSONObject(file) ?: return HeroMeta()
+        val subject = subjects(context)[path]
+        val around = !path.startsWith("heroes/")
+        val entry = manifest.optJSONObject(file) ?: return HeroMeta(subject = subject, cropsToSubject = around)
         return HeroMeta(
             focusX = entry.optDouble("focusX", 0.5).toFloat(),
             focusY = entry.optDouble("focusY", 0.4).toFloat(),
             tone = entry.optString("tone", "dark"),
             zoom = entry.optDouble("zoom", 1.0).toFloat(),
             anchorX = entry.optDouble("anchorX", 0.5).toFloat(),
-            anchorY = entry.optDouble("anchorY", 0.5).toFloat()
+            anchorY = entry.optDouble("anchorY", 0.5).toFloat(),
+            subject = subject, cropsToSubject = around
         )
     }
+
+    @Volatile private var subjects: Map<String, Rect>? = null
+
+    private fun subjects(context: Context): Map<String, Rect> = subjects ?: runCatching {
+        val all = JSONObject(context.assets.open("image_frames.json").bufferedReader().use { it.readText() })
+        all.keys().asSequence().associateWith { key ->
+            val box = all.getJSONArray(key)
+            Rect(box.getInt(0) / 100f, box.getInt(1) / 100f, box.getInt(2) / 100f, box.getInt(3) / 100f)
+        }
+    }.getOrDefault(emptyMap()).also { subjects = it }
 
     fun exists(context: Context, path: String): Boolean {
         val remembered = UiPerf.cacheAssetExistence

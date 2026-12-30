@@ -4,6 +4,7 @@ import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -69,10 +70,16 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
@@ -94,18 +101,21 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.example.data.audio.OratoryAmbience
 import com.example.data.audio.OratoryCompany
 import com.example.data.models.AppLanguage
 import com.example.ui.design.AppCandlelightEntry
 import com.example.ui.design.AppLayer
-import com.example.ui.design.AppRemoteImage
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppStatusBarGlyphs
 import com.example.ui.design.alphaMask
 import com.example.ui.design.appSafeInsets
 import com.example.ui.design.lumenPress
+import com.example.ui.design.rememberAssetBitmap
+import com.example.ui.design.rememberHeroMeta
 import com.example.ui.theme.DesignTokens
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
@@ -121,6 +131,9 @@ class CandlelightState internal constructor(open: Boolean) {
         private set
     fun enter() { open = true }
     fun leave() { open = false }
+
+    /** The colour of the image over the prayer, once known; the dark takes it. */
+    internal var hue by mutableStateOf<Float?>(null)
 
     internal companion object { val Saver = Saver<CandlelightState, Boolean>({ it.open }, { CandlelightState(it) }) }
 }
@@ -168,7 +181,6 @@ class CandlelightPage(
     /** Changes with the page, so its text starts from the top. */
     val key: Any,
     val artAsset: String?,
-    val artUrl: String? = null,
     /** «Década 1 de 5», top right. */
     val place: String? = null,
     val kicker: String? = null,
@@ -194,10 +206,11 @@ class CandlelightPage(
 
 /** The palette of candlelight for whatever is opened over it, such as the prayer's own options. */
 @Composable
-fun CandlelightTheme(on: Boolean, content: @Composable () -> Unit) {
+fun CandlelightTheme(state: CandlelightState, content: @Composable () -> Unit) {
     val design = LocalAppDesign.current
-    val lit = remember(design) { DesignTokens.candlelight(design) }
-    CompositionLocalProvider(LocalAppDesign provides if (on) lit else design, content = content)
+    val hue = state.hue
+    val lit = remember(design, hue) { DesignTokens.candlelight(design, hue) }
+    CompositionLocalProvider(LocalAppDesign provides if (state.open) lit else design, content = content)
 }
 
 /** The answer of the others, in the gold of the flame. */
@@ -220,8 +233,10 @@ fun CandlelightButton(language: AppLanguage, state: CandlelightState, modifier: 
 @Composable
 fun CandlelightPrayer(state: CandlelightState, language: AppLanguage, page: CandlelightPage) {
     if (!state.open) return
+    val context = LocalContext.current
+    LaunchedEffect(page.artAsset) { state.hue = page.artAsset?.let { ImageHue.of(context, it) } }
     AppLayer {
-        CandlelightTheme(true) {
+        CandlelightTheme(state) {
             val styles = LocalAppTextStyles.current
             // A step larger than on the page, unless the person already reads large.
             val larger = if (LocalDensity.current.fontScale > 1.2f) 1f else 1.16f
@@ -338,15 +353,18 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                     }) { _, by -> way += by }
                 }
         ) {
-            Altar(page, sideways, light, if (sideways) textStart + 56.dp else height * 0.46f) { scroll.value }
-            // The candle's light over the darkness, breathing with the flame.
+            Altar(page, sideways, light, if (sideways) textStart + 56.dp else height * 0.46f, safe.top + 8.dp, if (sideways) height * 0.62f else maxOf(height * 0.30f, safe.top + 148.dp) - 4.dp) { scroll.value }
+            // The candle's light over the darkness, breathing with the flame. It turns with the image.
+            val turn = if (still) snap<Color>() else tween(600)
+            val near by animateColorAsState(state.hue?.let { DesignTokens.candleDark(it, 0.62f, Color(0xFF6A3E14)) } ?: Color(0xFF6A3E14), turn, label = "near")
+            val far by animateColorAsState(state.hue?.let { DesignTokens.candleDark(it, 0.58f, Color(0xFF3A210D)) } ?: Color(0xFF3A210D), turn, label = "far")
             Canvas(Modifier.fillMaxSize().graphicsLayer {}) {
                 candle.frame
                 val strength = (0.25f + 0.75f * light / 100f) * (candle.flame?.brightness ?: 0.86f) / 0.86f
                 val centre = Offset(candleX.toPx(), size.height - footFromBottom.toPx() - 40 * unit.dp.toPx())
                 val reach = (size.maxDimension * (0.34f + 0.28f * light / 100f))
-                drawCircle(Brush.radialGradient(0f to Color(0xFF6A3E14).copy(alpha = 0.95f * strength.coerceAtMost(1f)), 0.4f to Color(0xFF3A210D).copy(alpha = 0.7f * strength.coerceAtMost(1f)),
-                    1f to Color(0x000B0705), center = centre, radius = reach), reach, centre)
+                drawCircle(Brush.radialGradient(0f to near.copy(alpha = 0.95f * strength.coerceAtMost(1f)), 0.4f to far.copy(alpha = 0.7f * strength.coerceAtMost(1f)),
+                    1f to far.copy(alpha = 0f), center = centre, radius = reach), reach, centre)
             }
 
             val permanent = exploring
@@ -369,10 +387,10 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                         key(page.key) { Column(
                             Modifier.widthIn(max = 620.dp).fillMaxWidth()
                                 .layout { measurable, c ->
-                                    // Short prayers rest near the candle; long ones start higher, below the pills.
+                                    // Short prayers rest near the candle; a long step starts higher. By paragraphs the image shows whole: the text climbs over it.
                                     val text = measurable.measure(c)
                                     if (!page.byParagraph && !larger && text.height * 1.6f < room - most) larger = true
-                                    val gap = (room - text.height).coerceIn(least, most)
+                                    val gap = if (page.byParagraph) most else (room - text.height).coerceIn(least, most)
                                     lead = gap
                                     layout(text.width, text.height + gap) { text.place(0, gap) }
                                 }
@@ -487,25 +505,61 @@ private fun Heading(page: CandlelightPage) {
     Spacer(Modifier.height(8.dp))
 }
 
-/** The image of the mystery or the saint, coming out of the dark above and withdrawing as the text climbs. */
+/**
+ * Where a picture goes so that its figure, [subject], is centred and whole between [top] and [line] (px).
+ * It is never so small that it leaves more than a narrow dark margin on a phone, nor larger than it can bear.
+ */
+internal fun altarFrame(picture: IntSize, subject: Rect, width: Float, top: Float, line: Float, phone: Float): Rect {
+    val room = line - top
+    val cover = width / picture.width
+    var scale = minOf(room / (subject.height * picture.height), width * 0.92f / (subject.width * picture.width))
+    scale = maxOf(scale, 0.84f * minOf(width, phone) / picture.width)
+    if (scale > cover * 0.93f && scale < cover) scale = cover
+    scale = minOf(scale, cover * 2.4f)
+    val w = picture.width * scale; val h = picture.height * scale
+    var x = width / 2 - subject.center.x * w
+    // Off-centre in its picture, the figure may leave a dark margin at one side, never half the screen.
+    if (w >= width) x = x.coerceIn(width * 0.8f - w, width * 0.2f)
+    // A figure taller than its place keeps its head; what is left over fades under the text.
+    val y = if (subject.height * h > room + 1f) top - subject.top * h else top + room / 2 - subject.center.y * h
+    return Rect(Offset(x, minOf(y, 0f)), Size(w, h))
+}
+
+/** Pictures with nobody marked: what is above their middle. */
+private val AnySubject = Rect(0.1f, 0.05f, 0.9f, 0.6f)
+
+/** The image of the mystery or the saint, coming out of the dark above [line], where the text begins, and withdrawing as the text climbs. */
 @Composable
-private fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent: Dp, scrolled: () -> Int) {
-    if (page.artAsset == null && page.artUrl.isNullOrBlank()) return
+internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent: Dp, top: Dp, line: Dp, scrolled: () -> Int) {
+    if (page.artAsset == null) return
     val dark = LocalAppDesign.current.palette.canvas
     Box((if (sideways) Modifier.fillMaxHeight().width(extent) else Modifier.fillMaxWidth().height(extent)).graphicsLayer {
         val away = if (sideways) 0f else (scrolled() / (extent.toPx() * 0.55f)).coerceIn(0f, 1f)
         alpha = (0.62f + 0.38f * light / 100f) * (1f - 0.78f * away)
     }) {
-        Crossfade(page.artUrl to page.artAsset, animationSpec = if (LocalAppDesign.current.reduceMotion) snap() else tween(500), label = "altar") { (url, asset) ->
-            AppRemoteImage(url, asset, Modifier.fillMaxSize(), alignment = androidx.compose.ui.BiasAlignment(0f, -0.6f))
+        Crossfade(page.artAsset, animationSpec = if (LocalAppDesign.current.reduceMotion) snap() else tween(500), label = "altar") { asset ->
+            val picture = rememberAssetBitmap(asset, 1080)
+            val subject = rememberHeroMeta(asset).subject ?: AnySubject
+            Canvas(Modifier.fillMaxSize().clipToBounds().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
+                if (picture == null) return@Canvas
+                val place = altarFrame(IntSize(picture.width, picture.height), subject, size.width, top.toPx(), line.toPx(), 440.dp.toPx())
+                drawImage(picture, dstOffset = IntOffset(place.left.roundToInt(), place.top.roundToInt()), dstSize = IntSize(place.width.roundToInt(), place.height.roundToInt()), filterQuality = FilterQuality.High)
+                // Its edges melt into the dark: no frame, no seam.
+                val melt = 72.dp.toPx()
+                fun edge(brush: Brush) = drawRect(brush, blendMode = BlendMode.DstIn)
+                if (place.left > 1f) edge(Brush.horizontalGradient(*Melt, startX = place.left, endX = place.left + melt))
+                if (place.right < size.width - 1f) edge(Brush.horizontalGradient(*Melt, startX = place.right, endX = place.right - melt))
+                val end = minOf(place.bottom, size.height)
+                edge(Brush.verticalGradient(*Melt, startY = end, endY = if (sideways) end - melt else minOf(line.toPx() - 28.dp.toPx(), end - melt * 1.2f)))
+            }
         }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
-            if (sideways) listOf(dark.copy(alpha = 0.35f), dark.copy(alpha = 0.15f), dark.copy(alpha = 0.85f), dark)
-            else listOf(dark.copy(alpha = 0.45f), dark.copy(alpha = 0.10f), dark.copy(alpha = 0.55f), dark.copy(alpha = 0.90f), dark)
-        )))
+        // The status bar and, by the text, the last of the picture.
         if (sideways) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.45f to Color.Transparent, 1f to dark)))
+        else Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to dark.copy(alpha = 0.30f), 0.22f to Color.Transparent)))
     }
 }
+
+private val Melt = arrayOf(0f to Color.Transparent, 0.25f to Color.Black.copy(alpha = 0.16f), 0.5f to Color.Black.copy(alpha = 0.5f), 0.75f to Color.Black.copy(alpha = 0.84f), 1f to Color.Black)
 
 /** Beads as embers: what has been prayed glows, the one in hand burns. */
 @Composable
