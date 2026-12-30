@@ -2,7 +2,8 @@
 
 Composed and synthesised here, without samples or recordings and without quoting any existing melody. Each piece is one
 exact circle: notes, voices, reverberation and air wrap round its end, so the last chord falls on the first with nothing
-to hear between them. The file holds 2 s of the circle on each side for the codec's sake; see TRACKS in audio.js.
+to hear between them. No piece closes at its end either: the last bar leaves home and leans, a step away, on the note it
+begins with, at the same pace and without a bell; that first half second then grows as the last one fades (`fade` .5). The file holds 2 s of the circle on each side for the codec's sake; see TRACKS in audio.js.
 
     v/bin/python tools/oratory_scene/music.py [names…]      (numpy, and ffmpeg with libopus)
 """
@@ -138,6 +139,7 @@ class Piece:
         pace = np.ones(int(self.beats * 8) + 1)
         at = np.arange(len(pace)) / 8 / metre % phrase
         pace += yielding * np.clip(at - (phrase - 1.2), 0, None) / 1.2 - 0.02 * np.sin(np.pi * at / phrase)
+        pace[-int(1.2 * metre * 8) - 1:] = 1.0  # the last phrase runs on into the first
         self.clock = np.concatenate([[0], np.cumsum(pace[:-1] * beat / 8)])
         self.n = int(round(self.clock[-1] * SR))
         self.clock *= self.n / SR / self.clock[-1]
@@ -365,8 +367,8 @@ def arch(low=0.6, high=1.0, peak=0.6):
 # ── The pieces ────────────────────────────────────────────────────────────────────────────────────────────────
 def incense():
     """«Incienso»: voices with closed lips that rise and open slowly, over a held pedal. D minor."""
-    top = tune("A4:8 | A4:4 Bb4:4 | C5:8 | G4:4 A4:4 | Bb4:8 | D5:6 C5:2 | A4:8 | G4:6 F4:2 | E4:4 F4:4 | G4:8 | A4:4 E4:4 | F4:8")
-    chords = harmony("Dm:8 | F:4 Bb:4 | F/A:8 | C:4 F:4 | Gm:8 | Bb:8 | Dm/F:8 | Gm:8 | C/E:4 F:4 | Gm7:8 | A:8 | Dm:8")
+    top = tune("A4:8 | A4:4 Bb4:4 | C5:8 | G4:4 A4:4 | Bb4:8 | D5:6 C5:2 | A4:8 | G4:6 F4:2 | E4:4 F4:4 | G4:8 | A4:4 E4:4 | F4:4 G4:4")
+    chords = harmony("Dm:8 | F:4 Bb:4 | F/A:8 | C:4 F:4 | Gm:8 | Bb:8 | Dm/F:8 | Gm:8 | C/E:4 F:4 | Gm7:8 | A:8 | Bb:4 C:4")
     p = Piece(0.98, 24, 4, phrase=8, yielding=0.05, seed=11)
     alto, tenor, bass = lead(top, chords)
     check("incense", 96, top, alto, tenor, bass)
@@ -384,10 +386,10 @@ def incense():
 def psalmist():
     """«El arpa del salmista»: a harp that turns quietly round a melody, with viols far behind. A minor."""
     chords = harmony("Am:6 | Em/G:6 | F:6 | C/E:6 | Dm:6 | Am/C:6 | F:6 | E:6 | Am:6 | G:6 | F:6 | C:6 | Dm:6 | F:6 | Esus:6 | E:6 | "
-                     "C:6 | G/B:6 | Am:6 | Em:6 | F:6 | C/E:6 | Dm:6 | E:6")
+                     "C:6 | G/B:6 | Am:6 | Em:6 | F:6 | C/E:6 | Dm:6 | E:4 E7:2")
     top = tune("E5:4 D5:2 | B4:6 | C5:4 A4:2 | G4:6 | A4:4 F4:2 | E4:4 C5:2 | A4:4 C5:2 | B4:6 | "
                "E5:4 C5:2 | D5:4 B4:2 | C5:4 A4:2 | G4:4 E4:2 | F4:4 A4:2 | C5:4 A4:2 | B4:4 A4:2 | G#4:6 | "
-               "G5:4 E5:2 | D5:4 G4:2 | C5:4 E5:2 | B4:6 | A4:4 C5:2 | G4:4 E4:2 | F4:4 A4:2 | G#4:4 B4:2")
+               "G5:4 E5:2 | D5:4 G4:2 | C5:4 E5:2 | B4:6 | A4:4 C5:2 | G4:4 E4:2 | F4:4 A4:2 | G#4:2 B4:2 D5:2")
     p = Piece(0.60, 24, 6, phrase=4, yielding=0.09, seed=21)
     check("psalmist", 144, top)
     harp = plucked(2.8, .9)
@@ -427,8 +429,8 @@ def cloister():
 def distant_bells():
     """«Campanas lejanas»: three bells across a valley, a flute, and the evening held by the viols. F lydian."""
     chords = harmony("F:8 | C/E:8 | Dm7:8 | G:8 | F:8 | Am:8 | Bb:8 | C:8 | F:8 | G/F:8 | Em7:8 | Am:8 | Dm7:8 | F:8 | Bb:8 | Csus:4 C:4")
-    air = tune("-:16 | A4:3 C5:1 F5:3 E5:1 | D5:6 B4:2 | C5:8 | -:8 | D5:3 F5:1 D5:2 Bb4:2 | C5:6 -:2 | "
-               "A4:3 C5:1 F5:4 | G5:3 F5:1 D5:4 | E5:6 D5:2 | C5:4 A4:4 | F4:2 A4:2 D5:2 C5:2 | A4:8 | Bb4:3 D5:1 F5:3 D5:1 | C5:6 -:2")
+    air = tune("F5:5 -:3 | -:8 | A4:3 C5:1 F5:3 E5:1 | D5:6 B4:2 | C5:8 | -:8 | D5:3 F5:1 D5:2 Bb4:2 | C5:6 -:2 | "
+               "A4:3 C5:1 F5:4 | G5:3 F5:1 D5:4 | E5:6 D5:2 | C5:4 A4:4 | F4:2 A4:2 D5:2 C5:2 | A4:8 | Bb4:3 D5:1 F5:3 D5:1 | C5:3 D5:1 E5:4")
     p = Piece(0.82, 32, 4, phrase=8, yielding=0.05, seed=41)
     check("bells", 128, air)
     top = [(c, 8.0) for c in map(midi, "A4 G4 A4 B4 A4 C5 Bb4 G4 A4 B4 B4 C5 A4 A4 F4 G4".split())]
@@ -439,10 +441,10 @@ def distant_bells():
     p.play(air, flute(.11, .2), level=.62, pan=.15, near=.16, legato=.05, jitter=.012)
     # Three and three and three, as at the hour of the Angelus, and then a slow peal of the largest.
     toll = bell(10, .72)
-    for start in (0, 40, 80):
+    for start in (8, 48, 88):
         for i in range(3):
             p.put(p.when(start + i * 3), toll(p.r, hz(midi("C5")), 1), -.35, .02, .34)
-    for start, name in ((20, "F4"), (60, "F4"), (100, "F4"), (108, "C5"), (116, "A4"), (124, "F4")):
+    for start, name in ((20, "F4"), (60, "F4"), (100, "F4"), (108, "C5"), (116, "A4")):
         p.put(p.when(start), bell(13, .66)(p.r, hz(midi(name)), 1), .3, .02, .40)
     return p, p.space(5.4, 0.95, 4200), 0.056
 
@@ -450,9 +452,9 @@ def distant_bells():
 def sanctuary_lamp():
     """«La lámpara del Sagrario»: one viol keeps watch over the softest stops of the organ. G minor, resting in B flat."""
     top = tune("D5:3 C5:1 Bb4:2 | A4:4 G4:2 | Bb4:3 A4:1 G4:2 | F#4:6 | G4:3 A4:1 Bb4:2 | C5:4 Eb5:2 | D5:3 C5:1 Bb4:2 | A4:6 | "
-               "Bb4:3 C5:1 D5:2 | F5:4 Eb5:2 | D5:3 C5:1 Bb4:2 | C5:6 | Eb5:3 D5:1 C5:2 | Bb4:4 G4:2 | A4:3 G4:1 F#4:2 | G4:6")
+               "Bb4:3 C5:1 D5:2 | F5:4 Eb5:2 | D5:3 C5:1 Bb4:2 | C5:6 | Eb5:3 D5:1 C5:2 | Bb4:4 G4:2 | A4:3 G4:1 F#4:2 | G4:2 A4:2 C5:2")
     chords = harmony("Gm:6 | D/F#:4 Gm:2 | Eb:4 Cm:2 | D:6 | Gm:4 Gm/Bb:2 | Cm:4 Cm/Eb:2 | Gm/D:4 Gm:2 | D:6 | "
-                     "Bb:4 Bb/D:2 | Bb/F:4 Eb:2 | Bb/D:4 Gm:2 | F:6 | Cm/Eb:4 F:2 | Gm:4 Eb:2 | D7:6 | Gm:6")
+                     "Bb:4 Bb/D:2 | Bb/F:4 Eb:2 | Bb/D:4 Gm:2 | F:6 | Cm/Eb:4 F:2 | Gm:4 Eb:2 | D7:6 | Eb:2 D7:4")
     p = Piece(0.86, 16, 6, phrase=4, yielding=0.09, seed=51)
     check("lamp", 96, top)
     alto, tenor, bass = lead(top, chords)
@@ -471,10 +473,10 @@ def thanks():
     """«Gracias, Señor»: a hymn in four voices that opens like hands. D major."""
     top = tune("F#4:2 G4 A4 | B4:3 A4 | B4:2 C#5:2 | D5:3 A4 | B4:2 A4:2 | G4:3 F#4 | E4:4 | F#4:3 -:1 | "
                "F#4:2 B4:2 | A4:3 F#4 | G4:2 D5:2 | A4:4 | B4:2 C#5 D5 | E5:3 D5 | C#5:2 B4 C#5 | A4:3 -:1 | "
-               "F#5:2 E5 D5 | C#5:2 A4:2 | D5:2 B4:2 | A4:3 F#4 | G4:2 B4:2 | F#4:2 E4:2 | G4:2 E4:2 | D4:4")
+               "F#5:2 E5 D5 | C#5:2 A4:2 | D5:2 B4:2 | A4:3 F#4 | G4:2 B4:2 | F#4:2 E4:2 | G4:2 E4:2 | D4:2 E4:2")
     chords = harmony("D:4 | G:4 | G/B:2 A:2 | D:4 | G:2 D/F#:2 | Em:4 | Asus:2 A:2 | D:4 | "
                      "Bm:4 | F#m:4 | G:4 | D/F#:4 | G:2 A/G:2 | A/C#:2 Bm:2 | A:4 | D:4 | "
-                     "Bm:4 | F#m:2 A/C#:2 | D:2 G:2 | D/F#:4 | Em:2 G:2 | D/A:2 A:2 | Em/G:2 A7:2 | D:4")
+                     "Bm:4 | F#m:2 A/C#:2 | D:2 G:2 | D/F#:4 | Em:2 G:2 | D/A:2 A:2 | Em/G:2 A7:2 | Bm:2 A:2")
     p = Piece(0.88, 24, 4, phrase=4, yielding=0.08, seed=61)
     alto, tenor, bass = lead(top, chords)
     check("thanks", 96, top, alto, tenor, bass)
@@ -486,7 +488,7 @@ def thanks():
     # In the middle verse a harp goes with them.
     harp = arpeggio(chords, (0, 2, 3, 4, 5, 4, 3, 2), .5, 38)
     p.play(harp, plucked(2.4, 1.0), level=.34, pan=.25, near=.4, jitter=.008, shape=lambda x: 0.12 + 0.88 * np.sin(np.pi * min(1, max(0, (x - .28) / .62))) ** 2)
-    for beat, name in ((0, "D5"), (32, "A4"), (64, "D5"), (92, "D4")):
+    for beat, name in ((16, "D5"), (48, "A4"), (76, "D5")):
         p.put(p.when(beat), bell(9, .7)(p.r, hz(midi(name)), 1), .1, .03, .20)
     return p, p.space(4.6, 0.82, 5600), 0.074
 
@@ -496,9 +498,9 @@ def gladness():
     top = tune("B4:2 A4 | A4:2 D5 | G4:2 B4 | E5:3 | D5:2 B4 | C5:2 E5 | C5 B4 A4 | A4:3 | "
                "B4:2 A4 | A4 D5:2 | E5:2 G5 | F#5:3 | E5:2 C5 | D5:2 B4 | A4:2 C5 | B4:2 -:1 | "
                "G5:2 F#5 | F#5:2 D5 | E5:2 C5 | D5:3 | C5 D5 E5 | G5:2 E5 | E5 D5 C5 | D5:2 A4 | "
-               "B4:2 A4 | A4:2 D5 | G4:2 B4 | E5:2 G5 | D5:2 B4 | C5 B4 A4 | G4:3 | G4:2 -:1")
+               "B4:2 A4 | A4:2 D5 | G4:2 B4 | E5:2 G5 | D5:2 B4 | C5 B4 A4 | G4:2 B4 | A4:2 C5")
     chords = harmony("G:3 | D/F#:3 | Em:3 | C:3 | G/B:3 | C:3 | Am7:3 | D:3 | G:3 | D/F#:3 | Em:3 | Bm:3 | C:3 | G/B:3 | D7:3 | G:3 | "
-                     "Em:3 | Bm:3 | C:3 | G:3 | Am:3 | Em:3 | C:3 | D:3 | G:3 | D/F#:3 | Em:3 | C:3 | G/D:3 | D7:3 | C/G:3 | G:3")
+                     "Em:3 | Bm:3 | C:3 | G:3 | Am:3 | Em:3 | C:3 | D:3 | G:3 | D/F#:3 | Em:3 | C:3 | G/D:3 | D7:3 | Em:3 | D7:3")
     p = Piece(0.74, 32, 3, phrase=8, yielding=0.10, seed=71)
     check("gladness", 96, top)
     p.play(arpeggio(chords, (0, 2, 3, 5, 4, 3), .5, 40), plucked(2.2, 1.12), level=.55, pan=-.2, near=.7, jitter=.008)
@@ -515,10 +517,10 @@ def morning():
     """«Cántico de la mañana»: the great organ, voices above it, and the bells of a feast. F major."""
     top = tune("C5:2 A4 Bb4 | C5:3 G4 | D5:2 C5 Bb4 | A4:4 | Bb4:2 D5:2 | C5:2 F5:2 | E5:2 D5 E5 | C5:4 | "
                "F5:2 E5 D5 | C5:2 A4:2 | Bb4:2 D5:2 | C5:3 A4 | D5:2 F5:2 | E5:2 C5:2 | D5:2 B4:2 | C5:4 | "
-               "C5:2 A4 Bb4 | C5:2 F5:2 | F5:2 D5:2 | C5:3 A4 | Bb4:2 G4:2 | A4:2 F5:2 | G4:2 E4:2 | F4:4")
+               "C5:2 A4 Bb4 | C5:2 F5:2 | F5:2 D5:2 | C5:3 A4 | Bb4:2 G4:2 | A4:2 F5:2 | G4:2 E4:2 | F4:2 G4 Bb4")
     chords = harmony("F:4 | C/E:4 | Bb/D:4 | F:4 | Gm:2 Bb:2 | F/A:2 Dm:2 | C:4 | F/C:2 C:2 | "
                      "Dm:4 | F/A:4 | Gm:2 Bb:2 | F:4 | Bb:4 | C/E:2 Am:2 | Dm7:2 G:2 | C:4 | "
-                     "F:4 | F/A:2 Dm:2 | Bb:4 | F/A:4 | Gm:2 C/E:2 | F:2 Bb/D:2 | C:2 C7:2 | F:4")
+                     "F:4 | F/A:2 Dm:2 | Bb:4 | F/A:4 | Gm:2 C/E:2 | F:2 Bb/D:2 | C:2 C7:2 | Dm:2 C7:2")
     p = Piece(0.92, 24, 4, phrase=4, yielding=0.08, seed=81)
     alto, tenor, bass = lead(top, chords)
     check("morning", 96, top, alto, tenor, bass)
@@ -529,7 +531,7 @@ def morning():
     ah = choir("a", 6, .20, .40)
     for line, pan, g in ((top, .3, 1.0), (alto, -.35, .7), (tenor, .4, .7), (bass, -.2, .8)):
         p.play(line, ah, level=g * .85, pan=pan, near=.14, legato=.10, jitter=.022, shape=lambda x: 0.10 + 0.95 * np.sin(np.pi * min(1, max(0, (x - .26) / .74))) ** 1.2)
-    peal = [(60, "F5"), (61, "E5"), (62, "D5"), (63, "C5"), (64, "F4"), (76, "A4"), (78, "C5"), (88, "F5"), (89, "C5"), (90, "A4"), (91, "G4"), (92, "F4"), (0, "F4")]
+    peal = [(60, "F5"), (61, "E5"), (62, "D5"), (63, "C5"), (64, "F4"), (76, "A4"), (78, "C5"), (84, "F5"), (85, "C5"), (86, "D5"), (87, "Bb4")]
     for beat, name in peal:
         p.put(p.when(beat), bell(8, .74)(p.r, hz(midi(name)), 1), .35, .04, .20)
     return p, p.space(4.8, 0.72, 6000), 0.074

@@ -41,7 +41,7 @@ import kotlinx.coroutines.withContext
  * units, measured from the foot of the flame: how far each candle reaches to every side.
  */
 internal enum class OratoryWax(val left: Float, val top: Float, val right: Float, val bottom: Float) {
-    AMBER(-98f, -86f, 98f, 210f),
+    AMBER(-98f, -86f, 98f, 214f),
     IVORY(-62f, -46f, 66f, 205f),
     BEESWAX(-48f, -30f, 48f, 200f),
     VOTIVE(-101f, -46f, 101f, 98f),
@@ -75,7 +75,10 @@ internal enum class FlameStyle(
     BREATH(.94, 1.0, .34, .6, breath = true),
     DANCE(1.03, .97, 1.3, 1.12, dance = 10.0),
     TALL(1.27, 1.09, 1.12, 1.2),
-    SPARKS(1.04, 1.02, 1.08, 1.05, sparks = 6)
+    SPARKS(1.04, 1.02, 1.08, 1.05, sparks = 6);
+
+    /** How high the tip may come above its foot, in the oratory's units, at the tallest moment on [wax]. */
+    fun reach(wax: OratoryWax): Float = height.toFloat() * if (wax == OratoryWax.AMBER) 120f else 101f
 }
 
 /** A spark: where it is from the middle of the flame's foot, where it was a moment before, and how bright. */
@@ -222,10 +225,13 @@ internal class OratoryCandlePainter(val wax: OratoryWax) {
     /** Counts the frames, so only the drawing that reads it is repeated. */
     internal var frame by mutableLongStateOf(0L)
 
+    /** Never a flame in the air: it is seen once the candle it lights has been read. */
+    private val burning get() = flame.takeIf { body != null && lit != null }
+
     /** The light the candle sheds around it, to be drawn over what it stands before. */
     fun DrawScope.glow(foot: Offset, unit: Float, radius: Float, strength: Float) {
         frame
-        val f = flame ?: return
+        val f = burning ?: return
         val center = Offset(foot.x + f.center * unit, foot.y - f.height * 0.45f * unit)
         val a = (strength * f.brightness / 0.86f).coerceIn(0f, 1f)
         drawCircle(
@@ -237,7 +243,7 @@ internal class OratoryCandlePainter(val wax: OratoryWax) {
 
     /** [foot] is the foot of the flame; [unit], how many pixels one of the oratory's units takes; [power], how much its light reaches. */
     fun DrawScope.candle(foot: Offset, unit: Float, power: Float = 1f) {
-        val f = flame
+        val f = burning
         val at = IntOffset((foot.x + OratoryWax.LEFT * unit).roundToInt(), (foot.y + OratoryWax.TOP * unit).roundToInt())
         val size = IntSize((OratoryWax.WIDTH * unit).roundToInt(), (OratoryWax.HEIGHT * unit).roundToInt())
         fun wax(image: ImageBitmap?, alpha: Float) {

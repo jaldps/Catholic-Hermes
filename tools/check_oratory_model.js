@@ -156,6 +156,16 @@ assert(!M.isDrag(15,0,20)&&M.isDrag(20,0,20),'custom slop');
  assert(M.clampPos([.3,.9],landscape)[0]===.3,'landscape has room to move sideways');
 }
 
+// The clay lamp stays whole on screen too, though it lies to one side of its flame.
+{
+ const seen=M.visible(8),v={vw:390,vh:740,w:390*1.04,h:390*1.56,s:1,seen};
+ for(const x of [0,.5,1]){
+  const c=M.clampPos([x,.95],v)[0]*v.vw;
+  assert(c+(seen.x0-.5)*v.w>=-1e-6&&c+(seen.x1-.5)*v.w<=v.vw+1e-6,'the whole lamp on screen');
+ }
+ assert(M.visible(0)===M.VISIBLE);
+}
+
 // Phone axes to screen axes for each rotation.
 assert.deepStrictEqual(M.screenAxes(1,2,0),[1,2]);
 assert.deepStrictEqual(M.screenAxes(1,2,90),[-2,1]);

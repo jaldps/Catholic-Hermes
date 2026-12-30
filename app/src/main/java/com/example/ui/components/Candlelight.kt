@@ -292,7 +292,9 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
         val unit = if (sideways) 0.62f else (height / 891.dp * 0.74f).coerceIn(0.5f, 0.95f)
         val candleX = if (sideways) safe.start + maxWidth * 0.16f else maxWidth / 2
         // The low ones are seen whole; the others always go on below the screen.
-        val footFromBottom = maxOf(zone - (100 * unit).dp, 40.dp).let {
+        // Whatever the flame, its tip stays below the words and the beads.
+        val reach = FlameStyle.entries[choice.flame.coerceIn(0, FlameStyle.entries.lastIndex)].reach(candle.wax)
+        val footFromBottom = maxOf(zone - (reach * unit).dp, 32.dp + safe.bottom).let {
             if (candle.wax.whole) minOf(it, ((candle.wax.bottom + 34) * unit).dp + safe.bottom)
             else minOf(it, (candle.wax.bottom * unit - 6).dp)
         }

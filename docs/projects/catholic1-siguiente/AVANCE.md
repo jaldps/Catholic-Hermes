@@ -85,12 +85,12 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - **Pruebas:** `Corrections278Test`, `MassTomorrowTest`, `tools/check_oratory_dom.js`. Capturas: `-Pshots.details=c278`.
 - **Sin comprobar en un teléfono:** girar mientras lee, el teclado sobre los paneles, restaurar una copia y TalkBack.
 
-## «Alma Redemptoris Mater» · pendiente de publicar
+## «Alma Redemptoris Mater» · en la 2.9.0
 
 - El título y el texto que se ven ya eran los auténticos (`text-overrides.json`). La ficha de reserva guardaba el formulario antiguo «Alma Missionum», sin fuente: ahora es la misma antífona. El identificador se conserva por los favoritos guardados.
 - La antífona ya no aparece en «Misiones» ni en «La Iglesia y el Papa»; sigue en las oraciones a María. El subtítulo de ese grupo ya no promete oraciones por las misiones.
 
-## Velas realistas, llamas y música nueva del oratorio · sin publicar
+## Velas realistas, llamas y música nueva del oratorio · en la 2.9.0
 
 - **Diez velas propias**, dibujadas con luz real y sin fotografías de terceros: la cera se ilumina por dentro, el vidrio tiñe y refleja. Sustituyen a las cinco anteriores. Cada vela se guarda apagada y encendida desde dos lados; la llama viva mezcla los dibujos y el teléfono no calcula luces.
 - **Seis llamas** a elegir (cinco nuevas), con la luz de la imagen y de la cera moviéndose a la vez.
@@ -98,7 +98,7 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - **Fuera del oratorio**, la vela del encabezado y la de «A la luz de la vela» usan las mismas ceras y llamas. La luz mueve la imagen, nunca el texto.
 - **Detalles, medidas y archivos:** [Mi oratorio](../mi-oratorio/README.md) y [sonido](../mi-oratorio/sonido.md). Programas: `tools/oratory_scene/`.
 
-## La vela en el encabezado y a la luz de la vela · sin publicar
+## La vela en el encabezado y a la luz de la vela · en la 2.9.0
 
 Rama `claude/eloquent-franklin-5ie2sj`. Las ideas 1 y 2 de las cinco propuestas al dueño, a elección de cada persona. Sustituyen a la velita del margen.
 

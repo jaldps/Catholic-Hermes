@@ -173,7 +173,9 @@ private fun BoxScope.BannerCandle(sky: BannerSky, language: AppLanguage, onOpen:
     val centre = (sky.end - 34.dp - (wax.width * unit / 2).dp).coerceIn(sky.start + free / 2, maxOf(sky.start + free / 2, sky.start + 110.dp))
     val footX = centre - bodyMiddle.dp
     // A tall candle hides its foot behind the wave; a low one stands on it.
-    val footY = maxOf(100.dp - (176.dp - sky.height), sky.wave(centre) + 7.dp - (wax.bottom * unit).dp)
+    val half = (wax.width * unit * 0.4f).dp
+    val ground = if (wax.whole) minOf(sky.wave(centre - half), sky.wave(centre + half)) + 3.dp else sky.wave(centre) + 7.dp
+    val footY = maxOf(100.dp - (176.dp - sky.height), ground - (wax.bottom * unit).dp)
     val virgin = sky.end + 52.dp
     Canvas(Modifier.matchParentSize()) {
         val foot = Offset(footX.toPx(), footY.toPx())

@@ -497,6 +497,9 @@ class FullAppScreenshotTest {
                     if (detailsMode == "velita") {
                         val ambience = com.example.data.audio.OratoryAmbience
                         fun settle() { compose.waitForIdle(); Thread.sleep(900); compose.waitForIdle() }
+                        // The pictures of a candle are read apart: every capture gives them time to arrive.
+                        val store = com.example.data.prefs.UserPreferencesStore(compose.activity.applicationContext)
+                        fun candle(look: String?) { store.submitOratoryPrefs(look); repeat(3) { settle() } }
                         fun act(tag: String) { compose.onAllNodesWithTag(tag)[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
                         fun back() { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle() }
                         fun await(tag: String) = compose.waitUntil(20_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
@@ -519,6 +522,8 @@ class FullAppScreenshotTest {
                                 detail("light_controls") {}
                                 repeat(7) { act("candlelight_next") }
                                 detail("light_decade") { Thread.sleep(100); compose.mainClock.advanceTimeBy(7_000) }
+                                for (kind in listOf(0, 3)) detail("light_tall$kind") { candle("{\"kind\":$kind,\"flame\":4}") }
+                                candle(null)
                             }
                             if (destination == AppDestination.PRAYERS) {
                                 act("mini_candle"); detail("candle_card", includeDialog = dialog()) {}
@@ -531,12 +536,11 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("prayers_landing").performScrollToIndex(0); settle()
                                 act("prayers_segment_night"); await("candlelight_enter"); detail("night_page") {}
                                 act("candlelight_enter"); detail("light_night") {}
-                                val store = com.example.data.prefs.UserPreferencesStore(compose.activity.applicationContext)
-                                for (kind in 1..4) detail("light_wax$kind") { store.submitOratoryPrefs("{\"kind\":$kind}"); settle() }
+                                for (kind in 1..9) detail("light_wax$kind") { candle("{\"kind\":$kind}") }
                                 back()
                                 compose.onAllNodesWithTag("night_traditional_reader")[0].performScrollToIndex(0)
-                                for (kind in 4 downTo 1) detail("wax$kind") { store.submitOratoryPrefs("{\"kind\":$kind}"); settle() }
-                                store.submitOratoryPrefs(null); settle()
+                                for (kind in 9 downTo 1) detail("wax$kind") { candle("{\"kind\":$kind}") }
+                                candle(null)
                                 act("prayers_segment_novenas"); settle()
                                 compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_card_novena-a-san-jose")); settle()
                                 compose.onNode(hasClickAction() and (hasTestTag("novena_card_novena-a-san-jose") or hasAnyAncestor(hasTestTag("novena_card_novena-a-san-jose")))).performSemanticsAction(SemanticsActions.OnClick); settle()

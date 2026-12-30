@@ -581,7 +581,7 @@ class UserPreferencesStore(
     }
 }
 
-/** What the other screens need of Mi oratorio's settings: which of its five candles, and whether it is still. */
+/** What the other screens need of Mi oratorio's settings: which of its ten candles, and whether it is still. */
 internal data class OratoryCandleChoice(
     val kind: Int = 0,
     /** How its flame burns; see FlameStyle. */

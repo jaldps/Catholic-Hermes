@@ -1,0 +1,664 @@
+{
+ "images": [
+  {
+   "id": "virgen-de-la-leche",
+   "title": "Ambrosius benson, madonna del latte, 1510 ca",
+   "author": "Sailko (foto); Ambrosius Benson",
+   "license": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ambrosius_benson,_madonna_del_latte,_1510_ca.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "virgen-buen-suceso",
+   "title": "IMMAGINE STATUA",
+   "author": "Francisco del Castillo",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:IMMAGINE_STATUA.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "andres-bessette",
+   "title": "Saint André Bessette",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_André_Bessette.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "damian-molokai",
+   "title": "'Portrait of Father Damien', attributed to Edward Clifford",
+   "author": "Edward Clifford (1844–1907)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:'Portrait_of_Father_Damien',_attributed_to_Edward_Clifford.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "francisco-jacinta",
+   "title": "Saints Francisco and Jacinta Marto double portrait (2)",
+   "author": "Attributed to Joshua Benoliel (1873–1932)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saints_Francisco_and_Jacinta_Marto_double_portrait_(2).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "gabriel-dolorosa",
+   "title": "Gabriel of Our Lady of Sorrows",
+   "author": "Professor Grandi",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gabriel_of_Our_Lady_of_Sorrows.png",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "homobono",
+   "title": "Omobono lianori",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Omobono_lianori.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "jose-sanchez-del-rio",
+   "title": "José Sánchez del Río",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:José_Sánchez_del_Río.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "jose-moscati",
+   "title": "San Giuseppe Moscati",
+   "author": "Inviaggio",
+   "license": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:San_Giuseppe_Moscati.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "juan-neumann",
+   "title": "Johannes Nepomuk Neumann (cropped)",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Johannes_Nepomuk_Neumann_(cropped).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "frassati",
+   "title": "PIER GIORGIO FRASSATI1925",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:PIER_GIORGIO_FRASSATI1925.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "roque",
+   "title": "Saint Roch MET EP14",
+   "author": "Francesco Francia (1447–1517)",
+   "license": "CC0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Roch_MET_EP14.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "valentin",
+   "title": "Langer, Sebastian Svätý Valentín",
+   "author": "Sebastian Langer (1772–1841)",
+   "license": "CC BY 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Langer,_Sebastian_Svätý_Valentín.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "adelaida",
+   "title": "Ingres - Saint Adélaïde, impératrice d'Allemagne, INV 27216, Recto",
+   "author": "Jean-Auguste-Dominique Ingres (1780–1867)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ingres_-_Saint_Adélaïde,_impératrice_d'Allemagne,_INV_27216,_Recto.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "brigida-irlanda",
+   "title": "Leonhard Beck, Saint Brigitta, 1516-1518, NGA 47506",
+   "author": "Leonhard Beck",
+   "license": "CC0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Leonhard_Beck,_Saint_Brigitta,_1516-1518,_NGA_47506.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "corona",
+   "title": "Master of Palazzo Venezia Madonna - St. Corona - Google Art Project - crop",
+   "author": "Master of Palazzo Venezia Madonna",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Master_of_Palazzo_Venezia_Madonna_-_St._Corona_-_Google_Art_Project_-_crop.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "cristina-admirable",
+   "title": "Christina Mirabilis cropped",
+   "author": "Lagad Zoltec",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Christina_Mirabilis_cropped.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "gemma-galgani",
+   "title": "Gemma Galgani (1878-1903)",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gemma_Galgani_(1878-1903).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "genoveva",
+   "title": "Sainte Genevieve, 1821, by Elisabeth Vigee Le Brun",
+   "author": "Élisabeth Louise Vigée Le Brun (1755–1842)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Sainte_Genevieve,_1821,_by_Elisabeth_Vigee_Le_Brun.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "gianna-beretta",
+   "title": "Gianna Beretta Molla",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gianna_Beretta_Molla.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "isabel-seton",
+   "title": "Elizabeth Ann Seton portrait by Amabilia Filicchi",
+   "author": "Amabilia Filicchi",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Elizabeth_Ann_Seton_portrait_by_Amabilia_Filicchi.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "jose-de-cupertino",
+   "title": "SaintJosephCupertino",
+   "author": "Izau",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:SaintJosephCupertino.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "coleta",
+   "title": "Santa Coleta (pormenor - Santa Clara e Santa Coleta, c. 1520, Mestre da Lourinhã)",
+   "author": "RickMorais",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Santa_Coleta_(pormenor_-_Santa_Clara_e_Santa_Coleta,_c._1520,_Mestre_da_Lourinhã).png",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "margarita-castello",
+   "title": "Saint Margaret of Castello aka \"Little Margaret\"",
+   "author": "Philip K",
+   "license": "CC0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Margaret_of_Castello_aka_\"Little_Margaret\".png",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "margarita-cortona",
+   "title": "Giovanni Battista Piazzetta, Saint Margaret of Cortona, 1737, NGA 101676",
+   "author": "Giovanni Battista Piazzetta",
+   "license": "CC0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piazzetta,_Saint_Margaret_of_Cortona,_1737,_NGA_101676.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "filipina-duchesne",
+   "title": "DuchesneRSCJ",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:DuchesneRSCJ.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "cristo-rey",
+   "title": "Józef Mehoffer - Serce Jezusa 1930",
+   "author": "Józef Mehoffer (1869–1946)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Józef_Mehoffer_-_Serce_Jezusa_1930.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "josemaria-escriva",
+   "title": "Statue of Josemaría Escrivá",
+   "author": "Sheila1988",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Josemaría_Escrivá.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "juana-de-arco",
+   "title": "Gustave Wappers - La vision de Jeanne d'Arc",
+   "author": "Gustaaf Wappers (1803–1874)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gustave_Wappers_-_La_vision_de_Jeanne_d'Arc.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "teresa-de-los-andes",
+   "title": "Saint Teresa de los Andes",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Teresa_de_los_Andes.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "veronica-giuliani",
+   "title": "VeroGiuliani",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:VeroGiuliani.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "fulton-sheen",
+   "title": "Fulton J. Sheen NYWTS (4x5 cropped)",
+   "author": "Fred Palumbo, World Telegram staff photographer",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Fulton_J._Sheen_NYWTS_(4x5_cropped).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "miguel-pro",
+   "title": "Miguel Agustin Pro (1891-1927)",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Miguel_Agustin_Pro_(1891-1927).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "caridad-del-cobre",
+   "title": "Santa Maria del Cobre - Gnadenbild",
+   "author": "Wolfgang Sauber",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Santa_Maria_del_Cobre_-_Gnadenbild.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "reyes-magos",
+   "title": "Adoración de los Reyes Magos El Prado P002217",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Adoración_de_los_Reyes_Magos_El_Prado_P002217.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "ramon-nonato",
+   "title": "Espinosa-St. Raymond Nonnatus",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Espinosa-St._Raymond_Nonnatus.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "benito-de-palermo",
+   "title": "Saint Benedict of Palermo NGA 2022",
+   "author": "19h00s",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Benedict_of_Palermo_NGA_2022.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "esteban",
+   "title": "StStephen GiacomoCavedone",
+   "author": "Giacomo Cavedone (1577–1660)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:StStephen_GiacomoCavedone.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "vicente-ferrer",
+   "title": "San Vicente Ferrer (parte del Retablo Tornabuoni) - Domenico Ghirlandaio",
+   "author": "Domenico Ghirlandaio",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:San_Vicente_Ferrer_(parte_del_Retablo_Tornabuoni)_-_Domenico_Ghirlandaio.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "pedro-chanel",
+   "title": "Peter Chanel",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Peter_Chanel.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "justino",
+   "title": "Menaion icon (17 c., TsAK) - June - 01 Justin Martyr",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_June_-_01_Justin_Martyr.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "francisca-romana",
+   "title": "Frances of Rome",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Frances_of_Rome.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "isabel-de-hungria",
+   "title": "Italian School - Saint Elizabeth of Hungary (1207–1231) - 1140188 - National Trust",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Italian_School_-_Saint_Elizabeth_of_Hungary_(1207–1231)_-_1140188_-_National_Trust.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "antonio-maria-claret",
+   "title": "Antonio Marie Claret",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Antonio_Marie_Claret.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "bernardo-de-claraval",
+   "title": "Bernard van Clairvaux",
+   "author": "Jean le Tavernier",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Bernard_van_Clairvaux.PNG",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "ines",
+   "title": "Saint Agnes MET sf24-144-5ab",
+   "author": "",
+   "license": "CC0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Agnes_MET_sf24-144-5ab.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "alberto-magno",
+   "title": "AlbertusMagnus",
+   "author": "Tommaso da Modena",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:AlbertusMagnus.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "maria-goretti",
+   "title": "MariaGoretti",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:MariaGoretti.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "monica",
+   "title": "Monica of Hippo by Gozzoli",
+   "author": "Benozzo Gozzoli (1420–1497)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Monica_of_Hippo_by_Gozzoli.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "desatanudos",
+   "title": "\"Mary Untier of Knots\", by Johann Georg Schmidtner",
+   "author": "Johann Georg Melchior Schmidtner (1625-1705)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:\"Mary_Untier_of_Knots\",_by_Johann_Georg_Schmidtner.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "ana-madre",
+   "title": "Théophile Lybaert - Saint Anne",
+   "author": "Theophile Marie Francois Lybaert (1848–1927)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Théophile_Lybaert_-_Saint_Anne.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "juana-chantal",
+   "title": "Sainte Jeanne-Françoise Frémyot de Chantal",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Sainte_Jeanne-Françoise_Frémyot_de_Chantal.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "santa-faz",
+   "title": "Santa Faz (El Greco)",
+   "author": "El Greco and workshop (1541–1614)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Santa_Faz_(El_Greco).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "brandan",
+   "title": "Edward Reginald Frampton - The voyage of St Brendan",
+   "author": "Edward Reginald Frampton",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Edward_Reginald_Frampton_-_The_voyage_of_St_Brendan.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "peregrino",
+   "title": "Giacomo Zampa - San Pellegrino",
+   "author": "Giacomo Zampa (1731–1808)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Giacomo_Zampa_-_San_Pellegrino.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "rosario",
+   "title": "Brooklyn Museum - Our Lady of the Rosary with Saints",
+   "author": "",
+   "license": "No restrictions",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Our_Lady_of_the_Rosary_with_Saints.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "teresa-calcuta",
+   "title": "Mother Teresa 1995 (cropped)",
+   "author": "John Mathew Smith & www.celebrity-photos.com",
+   "license": "CC BY-SA 2.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Mother_Teresa_1995_(cropped).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "salette",
+   "title": "Our Lady of La Salette (crying)",
+   "author": "Qfamily",
+   "license": "CC BY 2.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_La_Salette_(crying).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "expedito",
+   "title": "Saint Expeditus by Jan Jahn",
+   "author": "Jan Jahn (1739–1802)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Expeditus_by_Jan_Jahn.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "eduvigis",
+   "title": "Heilige Hedwig Schutzfrau Ausschnitt",
+   "author": "P. Bartsch; Johann Balzer (1738–1799)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Heilige_Hedwig_Schutzfrau_Ausschnitt.JPG",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "juliana-falconieri",
+   "title": "Agostino veracini, santa giuliana falconieri",
+   "author": "Sailko",
+   "license": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Agostino_veracini,_santa_giuliana_falconieri.JPG",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "mackillop",
+   "title": "Saint Mary MacKillop, 1890",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Mary_MacKillop,_1890.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "mariana-cope",
+   "title": "Mother Marianne Cope sitting (cropped)",
+   "author": "",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Mother_Marianne_Cope_sitting_(cropped).jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "odilia",
+   "title": "Denis, Sainte Odile",
+   "author": "Maurice Denis (1870–1943)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Denis,_Sainte_Odile.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "sagrada-familia",
+   "title": "Sacra Famiglia by Giuseppe Nuvolone",
+   "author": "Giuseppe Nuvolone (1619–1703)",
+   "license": "Public domain",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Sacra_Famiglia_by_Giuseppe_Nuvolone.jpg",
+   "referential": false,
+   "note": ""
+  },
+  {
+   "id": "martires-inglaterra",
+   "title": "Our Lady and the English Martyrs, Cambridge IMG 3120 (28674512100)",
+   "author": "Fr James Bradley from Southampton, UK",
+   "license": "CC BY 2.0",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Our_Lady_and_the_English_Martyrs,_Cambridge_IMG_3120_(28674512100).jpg",
+   "referential": false,
+   "note": ""
+  }
+ ]
+}

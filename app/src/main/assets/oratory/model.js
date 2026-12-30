@@ -170,10 +170,12 @@
  function isDrag(dx,dy,slop){return Math.hypot(dx,dy)>=(slop===undefined?DRAG_SLOP:slop)}
  // Part of the #lamp box the candle and its flame really fill (fractions of its width and height).
  const VISIBLE={x0:.25,x1:.75,y0:.2,y1:.84};
+ // The clay lamp is lit at its spout: all of it lies to the right of the flame.
+ const visible=kind=>kind===8?{...VISIBLE,x0:.44,x1:.955}:VISIBLE;
  // Clamp [centre x, bottom y] (fractions of a vw×vh screen) so the visible candle stays on screen.
- // v={vw,vh,w,h,s}: the lamp's unscaled box and its scale (transform-origin: bottom centre).
+ // v={vw,vh,w,h,s,seen}: the lamp's unscaled box and its scale (transform-origin: bottom centre).
  function clampPos(pos,v){
-  const w=v.w*v.s,h=v.h*v.s,R=VISIBLE;
+  const w=v.w*v.s,h=v.h*v.s,R=v.seen||VISIBLE;
   const fit=(x,lo,hi)=>lo>hi?(lo+hi)/2:Math.min(hi,Math.max(lo,x));
   const x=fit(pos[0]*v.vw,(.5-R.x0)*w,v.vw-(R.x1-.5)*w);
   const y=fit(pos[1]*v.vh,(1-R.y0)*h,v.vh+(1-R.y1)*h);
@@ -237,7 +239,7 @@
   return {rms,flat:total>0?weighted/total:0,low:total>0?low/total:0};
  }
  const api={KEY,OLD,LEGACY,CATS,CANDLE_TRACKS,MUSIC_TRACKS,DEFAULTS,fold,clean,migrate,load,saved,join,save,pack,ambience,apply,hasAmbience,addAmbience,toggleFav,label,filter,target,place,
-  position,DRAG_SLOP,isDrag,VISIBLE,clampPos,screenAxes,LEAN,springStep,BLOW,blowy,blowStep,blown,audioFeatures};
+  position,DRAG_SLOP,isDrag,VISIBLE,visible,clampPos,screenAxes,LEAN,springStep,BLOW,blowy,blowStep,blown,audioFeatures};
  if(typeof module==='object'&&module.exports)module.exports=api;
  root.OratoryModel=api;
 })(typeof window==='object'?window:globalThis);

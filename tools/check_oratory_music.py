@@ -14,13 +14,14 @@ ROOT = Path(__file__).resolve().parents[1] / "app/src/main/assets/oratory"
 SR = 48000
 table = dict(re.findall(r"(\w+):\{file:'(sound/\w+\.\w+)',offset:2", (ROOT / "audio.js").read_text()))
 period = {k: float(re.search(rf"\b{k}:\{{file:.*?period:([\d.]+)", (ROOT / "audio.js").read_text())[1]) for k in table}
+fades = {k: float(re.search(rf"\b{k}:\{{file:.*?fade:([\d.]+)", (ROOT / "audio.js").read_text())[1]) for k in table}
 bad = 0
 
 
 for name in sys.argv[1:] or [k for k in table if k not in ("embers",)]:
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ROOT / table[name]), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, "<f4").reshape(-1, 2).astype(float)
-    off, n, fade = 2 * SR, round(period[name] * SR), round(.04 * SR)
+    off, n, fade = 2 * SR, round(period[name] * SR), round(fades[name] * SR)
     assert len(x) >= off + n, (name, len(x) / SR, period[name])
     loop = x[off:off + n].copy()
     w = np.linspace(0, 1, fade)[:, None]

@@ -113,6 +113,7 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -2953,8 +2954,12 @@ internal fun NovenaOverviewView(
         novena.image?.let { path ->
             item(key = "image_credit") {
                 val credit = remember(path) { DevotionImageCredits.install(context); DevotionImageCredits.forAsset(path) }
+                val links = LocalUriHandler.current
+                val url = credit?.safeUrl
                 if (credit != null) Text(imageCreditLine(credit, currentLanguage), style = styles.footnote, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 16.dp).testTag("novena_image_credit"))
+                    modifier = Modifier.fillMaxWidth()
+                        .then(if (url != null) Modifier.clickable(role = Role.Button) { runCatching { links.openUri(url) } } else Modifier)
+                        .padding(horizontal = design.spacing.gutter, vertical = 16.dp).testTag("novena_image_credit"))
             }
         }
         val provenance = novena.provenance

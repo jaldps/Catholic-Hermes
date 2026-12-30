@@ -2,6 +2,19 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.9.0
+
+[Descargar Catholic1 2.9.0](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.9.0/Catholic1-2.9.0.apk) · Código 110. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Diez velas nuevas en Mi oratorio.** La cera se ilumina por dentro, el vidrio tiñe y refleja la llama, y la imagen de fondo recibe su luz. Cinco son modelos nuevos: cirio pascual, votiva azul, candelero de bronce, lámpara de barro y cristal tallado.
+- **Seis llamas a elegir.** Natural, Recogida, Respiración pausada, Danzante, Viva y Chispeante, en Ambiente → Vela.
+- **Ocho músicas propias.** Cinco para contemplar y tres en tono mayor para dar gracias. Se repiten sin corte.
+- **La vela te acompaña al rezar.** Con sonido, arde en el encabezado. O reza «A la luz de la vela»: una pantalla en penumbra con la imagen, el texto y la vela, en todas las oraciones de Orar. Se elige en Mi oratorio → Ambiente → «Vela fuera del oratorio».
+- **Imágenes propias.** Ninguna novena carga ya imágenes de otra web: van dentro de la app, con su autor y licencia, y se ven sin conexión. Las que aún no tienen una imagen libre muestran el arte de su clase.
+- **«Alma Redemptoris Mater».** La copia de reserva que la app guardaba también es ya la antífona auténtica.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico: las velas en movimiento, la batería y la música.
+
 ## Catholic1 2.8.1
 
 [Descargar Catholic1 2.8.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.8.1/Catholic1-2.8.1.apk) · Código 109. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.

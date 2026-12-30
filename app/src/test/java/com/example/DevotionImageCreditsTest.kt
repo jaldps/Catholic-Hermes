@@ -23,7 +23,8 @@ class DevotionImageCreditsTest {
         assertEquals("Public domain", g.license)
         assertTrue(g.safeUrl!!.startsWith("https://"))
         assertEquals("devotions/images/guadalupe.jpg", real.imagePath("guadalupe"))
-        assertTrue(imageCreditLine(g, AppLanguage.ES).startsWith("Imagen: Public domain"))
+        assertTrue(imageCreditLine(g, AppLanguage.ES).startsWith("Imagen: Dominio público"))
+        assertTrue(imageCreditLine(g, AppLanguage.EN).startsWith("Image: Public domain"))
     }
 
     @Test fun flagsReferentialAndUserSupplied() {

@@ -16,7 +16,7 @@ const T={
  paschal:['Cirio pascual','Paschal candle','Círio pascal'],blue:['Votiva azul','Blue votive','Votiva azul'],stick:['Candelero de bronce','Bronze candlestick','Castiçal de bronze'],clay:['Lámpara de barro','Clay oil lamp','Lamparina de barro'],crystal:['Cristal tallado','Cut crystal','Cristal lapidado'],
  flame:['Llama','Flame','Chama'],
  flameNatural:['Natural','Natural','Natural'],flameQuiet:['Recogida','Quiet','Recolhida'],flameBreath:['Respiración pausada','Slow breathing','Respiração lenta'],flameDance:['Danzante','Dancing','Dançante'],flameTall:['Viva','Tall','Viva'],flameSparks:['Chispeante','Sparkling','Faiscante'],
- flameNote:['Con «Respiración pausada», la llama crece cuatro segundos y baja seis: puedes orar a su ritmo.','With “Slow breathing” the flame rises for four seconds and falls for six: you can pray at its pace.','Com «Respiração lenta», a chama cresce por quatro segundos e baixa por seis: você pode orar no seu ritmo.'],
+ flameNote:['Con «Respiración pausada», la llama crece cuatro segundos y baja seis: puedes orar a su ritmo.','With “Slow breathing” the flame rises for four seconds and falls for six: you can pray at its pace.','Com «Respiração lenta», a chama cresce por quatro segundos e baixa por seis: você pode orar no ritmo dela.'],
  moreCandle:['Más ajustes de la vela','More candle settings','Mais ajustes da vela'],
  light:['Luz','Light','Luz'],size:['Tamaño','Size','Tamanho'],air:['Brisa','Breeze','Brisa'],still:['Llama quieta','Still flame','Chama imóvel'],
  motion:['Responder al movimiento','Respond to motion','Responder ao movimento'],
@@ -212,7 +212,7 @@ function refresh(){
  if(window.paintBackdrop)paintBackdrop();
  $('lamp').style.transform='translateX(-50%) scale('+$('size').value/100+')';
  placeLamp(prefs.pos);
- $('flameNote').hidden=prefs.flame!==2;
+ $('flameNote').hidden=prefs.flame!==2||reduced||$('still').checked;
  if(window.paintCast)paintCast();
  $('motion').disabled=reduced||$('still').checked;
  $('toggle').textContent=lit?tr('Apagar','Extinguish','Apagar'):tr('Encender','Light','Acender');
@@ -248,7 +248,8 @@ $('options').addEventListener('change',e=>{if(LOOK_INPUTS.includes(e.target.id)|
 $('toggle').onclick=()=>{lit=!lit;if(lit){spark=performance.now();stopSmoke()}else startSmoke();refresh();wake()};
 $('lamp').onclick=e=>{
  if(e.detail&&dragged)return;
- if(!e.detail||Math.abs(e.offsetX/$('lamp').clientWidth-.5)<.19&&e.offsetY/$('lamp').clientHeight>.28)$('toggle').click();
+ const x=e.offsetX/$('lamp').clientWidth-.5;
+ if(!e.detail||x>-.19&&x<(kind===8?.45:.19)&&e.offsetY/$('lamp').clientHeight>.28)$('toggle').click();
 };
 const ARROWS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 $('lamp').onkeydown=e=>{
@@ -263,7 +264,7 @@ let startX=null,lastX=null,dragged=false,press=null;
 $('lamp').onpointerdown=e=>{
  startX=lastX=e.clientX;dragged=false;
  // A press on the candle itself may become a drag; elsewhere in the box it stays a breeze.
- const r=$('lamp').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,V=M.VISIBLE;
+ const r=$('lamp').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,V=M.visible(kind);
  press=fx>=V.x0&&fx<=V.x1&&fy>=V.y0&&fy<=V.y1?{id:e.pointerId,x:e.clientX,y:e.clientY,from:lampAnchor(),moving:false}:null;
  if(press)try{$('lamp').setPointerCapture(e.pointerId)}catch(_){}
 };
@@ -308,7 +309,7 @@ function lampAnchor(){const r=$('lamp').getBoundingClientRect();return [r.left+r
 function placeLamp(pos){
  const l=$('lamp');
  if(!pos){l.style.left='';l.style.bottom='';return null}
- const p=M.clampPos(pos,{vw:innerWidth,vh:innerHeight,w:l.offsetWidth,h:l.offsetHeight,s:Number($('size').value)/100});
+ const p=M.clampPos(pos,{vw:innerWidth,vh:innerHeight,w:l.offsetWidth,h:l.offsetHeight,s:Number($('size').value)/100,seen:M.visible(kind)});
  l.style.left=(p[0]*100).toFixed(3)+'%';l.style.bottom=((1-p[1])*100).toFixed(3)+'%';
  return p;
 }
