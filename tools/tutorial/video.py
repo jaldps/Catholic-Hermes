@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "app/src/main/assets/tutorial"
 WORK = ROOT / "app/build/tutorial-video"
 FONTS = ROOT / "app/src/main/res/font"
-W, H, FPS, RATE = 720, 1280, 24, 44100
+W, H, FPS, RATE = 720, 1280, 20, 44100
 PW, PH, PX, PY = 443, 960, 138, 116
 NAVY, IVORY, GOLD, QUIET = (12, 26, 48), (251, 248, 240), (221, 170, 58), (188, 198, 214)
 WORDS = {
@@ -191,7 +191,7 @@ def frames(page, source, place, seconds):
         if picture is None:
             yield page; continue
         zoom = 1 + (closer - 1) * ease((t - 0.5) / 1.1)
-        beat = 0.5 + 0.5 * np.cos((t - 1.2) * 2 * np.pi / 1.4) if place and t > 1.0 else 0
+        beat = 0.5 + 0.5 * np.cos((t - 1.2) * 2 * np.pi / 1.4) if place and 1.0 < t < 1.2 + 1.4 * 2.5 else 0  # it beats three times, then rests
         touch = min(1, max(0, (t - (seconds - 0.95)) / 0.6)) if place else 0
         key = (round(zoom, 4), round(beat * 8), round(touch, 2), t > 1.0)
         if key != last_key:
@@ -223,8 +223,8 @@ def film(job):
     """One topic, as its own piece."""
     out, scenes = job
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-an", "-c:v", "libx264", "-threads", "1", "-preset", "medium", "-tune", "stillimage", "-crf", "30", "-pix_fmt", "yuv420p", "-profile:v", "main",
-        "-g", str(FPS * 10), "-bf", "2", "-video_track_timescale", "12288", str(out)], stdin=subprocess.PIPE)
+        "-an", "-c:v", "libx264", "-threads", "1", "-preset", "slow", "-tune", "stillimage", "-crf", "36", "-pix_fmt", "yuv420p", "-profile:v", "main",
+        "-g", str(FPS * 10), "-bf", "3", "-video_track_timescale", "10240", str(out)], stdin=subprocess.PIPE)
     before, had = None, None
     for page, source, place, seconds in scenes:
         for n, frame in enumerate(frames(page, source, place, seconds)):
@@ -291,7 +291,7 @@ def main():
     trial = a.draft or only
     out = WORK / f"draft_{lang}.mp4" if trial else ASSETS / f"video_{lang}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", listing, "-i", sound, "-c:v", "copy",
-        "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", out], check=True)
+        "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100", "-c:a", "aac", "-b:a", "32k", "-movflags", "+faststart", out], check=True)
     for p in parts: p.unlink()
     out.with_suffix(".json").write_text(json.dumps({"duration": round(clock * 1000), "starts": starts}))
     print(out, f"{out.stat().st_size / 1e6:.1f} MB")
