@@ -84,3 +84,17 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - **Crítico (25 dic).** Ningún hallazgo grave, nueve importantes y ocho menores. Corregidos todos menos uno menor, la posición de la guía en horizontal, que se deja como está.
 - **Pruebas:** `Corrections278Test`, `MassTomorrowTest`, `tools/check_oratory_dom.js`. Capturas: `-Pshots.details=c278`.
 - **Sin comprobar en un teléfono:** girar mientras lee, el teclado sobre los paneles, restaurar una copia y TalkBack.
+
+## Tutorial de toda la app y sección de coronillas · en la 2.8.0
+
+Rama `claude/eloquent-franklin-5ie2sj`.
+
+- **Coronillas.** Apartado propio en Orar, junto a Oraciones y Novenas. Tarjetas con imagen y número de oraciones, ficha con cuándo, cómo y para qué se reza, filtros y nueve intenciones. Una coronilla solo entra en una intención si su propio texto la pide (`ChapletPurposes.kt`); el resto se encuentra por «A quién» y por el buscador.
+- **Tutorial.** Tres tarjetas en Explorar, encima de «Leer más»: en texto, interactivo y en video. 88 temas y 289 pasos en español, inglés y portugués. Cada tema dice qué hace, para qué sirve, cómo se usa y un ejemplo.
+- **Una sola fuente.** `tools/tutorial/scenes.txt` (qué se toca) y `tools/tutorial/text/` (qué se dice). De ahí salen las imágenes, el texto, la práctica y el video.
+- **Rehacerlo.** `TutorialShots*Test` con `-Pshots.only=tutorial -Pshots.lang=es|en|pt`, después `oratory.cjs`, `build.py` y `video.py`. `build.py` falla si un paso no tiene imagen o un texto falta en un idioma.
+- **Voz del video.** Supertonic 3, sintética, con los mismos archivos que descarga la app, comprobados por SHA-256. El video lo dice al empezar.
+- **Orar en pantallas estrechas.** Si los cinco apartados no caben en una línea, van en dos.
+- **Pruebas:** `TutorialTest`, `ChapletPurposesTest`, `ChapletFlowTest`.
+- **Sin corregir, ya estaba en la 2.7.8:** en horizontal y con letra al 130 %, la tarjeta de la Divina Misericordia es más alta que la del Rosario (`CompactPrayerGuidesTest`).
+- **Sin comprobar en un teléfono:** sonido y giro del video, TalkBack y la descarga completa.
