@@ -445,7 +445,7 @@ data class HeroMeta(
     val anchorY: Float = 0.5f,
     /** Where the figure is, marked by eye picture by picture, in fractions of it (`image_frames.json`). */
     val subject: Rect? = null,
-    /** The heroes' crops are set by hand; the other pictures are cropped around their figure. */
+    /** The heroes' crops are set by hand in their manifest; the other pictures are cropped around their figure. */
     private val cropsToSubject: Boolean = false
 ) {
     val alignment: Alignment get() =
@@ -625,7 +625,7 @@ private object HeroCache {
         }
         val subject = subjects(context)[path]
         val around = !path.startsWith("heroes/")
-        val entry = manifest.optJSONObject(file) ?: return HeroMeta(subject = subject, cropsToSubject = around)
+        val entry = manifest.optJSONObject(file) ?: return HeroMeta(subject = subject, cropsToSubject = true)
         return HeroMeta(
             focusX = entry.optDouble("focusX", 0.5).toFloat(),
             focusY = entry.optDouble("focusY", 0.4).toFloat(),

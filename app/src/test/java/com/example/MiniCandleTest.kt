@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -46,7 +47,9 @@ class MiniCandleTest {
 
     @After fun silence() { OratoryAmbience.off(); OratoryAmbience.chooseCompany(OratoryCompany.HEADER) }
 
-    private fun show() = compose.setContent {
+    private fun show() = compose.setContent { Prayer() }
+
+    @Composable private fun Prayer() {
         SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true) {
             val companion = rememberOratoryCompanion()
             CompositionLocalProvider(LocalHeaderGuest provides rememberHeaderCandle(AppLanguage.ES, companion)) {
@@ -128,6 +131,34 @@ class MiniCandleTest {
         compose.onNodeWithTag("candlelight_finish").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("candlelight").assertDoesNotExist()
+    }
+
+    @Test fun turningThePhoneKeepsTheParagraphInHand() {
+        paragraphs = 12
+        OratoryAmbience.chooseCompany(OratoryCompany.CANDLELIGHT)
+        val turn = StateRestorationTester(compose)
+        turn.setContent { Prayer() }
+        fun place() = compose.onNodeWithText("Párrafo 6").getUnclippedBoundsInRoot().top.value
+        repeat(6) { tapText() }
+        val before = place()
+        turn.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        compose.onNodeWithTag("candlelight").assertExists()
+        assertEquals(before, place(), 2f)
+    }
+
+    @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun lyingDownTheControlsStayBesideTheText() {
+        OratoryAmbience.chooseCompany(OratoryCompany.CANDLELIGHT)
+        show()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("candlelight_candle").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        val controls = compose.onNodeWithTag("candlelight_controls").getUnclippedBoundsInRoot()
+        assertTrue(controls.right < compose.onNodeWithText("Párrafo 0").getUnclippedBoundsInRoot().left)
+        assertTrue(controls.top > 40.dp)
+        for (key in listOf("candlelight_previous", "candlelight_listen", "candlelight_next")) compose.onNodeWithTag(key).assertWidthIsAtLeast(48.dp)
+        // The first page has nothing before it: the button waits, dimmed.
+        compose.onNodeWithTag("candlelight_previous").assertIsNotEnabled()
     }
 
     @Test fun theCandleBringsTheControls() {

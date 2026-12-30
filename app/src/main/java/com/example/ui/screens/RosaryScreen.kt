@@ -2121,6 +2121,9 @@ private fun PrayerBody(
             )
             Spacer(Modifier.height(4.dp))
         }
+        // «…while you say:» comes before what is said.
+        val hintLeads = instructionsOn && step.rubric.trimEnd().endsWith(":")
+        if (hintLeads) { GuideHint(step, lang); Spacer(Modifier.height(10.dp)) }
         // A chaplet's own rubric: the source's instruction, small and never narrated.
         step.chapletRubric?.takeIf { !instructionsOn && it.isNotBlank() }?.let {
             Text(it, style = styles.footnote.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = p.textSecondary,
@@ -2167,7 +2170,7 @@ private fun PrayerBody(
                 Text(it, style = styles.footnote, color = p.textSecondary)
             }
         }
-        if (instructionsOn) {
+        if (instructionsOn && !hintLeads) {
             Spacer(Modifier.height(12.dp))
             GuideHint(step, lang)
         }
@@ -2263,6 +2266,12 @@ private fun MysteryReflection(reflection: RosaryMysteryReflection, lang: AppLang
     val uri = LocalUriHandler.current
     var failed by rememberSaveable(reflection.sourceUrl(lang)) { mutableStateOf(false) }
     val quote = reflection.quote.get(lang)
+    val date = remember(reflection.reference, lang) {
+        runCatching {
+            java.time.LocalDate.parse(reflection.reference).format(java.time.format.DateTimeFormatter
+                .ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(java.util.Locale.forLanguageTag(lang.pick("es", "en", "pt-BR"))))
+        }.getOrDefault(reflection.reference)
+    }
     val markedQuote = if (lang == AppLanguage.ES) "«$quote»" else "“$quote”"
     Column(Modifier.fillMaxWidth().testTag("rosary_mystery_reflection")
         .drawBehind { drawLine(p.accent, androidx.compose.ui.geometry.Offset.Zero, androidx.compose.ui.geometry.Offset(0f, size.height), 2.dp.toPx()) }
@@ -2270,7 +2279,7 @@ private fun MysteryReflection(reflection: RosaryMysteryReflection, lang: AppLang
         Text(markedQuote, style = (if (compact) styles.subhead else styles.reading).copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
             color = p.textPrimary)
         com.example.ui.design.AppTextButton(
-            label = listOf(reflection.author.get(lang), reflection.sourceTitle.get(lang), reflection.reference).joinToString(" · "),
+            label = listOf(reflection.author.get(lang), reflection.sourceTitle.get(lang), date).joinToString(" · "),
             onClick = { failed = runCatching { uri.openUri(reflection.sourceUrl(lang)) }.isFailure },
             modifier = Modifier.testTag("rosary_mystery_reflection_source")
         )

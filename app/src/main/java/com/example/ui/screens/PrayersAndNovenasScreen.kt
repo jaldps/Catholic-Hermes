@@ -1950,12 +1950,14 @@ internal fun PrayerDetailView(
     val candle = rememberCandlelight()
     val parts = remember(leader) { prayerParagraphs(leader) }
     val answers = remember(response) { response?.let(::prayerParagraphs).orEmpty() }
+    val leaderGroups = remember(parts) { candleGroups(parts) }
+    val answerGroups = remember(answers) { candleGroups(answers) }
     CandlelightPrayer(candle, currentLanguage, CandlelightPage(
         key = prayer.id,
         artAsset = rememberFirstAsset(prayerArt(prayer), ArtLily),
         place = prayer.category.title.get(currentLanguage),
         title = title,
-        byParagraph = shownLatin == null && candleGroups(parts).size + candleGroups(answers).size > 1,
+        byParagraph = shownLatin == null && leaderGroups.size + answerGroups.size > 1,
         parts = if (shownLatin != null) listOfNotNull(
             // The Latin goes under the whole of each voice, as on the page.
             CandlePart("leader") {
@@ -1964,9 +1966,9 @@ internal fun PrayerDetailView(
             response?.let { said -> CandlePart("response") {
                 Column { CandleResponse { PrayerReadingText(said, highlighted = false) }; shownLatin.response?.let { Spacer(Modifier.height(8.dp)); LatinText(it) } }
             } }
-        ) else candleGroups(parts).map { group -> CandlePart("leader_${group.first}") { PrayerReadingText(parts.slice(group).joinToString("\n\n"), highlighted = false) } } +
-            candleGroups(answers).map { group -> CandlePart("response_${group.first}") { CandleResponse { PrayerReadingText(answers.slice(group).joinToString("\n\n"), highlighted = false) } } },
-        spoken = when (currentlySpeaking) { null -> null; leader -> 0; response -> candleGroups(parts).size; else -> null },
+        ) else leaderGroups.map { group -> CandlePart("leader_${group.first}") { PrayerReadingText(parts.slice(group).joinToString("\n\n"), highlighted = false) } } +
+            answerGroups.map { group -> CandlePart("response_${group.first}") { CandleResponse { PrayerReadingText(answers.slice(group).joinToString("\n\n"), highlighted = false) } } },
+        spoken = when (currentlySpeaking) { null -> null; leader -> 0; response -> leaderGroups.size; else -> null },
         listening = speaking,
         onListen = if (speaking) onStopAudio else onPlayAudio,
         onText = { showReading = true }
@@ -3653,6 +3655,8 @@ internal fun NovenaDayView(
     }
     val candle = rememberCandlelight()
     val meditationParagraphs = remember(meditation) { prayerParagraphs(meditation) }
+    val meditationGroups = remember(meditationParagraphs) { candleGroups(meditationParagraphs) }
+    val paragraphGroups = remember(paragraphs) { candleGroups(paragraphs) }
     CandlelightPrayer(candle, currentLanguage, CandlelightPage(
         key = "${novena.id}/${dayData.dayNumber}",
         artAsset = rememberFirstAsset(novenaArt(novena), ArtLily),
@@ -3660,7 +3664,7 @@ internal fun NovenaDayView(
         kicker = novena.title.get(currentLanguage).takeIf { theme != null },
         title = theme ?: novena.title.get(currentLanguage),
         byParagraph = true,
-        parts = candleGroups(meditationParagraphs).map { group -> CandlePart("meditation_${group.first}") { PrayerReadingText(meditationParagraphs.slice(group).joinToString("\n\n"), highlighted = false) } } +
+        parts = meditationGroups.map { group -> CandlePart("meditation_${group.first}") { PrayerReadingText(meditationParagraphs.slice(group).joinToString("\n\n"), highlighted = false) } } +
             listOfNotNull(guidance.takeIf { it.isNotBlank() }?.let { text -> CandlePart("guidance") {
                 val ink = LocalAppDesign.current.palette
                 Column {
@@ -3668,7 +3672,7 @@ internal fun NovenaDayView(
                     Text(text, style = styles.callout, color = ink.textPrimary)
                 }
             } }) +
-            candleGroups(paragraphs).map { group -> CandlePart("prayer_${group.first}") {
+            paragraphGroups.map { group -> CandlePart("prayer_${group.first}") {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { group.forEach { i ->
                     segmentHeading(i)
                     PrayerReadingText(paragraphs[i], highlighted = false, literalResponseSigla = i in writtenResponseParagraphs,

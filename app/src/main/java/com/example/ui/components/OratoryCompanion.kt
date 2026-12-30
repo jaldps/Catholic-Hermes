@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -55,7 +56,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -193,15 +197,15 @@ private fun BarCandle(language: AppLanguage, onOpen: () -> Unit) {
     val sound by OratoryAmbience.state.collectAsState()
     val p = LocalAppDesign.current.palette
     Box(contentAlignment = Alignment.Center) {
-        Box(Modifier.size(88.dp, 40.dp).background(p.accentMuted, CircleShape))
+        Box(Modifier.size(96.dp, 40.dp).background(p.accentMuted, CircleShape))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(44.dp, 48.dp).candleButton(language, sound, onOpen), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(48.dp).candleButton(language, sound, onOpen), contentAlignment = Alignment.Center) {
                 SmallCandle(sound.sounding, Modifier.size(36.dp, 38.dp))
             }
             val label = if (sound.sounding) language.say("Pausar el sonido", "Pause the sound", "Pausar o som")
             else language.say("Continuar el sonido", "Resume the sound", "Continuar o som")
             Box(
-                Modifier.size(44.dp, 48.dp).lumenPress({ toggleSound(sound) }, 0.92f, shape = CircleShape)
+                Modifier.size(48.dp).lumenPress({ toggleSound(sound) }, 0.92f, shape = CircleShape)
                     .semantics { contentDescription = label }.testTag("mini_candle_bar_pause"),
                 contentAlignment = Alignment.Center
             ) {
@@ -221,12 +225,15 @@ private fun RailCandle(language: AppLanguage, onOpen: () -> Unit) {
 
 @Composable
 private fun SmallCandle(lit: Boolean, modifier: Modifier) {
+    val covered = LocalChrome.current?.layers?.isNotEmpty() == true
     val choice = rememberOratoryCandleChoice()
-    val candle = rememberOratoryCandle(choice.kind, lit, still = choice.still || LocalInspectionMode.current, sharp = false)
-    Canvas(modifier.clip(RoundedCornerShape(10.dp))) {
+    val candle = rememberOratoryCandle(choice.kind, lit, still = choice.still || covered || LocalInspectionMode.current, sharp = false)
+    Canvas(modifier.clip(RoundedCornerShape(10.dp)).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         val unit = waxUnit(candle.wax, size.width * 0.72f, 0.2.dp.toPx())
         val middle = size.width / 2 - (candle.wax.left + candle.wax.right) / 2 * unit
         with(candle) { candle(Offset(middle, minOf(size.height - 4.dp.toPx() - unit * minOf(candle.wax.bottom, 60f), size.height * 0.62f)), unit) }
+        // It goes on below its place: it fades, it is not cut.
+        drawRect(Brush.verticalGradient(0.68f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
     }
 }
 
@@ -273,7 +280,7 @@ private fun OratoryCard(language: AppLanguage, under: Dp?, title: String, onDism
         val cardWidth = minOf(maxWidth - 32.dp, 420.dp)
         val anchor = under ?: (maxWidth - 60.dp)
         val left = (anchor - cardWidth / 2).coerceIn(16.dp, maxWidth - 16.dp - cardWidth)
-        val top = if (under != null) 156.dp else statusBarHeight() + 60.dp
+        val top = if (under != null) 166.dp else statusBarHeight() + 60.dp
         val outline = p.hairline
         Box(Modifier.offset(x = left, y = top).width(cardWidth).graphicsLayer {
             alpha = arrival
@@ -413,12 +420,13 @@ private fun LinkText(label: String, tag: String, onClick: () -> Unit) {
 
 /** An icon, its name and a level from 0 to 100. */
 @Composable
-internal fun LevelRow(icon: ImageVector, label: String, level: Int, tag: String, onLevel: (Int) -> Unit) {
+internal fun LevelRow(icon: ImageVector, label: String, level: Int, tag: String, narrow: Boolean = false, onLevel: (Int) -> Unit) {
     val p = LocalAppDesign.current.palette
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, tint = p.textPrimary, modifier = Modifier.size(22.dp))
-        Text(label, style = LocalAppTextStyles.current.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary,
-            modifier = Modifier.padding(start = 12.dp).width(72.dp).clearAndSetSemantics {})
+        // Room for the word at any text size; without it the icon speaks for itself.
+        if (narrow) Spacer(Modifier.width(8.dp)) else Text(label, style = LocalAppTextStyles.current.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary, maxLines = 1,
+            modifier = Modifier.padding(start = 12.dp).width(with(LocalDensity.current) { 72.dp * fontScale.coerceIn(1f, 1.6f) }).clearAndSetSemantics {})
         Slider(
             level / 100f, { onLevel((it * 100).roundToInt()) },
             Modifier.weight(1f).height(48.dp).semantics { contentDescription = label }.testTag(tag),

@@ -443,7 +443,7 @@ object LumenKit : AppKit {
                         }
                     }
                 }
-                chrome.layers.forEach { layer -> androidx.compose.runtime.key(layer) { layer.content() } }
+                chrome.layers.forEach { layer -> androidx.compose.runtime.key(layer.id) { layer.content() } }
             }
         }
     }

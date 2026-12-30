@@ -103,6 +103,7 @@ Rama `claude/eloquent-franklin-5ie2sj`. Las ideas 1 y 2 de las cinco propuestas 
 - **Cómo.** `OratoryFlame.kt` (la llama del oratorio, llevada a la app), `candles/*.webp` (las cinco ceras, 64 KB), `OratoryCompanion.kt`, `Candlelight.kt` y `AppLayers.kt`.
 - **En los rituales**, pasar de paso a la luz de la vela lo marca como hecho; el día de una novena solo se completa con su botón.
 - **Pruebas:** `MiniCandleTest`, `OratoryAmbienceTest`, `tools/check_oratory_dom.js`. Capturas: `-Pshots.details=velita`.
+- **Crítico independiente:** «apto con cambios», ya hechos. Al girar el teléfono la oración sigue en su párrafo; en horizontal los controles quedan junto al texto y no encima; los controles respetan el tiempo de accesibilidad de Android; la imagen desaparece del todo al avanzar; la píldora de la década no pisa la figura; la vela se retira con los controles abiertos; «Anterior» se atenúa en vez de dejar un hueco; la Divina Misericordia ya no sale sin cabeza en su tarjeta; la indicación «…mientras dices:» va antes de la oración y la cita lleva la fecha escrita.
 
 ## Ángelus a dos voces, voces predeterminadas y botones del tutorial · en la 2.8.1
 

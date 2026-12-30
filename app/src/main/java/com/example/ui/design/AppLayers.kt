@@ -8,6 +8,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
 
@@ -28,9 +29,9 @@ class BannerSky(val start: Dp, val end: Dp, val height: Dp, val wave: (Dp) -> Dp
 
 val LocalHeaderGuest = compositionLocalOf<HeaderGuest?> { null }
 
-/** One full-screen layer drawn above the header, the dock and the page. */
+/** One full-screen layer drawn above the header, the dock and the page. [id] outlives a turn of the phone, and with it what the layer had saved: its page, its scroll. */
 @Stable
-internal class AppLayerEntry { var content by mutableStateOf<@Composable () -> Unit>({}) }
+internal class AppLayerEntry(val id: String) { var content by mutableStateOf<@Composable () -> Unit>({}) }
 
 /**
  * Draws [content] above the whole app while composed, in the same window. The page below stays composed, with its
@@ -40,8 +41,9 @@ internal class AppLayerEntry { var content by mutableStateOf<@Composable () -> U
 fun AppLayer(content: @Composable () -> Unit) {
     val chrome = LocalChrome.current ?: return
     val latest by rememberUpdatedState(content)
+    val id = rememberSaveable { java.util.UUID.randomUUID().toString() }
     DisposableEffect(chrome) {
-        val entry = AppLayerEntry().apply { this.content = { latest() } }
+        val entry = AppLayerEntry(id).apply { this.content = { latest() } }
         chrome.layers.add(entry)
         onDispose { chrome.layers.remove(entry) }
     }

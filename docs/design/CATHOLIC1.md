@@ -242,7 +242,7 @@ Anillo de 72 dp con pista `text.secondary` al 22 % (visible también a 0) y arco
 
 ---
 
-### 5.9 A la luz de la vela
+### 5.10 A la luz de la vela
 
 Segunda forma de acompañar, a elección de la persona: una oración sola, iluminada por la vela (`CandlelightPrayer`).
 
