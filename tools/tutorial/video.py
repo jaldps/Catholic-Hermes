@@ -3,6 +3,8 @@
 Usage: python3 tools/tutorial/video.py es|en|pt [--draft] [--only topic,topic] [--model DIR] [--voice N]
 Needs app/src/main/assets/tutorial/tutorial.json (build.py), the pictures in app/build/screenshots/tutorial/<lang>,
 ffmpeg, Pillow, numpy and sherpa-onnx with the Supertonic 3 files listed in data/audio/Supertonic.kt.
+The same files, byte for byte, are also in the npm packages @3sln/donki-lle-voice-multi, -2 and -3 (0.1.1), in base64
+pieces listed by voice.js: check them against the SHA-256 in Supertonic.kt before use.
 --draft films without a voice, with the length the voice would have.
 Writes app/src/main/assets/tutorial/video_<lang>.mp4 and .json (or build/tutorial-video/draft_<lang>.mp4)."""
 import argparse, hashlib, json, re, subprocess, wave

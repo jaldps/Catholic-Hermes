@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.8.0
+
+[Descargar Catholic1 2.8.0](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.8.0/Catholic1-2.8.0.apk) · Código 108. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Tutorial de la app.** En Explorar, encima de «Leer más», tres tarjetas: en texto, interactivo y en video. Explican toda la app tema por tema: qué hace cada cosa, para qué sirve, cómo se usa y un ejemplo.
+- **Tutorial interactivo.** Se practica tocando imágenes de la app, sin cambiar tus datos, y recuerda los temas terminados.
+- **Tutorial en video.** Va dentro de la app y se ve sin conexión, con voz sintética, texto en pantalla y un capítulo por tema.
+- **Coronillas.** Tienen su propio apartado en Orar, junto a Oraciones y Novenas: tarjetas con imagen, una ficha con cuándo, cómo y para qué se rezan, y grupos según lo que quieras pedir.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico: el video y su sonido, TalkBack y la descarga completa.
+
 ## Catholic1 2.7.8
 
 [Descargar Catholic1 2.7.8](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.8/Catholic1-2.7.8.apk) · Código 107. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
