@@ -44,6 +44,8 @@ class MiniCandleTest {
     private var step by mutableIntStateOf(0)
     private var there by mutableStateOf(true)
     private var paragraphs = 1
+    private var tall = 60
+    private var from by mutableStateOf<Int?>(null)
     private lateinit var focus: FocusManager
     private lateinit var input: InputModeManager
     private var pageFocused = false
@@ -70,8 +72,8 @@ class MiniCandleTest {
                         Column(Modifier.fillMaxSize()) { AppDetailHeader(title = "Oración"); Text("Página", Modifier.testTag("page").onFocusChanged { pageFocused = it.isFocused }.clickable { }) }
                         CandlelightPrayer(candle, AppLanguage.ES, CandlelightPage(
                             key = step, artAsset = null, title = "Paso $step", byParagraph = paragraphs > 1,
-                            parts = List(paragraphs) { i -> CandlePart(i) { Text("Párrafo $i", Modifier.height(60.dp)) } },
-                            onPrevious = if (step > 0) ({ step-- }) else null, onNext = if (step < 2) ({ step++ }) else null, onRestart = { step = 0 },
+                            parts = List(paragraphs) { i -> CandlePart(i) { Text("Párrafo $i", Modifier.height(tall.dp)) } },
+                            onPrevious = if (step > 0) ({ step-- }) else null, onNext = if (step < 2) ({ step++ }) else null, onRestart = { from = step; step = 0 }, onUndoRestart = from?.takeIf { step == 0 }?.let { { step = it; from = null } },
                             onListen = {}
                         ))
                     }
@@ -199,11 +201,34 @@ class MiniCandleTest {
         assertEquals(1, step)
         compose.onNodeWithTag("candlelight_step_restart").performClick()
         assertEquals(0, step)
+        // Pressed by mistake, it is undone in the same place.
+        compose.onNodeWithTag("candlelight_step_undo").performClick()
+        assertEquals(1, step)
+        compose.onNodeWithTag("candlelight_step_restart").assertExists()
         // The candle's own controls take their place.
         compose.mainClock.autoAdvance = false
         compose.onNodeWithTag("candlelight_candle").performClick()
         compose.mainClock.advanceTimeBy(500)
         compose.onNodeWithTag("candlelight_steps").assertDoesNotExist()
+    }
+
+    @Test fun nextNeverSkipsWhatIsStillBelow() {
+        tall = 1100
+        OratoryAmbience.chooseCompany(OratoryCompany.CANDLELIGHT)
+        show()
+        step = 1
+        compose.waitForIdle()
+        compose.onNodeWithTag("candlelight_step_next").performClick()
+        compose.waitForIdle()
+        assertEquals(1, step)
+        var taps = 0
+        while (step == 1 && taps++ < 5) { compose.onNodeWithTag("candlelight_step_next").performClick(); compose.waitForIdle() }
+        assertEquals(2, step)
+        // On the last step it still brings what closes the prayer, and only then rests.
+        compose.onNodeWithTag("candlelight_step_next").assertIsEnabled()
+        repeat(6) { compose.onNodeWithTag("candlelight_step_next").performClick(); compose.waitForIdle() }
+        compose.onNodeWithTag("candlelight_step_next").assertIsNotEnabled()
+        compose.onNodeWithTag("candlelight_finish").assertIsDisplayed()
     }
 
     @Test fun theCandleBringsTheControls() {

@@ -1544,6 +1544,9 @@ fun RosaryScreen(
     }
 
     val candle = rememberCandlelight()
+    // Where the person was when they went back to the start by candlelight, until they go on.
+    var restartedFrom by rememberSaveable(devotionKey) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(index) { if (index > 0) restartedFrom = null }
     val beadsInHand = remember(guide, step.section) { guide.steps.filter { it.section == step.section }.map { it.bead }.distinct().sorted() }
     CandlelightPrayer(candle, lang, CandlelightPage(
         key = prayerKey,
@@ -1566,7 +1569,8 @@ fun RosaryScreen(
         ),
         onPrevious = if (index > 0) ({ go(index - 1) }) else null,
         onNext = if (index < guide.steps.lastIndex) ({ go(index + 1) }) else null,
-        onRestart = { restart() },
+        onRestart = { restartedFrom = index; restart() },
+        onUndoRestart = restartedFrom?.takeIf { index == 0 }?.let { from -> { go(from) } },
         listening = narration.isSpeaking,
         preparing = preparingVoice,
         onListen = { toggleNarration() },

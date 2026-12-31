@@ -58,7 +58,8 @@ def pack(kind):
     # it comes only the soft shade of its own foot.
     ys, xs = np.nonzero(mask > .5)
     foot, half, middle = ys.max() / k + TOP, (xs.max() - xs.min()) / k / 2, (xs.max() + xs.min()) / k / 2 + LEFT
-    shade = .42 * np.exp(-((x - middle) / (half * .85)) ** 2 - ((y - foot + 1) / 7) ** 2)
+    shade = .42 * np.exp(-((x - middle) / (half * .6)) ** 2 - ((y - foot + 1) / 7) ** 2)
+    shade *= smooth((RIGHT - np.abs(x)) / 30)  # gone before the picture ends
     alpha = mask
     looks = {n: clean(np.asarray(Image.open(src / f"{kind}-{n}.png").convert("RGB").crop(box)), mask, 26 if kind in PALE else 9) for n in ("off", "l", "r")}
     body = through = mask

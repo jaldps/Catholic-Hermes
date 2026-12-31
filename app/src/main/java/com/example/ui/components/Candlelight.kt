@@ -38,6 +38,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.TextFields
@@ -118,6 +119,7 @@ import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppStatusBarGlyphs
 import com.example.ui.design.alphaMask
 import com.example.ui.design.appSafeInsets
+import com.example.ui.design.appTextScale
 import com.example.ui.design.lumenPress
 import com.example.ui.design.rememberAssetBitmap
 import com.example.ui.design.rememberHeroMeta
@@ -203,6 +205,8 @@ class CandlelightPage(
     val onNext: (() -> Unit)? = null,
     /** Back to the first step of a devotion prayed by steps. */
     val onRestart: (() -> Unit)? = null,
+    /** Restarted by mistake: back to where the person was, while the first step is still in hand. */
+    val onUndoRestart: (() -> Unit)? = null,
     val listening: Boolean = false,
     val preparing: Boolean = false,
     val onListen: (() -> Unit)? = null,
@@ -296,7 +300,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
         val zone = if (sideways) height * 0.52f else (height * 0.19f).coerceIn(112.dp, 172.dp) + safe.bottom
         val textStart = if (sideways) safe.start + maxWidth * 0.32f else 0.dp
         // By steps the keys stand at both sides of the candle, as wide as it lets them; it never leaves them too little.
-        val half = (if (sideways) textStart - safe.start else maxWidth) / 2
+        val half = (if (sideways) textStart - safe.start else minOf(maxWidth, 620.dp)) / 2
         val body = candle.wax.width / 2
         val unit = (if (sideways) 0.62f else (height / 891.dp * 0.74f).coerceIn(0.5f, 0.95f)).let {
             if (page.bySteps) minOf(it, (half - (if (sideways) 80.dp else 116.dp)).value / body).coerceAtLeast(0.3f) else it
@@ -474,10 +478,16 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
             }
 
             AnimatedVisibility(page.bySteps && !controls && !permanent,
-                Modifier.align(Alignment.BottomStart).padding(start = if (sideways) safe.start else 0.dp, bottom = safe.bottom).width(half * 2),
+                Modifier.align(if (sideways) Alignment.BottomStart else Alignment.BottomCenter).padding(start = if (sideways) safe.start else 0.dp, bottom = safe.bottom).width(half * 2),
                 enter = if (still) androidx.compose.animation.EnterTransition.None else fadeIn(tween(200)),
                 exit = if (still) androidx.compose.animation.ExitTransition.None else fadeOut(tween(200))) {
-                StepKeys(language, page, key, Modifier.height(if (sideways) 132.dp else zone - safe.bottom)) { hint = false; it() }
+                StepKeys(language, page, key, Modifier.height(if (sideways) 132.dp else zone - safe.bottom),
+                    // By hand nobody is taken past words still below: first the rest of them, then the next step. The voice reads them itself.
+                    onNext = when {
+                        page.onNext != null && page.listening -> page.onNext
+                        page.onNext != null || scroll.canScrollForward -> ({ advance() })
+                        else -> null
+                    }) { hint = false; it() }
             }
 
             val panel = Modifier.align(if (sideways) Alignment.BottomStart else Alignment.BottomCenter)
@@ -493,12 +503,13 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                     onPrevious = { if (page.byParagraph) back() else page.onPrevious?.invoke() },
                     onNext = { if (page.byParagraph) advance() else page.onNext?.invoke() },
                     canPrevious = page.onPrevious != null || (page.byParagraph && current > 0),
-                    canNext = page.onNext != null || (page.byParagraph && current < total - 1))
+                    canNext = page.onNext != null || (page.byParagraph && current < total - 1),
+                    // With a screen reader these are the only keys.
+                    onRestart = if (permanent && page.onPrevious != null) page.onRestart else null)
             }
             val word = when {
                 page.preparing -> preparingVoiceLabel(language)
-                hint && page.bySteps && sideways -> language.say("Vela: opciones", "Candle: options", "Vela: opções")
-                hint && page.bySteps -> language.say("Vela: más opciones", "Candle: more options", "Vela: mais opções")
+                hint && page.bySteps -> language.say("Toca la vela: luz y música", "Tap the candle: light and music", "Toque a vela: luz e música")
                 hint -> language.say("Toca para seguir · la vela abre los controles", "Tap to go on · the candle opens the controls", "Toque para seguir · a vela abre os controles")
                 else -> null
             }
@@ -506,7 +517,8 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                 word, style = styles.footnote, color = p.textPrimary, textAlign = TextAlign.Center,
                 // Lying down, under the candle and clear of the beads.
                 modifier = Modifier.align(if (sideways) Alignment.BottomStart else Alignment.BottomCenter)
-                    .then(if (page.bySteps) Modifier.padding(start = if (sideways) safe.start + key + 14.dp else 0.dp).width((half - key - 14.dp) * 2) else if (sideways) Modifier.width(textStart).padding(horizontal = 14.dp) else Modifier.padding(horizontal = 14.dp)).padding(bottom = safe.bottom + if (page.bySteps) 8.dp else 14.dp)
+                    // By steps, between the keys; lying down there is no room there, and it goes over the flame.
+                    .then(if (page.bySteps && !sideways) Modifier.width((half - key - 14.dp) * 2) else if (sideways) Modifier.width(textStart).padding(horizontal = 14.dp) else Modifier.padding(horizontal = 14.dp)).padding(bottom = if (page.bySteps && sideways) zone + 6.dp else safe.bottom + if (page.bySteps) 8.dp else 14.dp)
                     .background(p.groupedSurface.copy(alpha = 0.92f), RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 7.dp).testTag("candlelight_hint")
             )
         }
@@ -633,7 +645,7 @@ private fun Embers(beads: CandleBeads, modifier: Modifier) {
 @Composable
 private fun Controls(
     language: AppLanguage, page: CandlelightPage, light: Int, musicTrack: String, narrow: Boolean, modifier: Modifier, onTouch: () -> Unit,
-    onPrevious: () -> Unit, onNext: () -> Unit, canPrevious: Boolean, canNext: Boolean
+    onPrevious: () -> Unit, onNext: () -> Unit, canPrevious: Boolean, canNext: Boolean, onRestart: (() -> Unit)? = null
 ) {
     val p = LocalAppDesign.current.palette
     val sound by OratoryAmbience.state.collectAsState()
@@ -650,6 +662,7 @@ private fun Controls(
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             if (!narrow) text()
+            if (onRestart != null) Key(Icons.Rounded.RestartAlt, language.say("Volver al inicio", "Restart", "Voltar ao início"), "candlelight_restart") { onTouch(); onRestart() }
             Key(Icons.Rounded.SkipPrevious, language.say("Anterior", "Previous", "Anterior"), "candlelight_previous", canPrevious) { onTouch(); onPrevious() }
             val label = if (page.listening) language.say("Detener la voz", "Stop the voice", "Parar a voz") else language.say("Escuchar", "Listen", "Ouvir")
             val waiting = if (page.preparing) preparingVoiceLabel(language) else ""
@@ -670,10 +683,12 @@ private fun Controls(
 
 /** Restart over previous at one side of the candle, listen over next at the other. */
 @Composable
-private fun StepKeys(language: AppLanguage, page: CandlelightPage, width: Dp, modifier: Modifier, press: (() -> Unit) -> Unit) {
-    Row(modifier.fillMaxWidth().padding(horizontal = 10.dp).testTag("candlelight_steps"), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+private fun StepKeys(language: AppLanguage, page: CandlelightPage, width: Dp, modifier: Modifier, onNext: (() -> Unit)?, press: (() -> Unit) -> Unit) {
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp).testTag("candlelight_steps"), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
         Column(Modifier.width(width), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (page.onRestart != null) StepKey(Icons.Rounded.RestartAlt, language.say("Volver al inicio", "Restart", "Voltar ao início"), "candlelight_step_restart", width, 48.dp,
+            if (page.onUndoRestart != null) StepKey(Icons.AutoMirrored.Rounded.Undo, language.say("Deshacer: volver a donde estabas", "Undo: back to where you were", "Desfazer: voltar aonde você estava"), "candlelight_step_undo", width, 48.dp,
+                true, shown = language.say("Deshacer", "Undo", "Desfazer")) { press(page.onUndoRestart) }
+            else if (page.onRestart != null) StepKey(Icons.Rounded.RestartAlt, language.say("Volver al inicio", "Restart", "Voltar ao início"), "candlelight_step_restart", width, 48.dp,
                 page.onPrevious != null, shown = language.say("Al inicio", "Restart", "Ao início")) { press(page.onRestart) }
             StepKey(Icons.Rounded.SkipPrevious, language.say("Anterior", "Previous", "Anterior"), "candlelight_step_previous", width, 56.dp, page.onPrevious != null) { page.onPrevious?.let(press) }
         }
@@ -681,9 +696,9 @@ private fun StepKeys(language: AppLanguage, page: CandlelightPage, width: Dp, mo
             if (page.onListen != null) StepKey(if (page.listening) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
                 if (page.listening) language.say("Detener la voz", "Stop the voice", "Parar a voz") else language.say("Escuchar", "Listen", "Ouvir"), "candlelight_step_listen", width, 48.dp,
                 true, shown = if (page.listening) language.say("Detener", "Stop", "Parar") else null) { press(page.onListen) }
-            StepKey(Icons.Rounded.SkipNext, language.say("Siguiente", "Next", "Seguinte"), "candlelight_step_next", width, 56.dp, page.onNext != null, primary = true) { page.onNext?.let(press) }
+            StepKey(Icons.Rounded.SkipNext, language.say("Siguiente", "Next", "Seguinte"), "candlelight_step_next", width, 56.dp, onNext != null, primary = true) { onNext?.let(press) }
         }
-    }
+    } }
 }
 
 @Composable
@@ -692,17 +707,21 @@ private fun StepKey(icon: ImageVector, label: String, tag: String, width: Dp, he
     val gold = primary && enabled
     val shape = RoundedCornerShape(12.dp)
     val ink = if (gold) p.onAction else p.textPrimary.copy(alpha = if (enabled) 1f else 0.45f)
-    // The longest name, «Siguiente», with its icon; what does not fit goes by its icon alone.
-    val named = width.value >= 34f + 54f * LocalDensity.current.fontScale
+    // The longest name, «Siguiente», beside its icon; larger, under it; what does not fit goes by its icon alone.
+    val word = 54f * appTextScale()
+    val beside = width.value >= 34f + word
+    val named = beside || (width.value >= 8f + word && height.value >= 22f + 16f * appTextScale())
     // Dimmed it still keeps its taps: the page would take them as «go on».
-    Row(Modifier.fillMaxWidth().height(height).then(if (enabled) Modifier.lumenPress(onClick, 0.95f, shape = shape) else Modifier.pointerInput(Unit) { detectTapGestures { } })
+    Box(Modifier.fillMaxWidth().height(height).then(if (enabled) Modifier.lumenPress(onClick, 0.95f, shape = shape) else Modifier.pointerInput(Unit) { detectTapGestures { } })
         .background(if (gold) p.action else p.groupedSurface.copy(alpha = 0.86f), shape)
         .then(if (gold) Modifier else Modifier.border(1.dp, p.hairline, shape))
-        .semantics { contentDescription = label; if (!enabled) { role = Role.Button; disabled() } }.testTag(tag),
-        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, null, tint = ink, modifier = Modifier.size(if (named) 22.dp else 28.dp))
-        if (named) Text(shown ?: label, style = LocalAppTextStyles.current.caption.copy(fontWeight = FontWeight.Medium), color = ink, maxLines = 1, softWrap = false,
-            modifier = Modifier.padding(start = 4.dp).clearAndSetSemantics {})
+        .semantics { contentDescription = label; if (!enabled) { role = Role.Button; disabled() } }.testTag(tag), contentAlignment = Alignment.Center) {
+        val name: @Composable (Modifier) -> Unit = { Text(shown ?: label, style = LocalAppTextStyles.current.caption.copy(fontWeight = FontWeight.Medium), color = ink, maxLines = 1, softWrap = false, modifier = it.clearAndSetSemantics {}) }
+        when {
+            beside -> Row(verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, tint = ink, modifier = Modifier.size(22.dp)); name(Modifier.padding(start = 4.dp)) }
+            named -> Column(horizontalAlignment = Alignment.CenterHorizontally) { Icon(icon, null, tint = ink, modifier = Modifier.size(20.dp)); name(Modifier) }
+            else -> Icon(icon, null, tint = ink, modifier = Modifier.size(28.dp))
+        }
     }
 }
 

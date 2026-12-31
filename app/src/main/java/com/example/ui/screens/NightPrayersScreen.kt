@@ -439,6 +439,7 @@ private fun ComplineView(
         }),
         onPrevious = if (at > 0) ({ showPart(at - 1) }) else null,
         onNext = if (at < partCount - 1) ({ showPart(at + 1) }) else null,
+        onRestart = { showPart(0) },
         listening = isNarrating,
         // Here the voice reads the part in view, not the whole office.
         onListen = {
@@ -936,6 +937,7 @@ private fun RitualCandlelight(
         ),
         onPrevious = if (index > 0) ({ onSelect(index - 1) }) else null,
         onNext = if (index < steps.lastIndex) ({ onPrayed(); onSelect(index + 1) }) else null,
+        onRestart = { onSelect(0) },
         listening = listening, onListen = onListen, onText = onText,
         onFinish = onPrayed
     ))
