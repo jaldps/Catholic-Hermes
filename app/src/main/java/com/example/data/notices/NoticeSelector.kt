@@ -229,7 +229,8 @@ object NoticeSelector {
         val weekday = LiturgicalCalendar.weekdayTitleOf(date, rules).get(language)
         if (day.optionalCelebrations.isEmpty() || LiturgicalCalendar.keepsWeekdayMass(date, day.season)) return weekday
         val word = LocalizedText("opcional", "optional", "facultativa").get(language)
-        return "$weekday; $word: " + day.optionalCelebrations.joinToString(" / ") { it.get(language) }
+        val or = LocalizedText(" o ", " or ", " ou ").get(language)
+        return "$weekday; $word: " + day.optionalCelebrations.joinToString(or) { it.get(language) }
     }
 
     fun select(type: NoticeType, date: CalendarDate, notices: Notices, context: NoticeContext, language: AppLanguage): NoticeMessage? {
