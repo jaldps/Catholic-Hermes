@@ -1563,8 +1563,8 @@ fun RosaryScreen(
             if (showsMercyPromise) CandlePart("promise") { MercyHourPromise(lang, Modifier.padding(top = 12.dp)) } else null
         ),
         beads = CandleBeads(
-            beadsInHand.size, beadsInHand.indexOf(step.bead).coerceAtLeast(0),
-            beadsInHand.indices.filter { guide.beads.getOrNull(beadsInHand[it])?.kind == BeadKind.LARGE }.toSet(),
+            beadsInHand.indexOf(step.bead).coerceAtLeast(0),
+            beadsInHand.map { guide.beads.getOrNull(it)?.kind ?: BeadKind.SMALL },
             beadsInHand.map { beadStyle.color(it) }
         ),
         onPrevious = if (index > 0) ({ go(index - 1) }) else null,

@@ -522,6 +522,12 @@ class FullAppScreenshotTest {
                                 detail("light_controls") {}
                                 repeat(7) { act("candlelight_next") }
                                 detail("light_decade") { Thread.sleep(100); compose.mainClock.advanceTimeBy(7_000) }
+                                // The hint has gone and the beads have moved on; then a finger resting on «Siguiente».
+                                repeat(5) { act("candlelight_step_next") }
+                                detail("light_beads") {}
+                                compose.onNodeWithTag("candlelight_step_next").performTouchInput { down(center) }
+                                detail("light_pressed") { compose.mainClock.advanceTimeBy(300) }
+                                compose.onNodeWithTag("candlelight_step_next").performTouchInput { cancel() }
                                 for (kind in listOf(0, 3, 8)) detail("light_tall$kind") { candle("{\"kind\":$kind,\"flame\":4}") }
                                 candle(null)
                             }

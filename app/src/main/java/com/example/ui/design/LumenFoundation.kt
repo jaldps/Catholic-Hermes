@@ -195,9 +195,11 @@ fun Modifier.lumenPress(
     role: Role = Role.Button,
     enabled: Boolean = true,
     shape: Shape? = null,
-    hapticFeedback: Boolean = true
+    hapticFeedback: Boolean = true,
+    /** For a surface that answers the touch in its own way as well. */
+    interactions: MutableInteractionSource? = null
 ): Modifier = if (onClick == null) this else composed {
-    val source = remember { MutableInteractionSource() }
+    val source = interactions ?: remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val design = LocalAppDesign.current
     val reduceMotion = design.reduceMotion

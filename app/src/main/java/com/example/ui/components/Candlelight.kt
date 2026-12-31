@@ -73,7 +73,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -132,6 +131,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.withTransform
 
 /** Whether a prayer screen is being prayed by candlelight. */
 @Stable
@@ -182,8 +190,8 @@ fun candleGroups(texts: List<String>): List<IntRange> {
     return groups
 }
 
-/** The beads of the group in hand, drawn as embers. */
-class CandleBeads(val count: Int, val active: Int, val large: Set<Int> = emptySet(), val colors: List<Color?> = emptyList())
+/** The beads of the group in hand: what each one is and, where the devotion gives them one, their colour. */
+class CandleBeads(val active: Int, val kinds: List<BeadKind>, val colors: List<Color?> = emptyList()) { val count get() = kinds.size }
 
 /** What candlelight shows at one moment: a step of a rosary, a day of a novena, a part of an office. */
 class CandlelightPage(
@@ -326,7 +334,9 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
         var viewport by remember { mutableIntStateOf(0) }
         val ends = page.onNext == null
         val total = page.parts.size + if (ends) 1 else 0
-        val shelf = with(density) { (safe.top + if (sideways) 60.dp else 84.dp).roundToPx() }
+        // Upright, a prayer by steps has two small keys under «Década 1 de 5»: its words pass below them.
+        val crown = if (page.bySteps && !sideways && !exploring) 26.dp else 0.dp
+        val shelf = with(density) { (safe.top + crown + if (sideways) 60.dp else 84.dp).roundToPx() }
 
         suspend fun move(to: Int) { if (still) scroll.scrollTo(to) else scroll.animateScrollTo(to, tween(420)) }
         fun show(part: Int) {
@@ -413,7 +423,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().onSizeChanged { viewport = it.height }.graphicsLayer {}
                     .alphaMask {
                         val h = size.height
-                        val top = (safe.top + if (sideways) 20.dp else 40.dp).toPx() / h
+                        val top = (safe.top + crown + if (sideways) 20.dp else 40.dp).toPx() / h
                         Brush.verticalGradient(0f to Color.Transparent, (top * 0.6f) to Color.Transparent, (top + 44.dp.toPx() / h) to Color.Black,
                             (1f - 26.dp.toPx() / h) to Color.Black, 1f to Color.Transparent)
                     }
@@ -459,7 +469,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                         } }
                     }
                 }
-                page.beads?.takeIf { it.count > 1 }?.let { Embers(it, Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp, bottom = 10.dp)
+                page.beads?.takeIf { it.count > 1 }?.let { Strand(it, beside = sideways, glow = { candle.frame; (candle.flame?.brightness ?: 0.86f) / 0.86f }, Modifier.padding(top = 2.dp, bottom = 8.dp)
                     // The controls rise over their place.
                     .graphicsLayer { alpha = if (controls && !permanent) 0f else 1f }) }
             }
@@ -481,7 +491,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                 Modifier.align(if (sideways) Alignment.BottomStart else Alignment.BottomCenter).padding(start = if (sideways) safe.start else 0.dp, bottom = safe.bottom).width(half * 2),
                 enter = if (still) androidx.compose.animation.EnterTransition.None else fadeIn(tween(200)),
                 exit = if (still) androidx.compose.animation.ExitTransition.None else fadeOut(tween(200))) {
-                StepKeys(language, page, key, Modifier.height(if (sideways) 132.dp else zone - safe.bottom),
+                StepKeys(language, page, key + 12.dp, Modifier.height(zone - safe.bottom),
                     // By hand nobody is taken past words still below: first the rest of them, then the next step. The voice reads them itself.
                     onNext = when {
                         page.onNext != null && page.listening -> page.onNext
@@ -532,11 +542,17 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                 Icon(Icons.Rounded.Close, null, tint = p.textPrimary, modifier = Modifier.size(22.dp))
             }
             Spacer(Modifier.weight(1f))
+            // Lying down there is no height to spare: they go beside «Década 1 de 5», clear of the image.
+            if (sideways && page.bySteps && !controls && !exploring) SmallKeys(language, page)
             page.place?.let {
                 Text(it, style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary,
                     modifier = Modifier.padding(start = 12.dp).background(p.groupedSurface.copy(alpha = 0.82f), CircleShape).padding(horizontal = 14.dp, vertical = 9.dp).testTag("candlelight_place"))
             }
         }
+        if (!sideways) AnimatedVisibility(page.bySteps && !controls && !exploring,
+            Modifier.align(Alignment.TopEnd).padding(top = safe.top + 52.dp, end = safe.end + 14.dp),
+            enter = if (still) androidx.compose.animation.EnterTransition.None else fadeIn(tween(200)),
+            exit = if (still) androidx.compose.animation.ExitTransition.None else fadeOut(tween(200))) { SmallKeys(language, page) }
     }
 }
 
@@ -624,20 +640,108 @@ internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent:
 
 private val Melt = arrayOf(0f to Color.Transparent, 0.25f to Color.Black.copy(alpha = 0.16f), 0.5f to Color.Black.copy(alpha = 0.5f), 0.75f to Color.Black.copy(alpha = 0.84f), 1f to Color.Black)
 
-/** Beads as embers: what has been prayed glows, the one in hand burns. */
+/** The pictures of `candles/beads.webp`, one row each, in `tools/oratory_scene/pack_beads.py`'s order. */
+private enum class BeadArt { SMALL, LARGE, CRUCIFIX, MEDAL, SPACER, KNOT, LINK, BODY, LARGE_BODY, SHINE, LARGE_SHINE }
+
+/** Units of the drawn frame, 48 wide: half of what the piece takes of the thread. */
+private fun BeadKind.reach() = when (this) { BeadKind.LARGE -> 15.6f; BeadKind.SMALL -> 11.8f; BeadKind.SEPARATOR -> 8.4f; BeadKind.KNOT -> 4.6f; BeadKind.CRUCIFIX, BeadKind.MEDAL -> 8f }
+/** The crucifix and the medal hang by their ring; from it to their foot. */
+private val BeadKind.ring get() = when (this) { BeadKind.CRUCIFIX -> 21f; BeadKind.MEDAL -> 17f; else -> 0f }
+private val BeadKind.drop get() = when (this) { BeadKind.CRUCIFIX -> 40f; BeadKind.MEDAL -> 32f; else -> 15f }
+
+/**
+ * The rosary by candlelight: turned olive wood, brass and chain, path-traced like the candles. The flame is below, or
+ * [beside] when the phone lies down, and each bead is seen lit from there. Those prayed have the light; those to come
+ * wait in the half-dark; the one in hand is a little nearer.
+ */
 @Composable
-private fun Embers(beads: CandleBeads, modifier: Modifier) {
-    val p = LocalAppDesign.current.palette
+internal fun Strand(beads: CandleBeads, beside: Boolean, glow: () -> Float, modifier: Modifier) {
+    val ember = Color(0xFFFF9A3C)
+    val still = LocalAppDesign.current.reduceMotion || LocalInspectionMode.current
+    val sheet = rememberAssetBitmap("candles/beads.webp", 480)
     // A run longer than a decade shows the beads around the one in hand.
     val shown = 13
     val first = if (beads.count <= shown) 0 else (beads.active - shown / 2).coerceIn(0, beads.count - shown)
-    Row(modifier.clearAndSetSemantics {}.testTag("candlelight_beads"), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
-        (first until minOf(beads.count, first + shown)).forEach { i ->
-            val here = i == beads.active
-            val color = beads.colors.getOrNull(i) ?: p.gold
-            val size = if (here) 13.dp else 9.dp
-            Box(Modifier.size(size).then(if (i in beads.large) Modifier.rotate(45f).clip(RoundedCornerShape(2.dp)) else Modifier.clip(CircleShape))
-                .background(if (i <= beads.active) color.copy(alpha = if (here) 1f else 0.72f) else p.inkQuiet))
+    val last = minOf(beads.count, first + shown) - 1
+    val along = remember(beads.kinds, first) {
+        FloatArray(last - first + 1).also { for (i in 1..it.lastIndex) it[i] = it[i - 1] + beads.kinds[first + i - 1].reach() + 9f + beads.kinds[first + i].reach() }
+    }
+    val hand = remember(beads.kinds) { Animatable(beads.active.toFloat()) }
+    LaunchedEffect(hand, beads.active) {
+        if (still || abs(hand.value - beads.active) > 1.5f) hand.snapTo(beads.active.toFloat()) else hand.animateTo(beads.active.toFloat(), tween(420))
+    }
+    val unit = 0.78f
+    val length = along.last()
+    val sag = (length * 0.055f).coerceAtMost(15f)
+    val low = (first..last).maxOf { i -> beads.kinds[i].drop * 1.2f + if (beads.kinds[i].ring > 0f) sag / 2 else sag }
+    Canvas(modifier.fillMaxWidth().height(((18f + low) * unit).dp).clearAndSetSemantics {}.testTag("candlelight_beads")) {
+        val u = minOf(unit.dp.toPx(), size.width / (length + 62f))
+        val light = glow()
+        val top = 18f * u
+        fun x(at: Float) = size.width / 2 + (at - length / 2) * u
+        fun y(at: Float): Float { val d = (at - length / 2) / (length / 2).coerceAtLeast(1f); return top + sag * u * (1f - d * d) }
+        fun tilt(at: Float) = Math.toDegrees(kotlin.math.atan2((y(at + 1f) - y(at - 1f)).toDouble(), (2 * u).toDouble())).toFloat()
+        /** A picture with [anchor], in units above its middle, on the thread. */
+        fun piece(art: BeadArt, at: Float, scale: Float, strength: Float, turn: Float, alpha: Float = 1f, stain: Color = Color.White, anchor: Float = 0f, add: Boolean = false) {
+            if (sheet == null) return
+            val cell = sheet.width / 3
+            val away = (x(at) - size.width / 2) / density
+            val side = if (beside) 2 else if (abs(away) < 18f) 0 else if (abs(away) < 69f) 1 else 2
+            val wide = 48f * u * scale
+            val centre = Offset(x(at), y(at))
+            withTransform({
+                translate(centre.x, centre.y)
+                rotate(turn, Offset.Zero)
+                // Drawn with the flame at their right, as for the left of the thread.
+                if (beside || away > 0f) scale(-1f, 1f, Offset.Zero)
+            }) {
+                drawImage(sheet, IntOffset(side * cell, art.ordinal * cell), IntSize(cell, cell),
+                    IntOffset((-wide / 2).roundToInt(), (-wide / 2 + anchor * u * scale).roundToInt()), IntSize(wide.roundToInt(), wide.roundToInt()),
+                    alpha = alpha, colorFilter = ColorFilter.lighting(Color(stain.red * strength, stain.green * strength, stain.blue * strength), Color.Black),
+                    blendMode = if (add) BlendMode.Plus else BlendMode.SrcOver, filterQuality = FilterQuality.High)
+            }
+        }
+        val told = { i: Float -> (hand.value - i + 1f).coerceIn(0f, 1f) }
+        fun lit(share: Float) = (0.42f + 0.52f * share) * (0.88f + 0.12f * light)
+        val corded = beads.kinds.any { it == BeadKind.KNOT }
+        if (corded) drawPath(Path().apply { moveTo(x(-14f), y(-14f)); for (n in 1..32) { val at = -14f + (length + 28f) * n / 32; lineTo(x(at), y(at)) } },
+            Brush.horizontalGradient(0f to Color(0x006B4526), 0.1f to Color(0xFF6B4526), 0.9f to Color(0xFF6B4526), 1f to Color(0x006B4526), startX = x(-14f), endX = x(length + 14f)), style = Stroke(2.2f * u, cap = StrokeCap.Round))
+        else {
+            for (i in 0 until along.lastIndex) {
+                val a = along[i] + beads.kinds[first + i].reach(); val b = along[i + 1] - beads.kinds[first + i + 1].reach()
+                piece(BeadArt.LINK, (a + b) / 2, 0.86f, lit(told(first + i + 1f)), tilt((a + b) / 2))
+            }
+            // Beyond both ends the chain goes on into the dark.
+            for (n in 0..1) for (end in 0..1) {
+                val kind = beads.kinds[if (end == 0) first else last]
+                val out = kind.reach() + 4.5f + 10f * n
+                val at = if (end == 0) -out else length + out
+                piece(BeadArt.LINK, at, 0.86f, lit(if (end == 0) 1f else 0f), tilt(at), alpha = if (n == 0) 0.6f else 0.22f)
+            }
+        }
+        // The one in hand last: it is nearer than its neighbours.
+        for (i in (first..last).sortedBy { it == beads.active }) {
+            val at = along[i - first]
+            val kind = beads.kinds[i]
+            val near = (1f - abs(hand.value - i)).coerceIn(0f, 1f)
+            val scale = 1f + 0.22f * near
+            val strength = lit(told(i.toFloat())) + 0.20f * near
+            val turn = if (kind.ring > 0f) 0f else tilt(at)
+            if (near > 0f) {
+                val centre = Offset(x(at), y(at) + if (kind.ring > 0f) kind.ring * u else 0f)
+                val around = 38f * u
+                drawCircle(Brush.radialGradient(0f to ember.copy(alpha = 0.34f * near * light.coerceAtMost(1.2f)), 0.35f to ember.copy(alpha = 0.20f * near), 0.7f to ember.copy(alpha = 0.05f * near), 1f to ember.copy(alpha = 0f), center = centre, radius = around), around, centre)
+            }
+            val stain = beads.colors.getOrNull(i)
+            val big = kind == BeadKind.LARGE
+            if (stain != null && kind.ring == 0f) {
+                val size = scale * when (kind) { BeadKind.SEPARATOR -> 0.66f; BeadKind.KNOT -> 0.46f; else -> 1f }
+                piece(if (big) BeadArt.LARGE_BODY else BeadArt.BODY, at, size, strength, turn, stain = stain)
+                piece(if (big) BeadArt.LARGE_SHINE else BeadArt.SHINE, at, size, strength.coerceAtMost(1f), turn, add = true)
+            } else piece(when (kind) {
+                BeadKind.SMALL -> BeadArt.SMALL; BeadKind.LARGE -> BeadArt.LARGE; BeadKind.CRUCIFIX -> BeadArt.CRUCIFIX
+                BeadKind.MEDAL -> BeadArt.MEDAL; BeadKind.SEPARATOR -> BeadArt.SPACER; BeadKind.KNOT -> BeadArt.KNOT
+            }, at, scale, strength, turn, anchor = kind.ring)
         }
     }
 }
@@ -681,47 +785,75 @@ private fun Controls(
     }
 }
 
-/** Restart over previous at one side of the candle, listen over next at the other. */
+/** Back at one side of the candle and on at the other: the whole side answers, and what shows is only an arrow, a word and the candle's own light. */
 @Composable
 private fun StepKeys(language: AppLanguage, page: CandlelightPage, width: Dp, modifier: Modifier, onNext: (() -> Unit)?, press: (() -> Unit) -> Unit) {
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp).testTag("candlelight_steps"), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
-        Column(Modifier.width(width), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (page.onUndoRestart != null) StepKey(Icons.AutoMirrored.Rounded.Undo, language.say("Deshacer: volver a donde estabas", "Undo: back to where you were", "Desfazer: voltar aonde você estava"), "candlelight_step_undo", width, 48.dp,
-                true, shown = language.say("Deshacer", "Undo", "Desfazer")) { press(page.onUndoRestart) }
-            else if (page.onRestart != null) StepKey(Icons.Rounded.RestartAlt, language.say("Volver al inicio", "Restart", "Voltar ao início"), "candlelight_step_restart", width, 48.dp,
-                page.onPrevious != null, shown = language.say("Al inicio", "Restart", "Ao início")) { press(page.onRestart) }
-            StepKey(Icons.Rounded.SkipPrevious, language.say("Anterior", "Previous", "Anterior"), "candlelight_step_previous", width, 56.dp, page.onPrevious != null) { page.onPrevious?.let(press) }
-        }
-        Column(Modifier.width(width), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (page.onListen != null) StepKey(if (page.listening) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
-                if (page.listening) language.say("Detener la voz", "Stop the voice", "Parar a voz") else language.say("Escuchar", "Listen", "Ouvir"), "candlelight_step_listen", width, 48.dp,
-                true, shown = if (page.listening) language.say("Detener", "Stop", "Parar") else null) { press(page.onListen) }
-            StepKey(Icons.Rounded.SkipNext, language.say("Siguiente", "Next", "Seguinte"), "candlelight_step_next", width, 56.dp, onNext != null, primary = true) { onNext?.let(press) }
-        }
-    } }
+    Row(modifier.fillMaxWidth().testTag("candlelight_steps"), horizontalArrangement = Arrangement.SpaceBetween) {
+        StepSide(language.say("Anterior", "Previous", "Anterior"), "candlelight_step_previous", width, page.onPrevious != null, forward = false) { page.onPrevious?.let(press) }
+        StepSide(language.say("Siguiente", "Next", "Seguinte"), "candlelight_step_next", width, onNext != null, forward = true) { onNext?.let(press) }
+    }
 }
 
 @Composable
-private fun StepKey(icon: ImageVector, label: String, tag: String, width: Dp, height: Dp, enabled: Boolean, primary: Boolean = false, shown: String? = null, onClick: () -> Unit) {
+private fun StepSide(label: String, tag: String, width: Dp, enabled: Boolean, forward: Boolean, onClick: () -> Unit) {
     val p = LocalAppDesign.current.palette
-    val gold = primary && enabled
-    val shape = RoundedCornerShape(12.dp)
-    val ink = if (gold) p.onAction else p.textPrimary.copy(alpha = if (enabled) 1f else 0.45f)
-    // The longest name, «Siguiente», beside its icon; larger, under it; what does not fit goes by its icon alone.
-    val word = 54f * appTextScale()
-    val beside = width.value >= 34f + word
-    val named = beside || (width.value >= 8f + word && height.value >= 22f + 16f * appTextScale())
-    // Dimmed it still keeps its taps: the page would take them as «go on».
-    Box(Modifier.fillMaxWidth().height(height).then(if (enabled) Modifier.lumenPress(onClick, 0.95f, shape = shape) else Modifier.pointerInput(Unit) { detectTapGestures { } })
-        .background(if (gold) p.action else p.groupedSurface.copy(alpha = 0.86f), shape)
-        .then(if (gold) Modifier else Modifier.border(1.dp, p.hairline, shape))
-        .semantics { contentDescription = label; if (!enabled) { role = Role.Button; disabled() } }.testTag(tag), contentAlignment = Alignment.Center) {
-        val name: @Composable (Modifier) -> Unit = { Text(shown ?: label, style = LocalAppTextStyles.current.caption.copy(fontWeight = FontWeight.Medium), color = ink, maxLines = 1, softWrap = false, modifier = it.clearAndSetSemantics {}) }
-        when {
-            beside -> Row(verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, tint = ink, modifier = Modifier.size(22.dp)); name(Modifier.padding(start = 4.dp)) }
-            named -> Column(horizontalAlignment = Alignment.CenterHorizontally) { Icon(icon, null, tint = ink, modifier = Modifier.size(20.dp)); name(Modifier) }
-            else -> Icon(icon, null, tint = ink, modifier = Modifier.size(28.dp))
+    val styles = LocalAppTextStyles.current
+    val still = LocalAppDesign.current.reduceMotion
+    val touch = remember { MutableInteractionSource() }
+    val pressed by touch.collectIsPressedAsState()
+    // The light comes to this side at once and leaves it slowly.
+    val glow by animateFloatAsState(if (!enabled) 0f else if (pressed) 0.62f else if (forward) 0.22f else 0.10f, if (still) snap() else tween(if (pressed) 90 else 620), label = "side")
+    val ink = (if (forward) p.accent else p.textPrimary).copy(alpha = if (enabled) 1f else 0.45f)
+    val scale = appTextScale()
+    // «Siguiente» whole or not at all; the arrow says it too.
+    val style = when { width.value >= 6f + 70f * scale -> styles.subhead; width.value >= 4f + 58f * scale -> styles.footnote; else -> null }
+    // At rest it still keeps its taps: the page would take them as «go on».
+    Box(Modifier.width(width).fillMaxHeight()
+        .drawBehind {
+            val centre = center.copy(x = if (forward) size.width * 0.56f else size.width * 0.44f)
+            // Past its own edges: the light has none.
+            val reach = size.maxDimension * 0.62f
+            drawCircle(Brush.radialGradient(0f to p.gold.copy(alpha = glow), 0.45f to p.gold.copy(alpha = glow * 0.36f), 1f to p.gold.copy(alpha = 0f), center = centre, radius = reach), reach, centre)
         }
+        .then(if (enabled) Modifier.lumenPress(onClick, 1f, shape = RoundedCornerShape(20.dp), interactions = touch) else Modifier.pointerInput(Unit) { detectTapGestures { } })
+        .semantics { contentDescription = label; if (!enabled) { role = Role.Button; disabled() } }.testTag(tag), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            // A light, tall stroke, as fine as the thread of beads.
+            Canvas(Modifier.padding(bottom = 8.dp).size(14.dp, 28.dp)) {
+                val from = if (forward) 0f else size.width
+                drawPath(Path().apply { moveTo(from, 0f); lineTo(size.width - from, size.height / 2); lineTo(from, size.height) }, ink,
+                    style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            }
+            if (style != null) Text(label, style = style.copy(fontWeight = FontWeight.Medium), color = ink, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics {})
+        }
+    }
+}
+
+/** Back to the start, which can be undone, and the voice: small and out of the way. */
+@Composable
+private fun SmallKeys(language: AppLanguage, page: CandlelightPage) {
+    val p = LocalAppDesign.current.palette
+    Row(Modifier.background(p.groupedSurface.copy(alpha = 0.82f), CircleShape), verticalAlignment = Alignment.CenterVertically) {
+        if (page.onUndoRestart != null) {
+            val undo = language.say("Deshacer", "Undo", "Desfazer")
+            Row(Modifier.height(48.dp).lumenPress(page.onUndoRestart, 0.95f, shape = CircleShape)
+                .semantics { contentDescription = language.say("Deshacer: volver a donde estabas", "Undo: back to where you were", "Desfazer: voltar aonde você estava") }
+                .testTag("candlelight_step_undo").padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.AutoMirrored.Rounded.Undo, null, tint = p.accent, modifier = Modifier.size(22.dp))
+                Text(undo, style = LocalAppTextStyles.current.footnote.copy(fontWeight = FontWeight.Medium), color = p.accent, maxLines = 1, modifier = Modifier.padding(start = 6.dp).clearAndSetSemantics {})
+            }
+        } else if (page.onRestart != null) SmallKey(Icons.Rounded.RestartAlt, language.say("Volver al inicio", "Restart", "Voltar ao início"), "candlelight_step_restart", p.textPrimary, page.onPrevious != null, page.onRestart)
+        if (page.onListen != null) SmallKey(if (page.listening) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
+            if (page.listening) language.say("Detener la voz", "Stop the voice", "Parar a voz") else language.say("Escuchar", "Listen", "Ouvir"), "candlelight_step_listen",
+            if (page.listening) p.accent else p.textPrimary, true, page.onListen)
+    }
+}
+
+@Composable
+private fun SmallKey(icon: ImageVector, label: String, tag: String, ink: Color, enabled: Boolean, onClick: () -> Unit) {
+    Box(Modifier.size(48.dp).then(if (enabled) Modifier.lumenPress(onClick, 0.92f, shape = CircleShape) else Modifier.pointerInput(Unit) { detectTapGestures { } })
+        .semantics { contentDescription = label; if (!enabled) { role = Role.Button; disabled() } }.testTag(tag), contentAlignment = Alignment.Center) {
+        Icon(icon, null, tint = ink.copy(alpha = if (enabled) 1f else 0.45f), modifier = Modifier.size(24.dp))
     }
 }
 
