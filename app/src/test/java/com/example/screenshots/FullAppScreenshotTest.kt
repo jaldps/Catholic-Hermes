@@ -586,7 +586,7 @@ class FullAppScreenshotTest {
                                 act("rosary_options_button"); detail("olive_options", includeDialog = dialog()) {}
                                 act("rosary_look"); detail("look", includeDialog = dialog()) { settle() }
                                 act("rosary_preset_jewels"); detail("look_jewels", includeDialog = dialog()) { settle() }
-                                compose.onNode(hasText("Metal ", substring = true) and SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Heading)).performScrollTo(); detail("look_parts", includeDialog = dialog()) { settle() }
+                                compose.onNode(hasText("Metal ", substring = true) and androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Heading)).performScrollTo(); detail("look_parts", includeDialog = dialog()) { settle() }
                                 close()
                                 detail("jewels_bead") { settle() }
                                 act("rosary_options_button"); detail("jewels_map", includeDialog = dialog()) { compose.onNodeWithTag("rosary_loop_map").performScrollTo(); settle() }
