@@ -9,6 +9,16 @@ s Toca su nombre para cambiar la hora. | Tap its name to change the time. | Toqu
 s Elige la hora y el estilo: discreto, o a pantalla completa con la oración. Toca Guardar. | Choose the time and the style: discreet, or full screen with the prayer. Tap Save. | Escolha a hora e o estilo: discreto, ou em tela cheia com a oração. Toque em Salvar.
 s Elegir calendario lleva el aviso también a tu Google Calendar. | Choose calendar adds the reminder to your Google Calendar too. | Escolher calendário leva o aviso também ao seu Google Calendar.
 e Ángelus a las 12:00 en pantalla completa: el teléfono te muestra la oración. | Angelus at 12:00, full screen: the phone shows you the prayer. | Ângelus às 12:00 em tela cheia: o celular mostra a oração.
+@full_screen_notices REMINDERS
+t Avisos a pantalla completa | Full-screen notices | Avisos em tela cheia
+w La oración ocupa toda la pantalla a su hora, hasta que la cierras. Tú eliges cuáles. | The prayer fills the whole screen at its time, until you close it. You choose which ones. | A oração ocupa toda a tela na hora certa, até você fechá-la. Você escolhe quais.
+y Para que una notificación pequeña no se te pase. | So that you do not miss a small notification. | Para que uma notificação pequena não passe despercebida.
+s En Recordatorios, toca Avisos a pantalla completa. | In Reminders, tap Full-screen notices. | Em Lembretes, toque em Avisos em tela cheia.
+s Enciende los que quieras: la Coronilla de la Misericordia, la Misa de hoy, tu novena y el Rosario. | Turn on the ones you want: the Divine Mercy Chaplet, today’s Mass, your novena and the Rosary. | Ligue os que quiser: o Terço da Misericórdia, a Missa de hoje, a sua novena e o Terço.
+s La primera vez, toca Abrir ajustes y permite mostrar la ventana sobre otras apps. | The first time, tap Open settings and allow the window over other apps. | Na primeira vez, toque em Abrir configurações e permita a janela sobre outros apps.
+s Cada uno tiene su interruptor. Si lo apagas, sigue llegando como notificación. | Each one has its own switch. If you turn it off, it still arrives as a notification. | Cada um tem o seu botão. Se você desligar, ele continua chegando como notificação.
+s Así llega la Coronilla a las 3 de la tarde, con las palabras del Señor sobre la hora de la misericordia. | This is how the Chaplet arrives at 3 in the afternoon, with the Lord’s words on the hour of mercy. | É assim que o Terço da Misericórdia chega às 3 da tarde, com as palavras do Senhor sobre a hora da misericórdia.
+e Coronilla y Misa de hoy a pantalla completa; el Rosario, solo como notificación. | The Chaplet and today’s Mass full screen; the Rosary, only as a notification. | Terço da Misericórdia e Missa de hoje em tela cheia; o Terço, só como notificação.
 @notices REMINDERS
 t Avisos litúrgicos | Liturgical notices | Avisos litúrgicos
 w Avisos que siguen el calendario de la Iglesia: tiempos, fiestas, domingo, precepto y ayuno. | Notices that follow the Church’s calendar: seasons, feasts, Sunday, holy days and fasting. | Avisos que seguem o calendário da Igreja: tempos, festas, domingo, preceito e jejum.

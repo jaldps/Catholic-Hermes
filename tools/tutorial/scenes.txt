@@ -116,6 +116,20 @@ tap rosary_options_button
 point rosary_voice_mode_picker
 tap rosary_latin_toggle
 point rosary_large_bead_feedback
+tap rosary_look
+point rosary_preset_jewels
+point rosary_small_pearls
+@candlelight ROSARY
+do next_bead_button
+do next_bead_button
+do next_bead_button
+do next_bead_button
+tap rosary_options_button
+tap rosary_candlelight
+point candlelight_step_next
+point candlelight_step_listen
+tap candlelight_candle
+point candlelight_light
 @rosary_help ROSARY
 do next_bead_button
 do next_bead_button
@@ -405,6 +419,13 @@ tap reminder_switch_morning_prayer
 tap reminder_time_morning_prayer
 look
 point gcal_morning_prayer
+@full_screen_notices REMINDERS
+tap full_screen_notices
+tap full_screen_coronilla
+point overlay_permission_open
+do overlay_permission_later
+point full_screen_mass_today
+alert coronilla 15:00
 @reminders_novena REMINDERS today
 type novena_name San José|Saint Joseph|São José
 tap novena_start

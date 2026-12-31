@@ -190,6 +190,8 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
     val p = design.palette
     val styles = LocalAppTextStyles.current
     val lang = model.language
+    // Mass is not a prayer to open in the app: its window invites to it and leads to the readings.
+    val mass = model.id == com.example.data.notices.NoticeType.MASS_TODAY.id
     val line = remember(model.id, lang) { PrayerAlertContent.lineFor(model.id, lang.code) }
     val background = rememberAssetBitmap(PrayerAlertContent.backgroundFor(model.id))
     val spoken = if (model.timeLabel.isBlank()) model.title else "${model.title} · ${model.timeLabel}"
@@ -233,7 +235,8 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                 ) {
                     Column(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
                         Text(
-                            lang.pick3("Es hora de rezar", "Time to pray", "Hora de rezar"),
+                            if (mass) lang.pick3("Para hoy", "For today", "Para hoje")
+                            else lang.pick3("Es hora de rezar", "Time to pray", "Hora de rezar"),
                             style = styles.eyebrow,
                             color = Color.White.copy(alpha = 0.82f)
                         )
@@ -274,7 +277,8 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                             }
                         }
                         Spacer(Modifier.height(24.dp))
-                        val openLabel = lang.pick3("Ir a la oración", "Go to the prayer", "Ir para a oração")
+                        val openLabel = if (mass) lang.pick3("Ver las lecturas", "See the readings", "Ver as leituras")
+                            else lang.pick3("Ir a la oración", "Go to the prayer", "Ir para a oração")
                         val closeLabel = lang.pick3("Cerrar", "Close", "Fechar")
                         AppPrimaryCapsule(
                             label = openLabel,

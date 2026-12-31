@@ -192,6 +192,7 @@ class UserPreferencesStore(
         val ORATORY_PREFS = stringPreferencesKey(com.example.data.backup.OratoryBackup.KEY)
         val MASS_READING_SOURCE = stringPreferencesKey("mass_reading_source")
         val ROSARY_LARGE_BEAD_FEEDBACK = stringPreferencesKey("rosary_large_bead_feedback")
+        val ROSARY_LOOK = stringPreferencesKey("rosary_look")
         val EPIPHANY_SUNDAY = booleanPreferencesKey("calendar_epiphany_sunday")
         val ASCENSION_SUNDAY = booleanPreferencesKey("calendar_ascension_sunday")
         val CORPUS_SUNDAY = booleanPreferencesKey("calendar_corpus_sunday")
@@ -250,6 +251,13 @@ class UserPreferencesStore(
 
     internal suspend fun setRosaryLargeBeadFeedback(mode: RosaryLargeBeadFeedback) {
         editPreference("setRosaryLargeBeadFeedback") { it[Keys.ROSARY_LARGE_BEAD_FEEDBACK] = mode.name }
+    }
+
+    /** What the person's rosary is made of, as `RosaryLook.stored`; null until they choose. */
+    internal val rosaryLook: Flow<String?> = snapshots.map { it.data[Keys.ROSARY_LOOK] }
+
+    internal suspend fun setRosaryLook(stored: String) {
+        editPreference("setRosaryLook") { it[Keys.ROSARY_LOOK] = stored }
     }
 
     // ---- Reading plans: per plan id, the start epoch day (LONG) and completed days (compact STRING).

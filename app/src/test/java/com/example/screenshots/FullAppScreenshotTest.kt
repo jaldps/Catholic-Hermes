@@ -474,7 +474,7 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas" || detailsMode == "velita" || detailsMode == "c278") {
+                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas" || detailsMode == "velita" || detailsMode == "mirosario" || detailsMode == "c278") {
                     fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
@@ -554,6 +554,38 @@ class FullAppScreenshotTest {
                                 detail("light_novena_on") { repeat(3) { compose.onNodeWithTag("candlelight").performTouchInput { down(Offset(centerX, height * 0.5f)); up() }; settle() } }
                             }
                         } catch (e: Throwable) { println("CANDLE FAILED in $destination: ${e.stackTraceToString().take(1200)}") }
+                        compose.runOnUiThread { ambience.off(); ambience.chooseCompany(com.example.data.audio.OratoryCompany.HEADER) }
+                    } else if (detailsMode == "mirosario") {
+                        // «Mi rosario»: the olive strand, the chooser, the jewelled one on the page, in the map and by candlelight.
+                        fun settle() { compose.waitForIdle(); Thread.sleep(500); compose.waitForIdle() }
+                        fun act(tag: String) { compose.onAllNodesWithTag(tag)[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+                        val dialog = { org.robolectric.shadows.ShadowDialog.getLatestDialog()?.isShowing == true }
+                        fun close() {
+                            compose.runOnUiThread {
+                                if (dialog()) (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed()
+                                else compose.activity.onBackPressedDispatcher.onBackPressed()
+                            }; settle()
+                        }
+                        val ambience = com.example.data.audio.OratoryAmbience
+                        try {
+                            if (destination == AppDestination.ROSARY) {
+                                detail("olive_start") { settle() }
+                                repeat(12) { act("next_bead_button") }
+                                detail("olive_bead") {}
+                                act("rosary_options_button"); detail("olive_options", includeDialog = dialog()) {}
+                                act("rosary_look"); detail("look", includeDialog = dialog()) { settle() }
+                                act("rosary_preset_jewels"); detail("look_jewels", includeDialog = dialog()) { settle() }
+                                compose.onNodeWithTag("rosary_metal_gold").performScrollTo(); detail("look_parts", includeDialog = dialog()) { settle() }
+                                close()
+                                detail("jewels_bead") { settle() }
+                                act("rosary_options_button"); detail("jewels_map", includeDialog = dialog()) { compose.onNodeWithTag("rosary_loop_map").performScrollTo(); settle() }
+                                close()
+                                compose.runOnUiThread { ambience.audible = false; ambience.chooseCompany(com.example.data.audio.OratoryCompany.CANDLELIGHT)
+                                    ambience.set("candle", com.example.data.audio.AmbienceChannel("candle", 60, true)); ambience.resume() }
+                                act("rosary_options_button"); act("rosary_candlelight"); repeat(3) { settle() }
+                                detail("jewels_light") { compose.mainClock.advanceTimeBy(7_000) }
+                            }
+                        } catch (e: Throwable) { println("ROSARY LOOK FAILED: ${e.stackTraceToString().take(1200)}") }
                         compose.runOnUiThread { ambience.off(); ambience.chooseCompany(com.example.data.audio.OratoryCompany.HEADER) }
                     } else if (detailsMode == "c278") {
                         // The corrections of 2.7.8: the Mass of today and tomorrow, the chaplet's promises, a sheet over the keyboard.

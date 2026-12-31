@@ -1,8 +1,9 @@
 """Models and path-traces the rosary's beads for candlelight, with the candles' own tools and nothing of anyone else's.
 
 Every piece hangs above the flame, so it is lit from below: straight, from half aside and from far aside; the app
-mirrors those for the other half of the thread. `plain` and `matt` are a clear bead, with and without its shine, which
-the app stains for the devotions whose beads have a colour of their own.
+mirrors those for the other half of the thread. The fourth picture is by day, for the prayer's own page. `clear` is a
+white bead that the app stains for the devotions whose beads have a colour of their own; the cups come apart from the
+beads, so that any bead goes with gold or with silver.
 
     v/bin/python tools/oratory_scene/beads.py OUT [--only small,large] [--sides 0,1,2] [--size 160] [--samples 160]
 
@@ -22,6 +23,7 @@ from candles import U, Mat, fbm, lathe, light, mesh, smoothstep  # noqa: E402
 
 FRAME = 48
 SIDES = (0.0, 40.0, 68.0)
+DAY = 3
 
 
 def brass(dark=0.0):
@@ -30,9 +32,9 @@ def brass(dark=0.0):
     return m.m
 
 
-def wood(dark=(0.17, 0.058, 0.018), pale=(0.52, 0.22, 0.075)):
+def wood(dark=(0.17, 0.058, 0.018), pale=(0.52, 0.22, 0.075), wax=1.0):
     """Olive wood, turned and waxed: its veins run along the bead."""
-    m = Mat("olive", Roughness=0.34, Coat_Weight=0.6, Coat_Roughness=0.10, Specular_IOR_Level=0.5,
+    m = Mat("olive", Roughness=0.34, Coat_Weight=0.6 * wax, Coat_Roughness=0.10, Specular_IOR_Level=0.1 + 0.4 * wax,
             Subsurface_Weight=0.12, Subsurface_Radius=(1.0, 0.35, 0.12), Subsurface_Scale=0.03)
     m.grain(17, 0.06, 7, roughness=(0.26, 0.44), colour=(dark, pale), stretch=(0.35, 1.5, 1.5))
     return m.m
@@ -122,7 +124,7 @@ def limb(a, b, ra, rb):
     return out
 
 
-def corpus(material):
+def corpus(material, size=1.0, out=0.0):
     """Christ on the cross, as small as on a rosary: a figure of soft volumes, not a portrait."""
     y = -3.0
     parts = limb((0.3, y, 10.6), (0.8, y - .3, 12.0), 0.95, 1.55)                                  # head, bowed
@@ -140,6 +142,7 @@ def corpus(material):
         e.co, e.radius, e.stiffness = tuple(c * U for c in where), r * 1.35 * U, 2.0
     o = bpy.data.objects.new("corpus", b)
     bpy.context.collection.objects.link(o)
+    o.scale, o.location = (size, size, size), (0, out * U, 10 * (1 - size) * U)
     b.materials.append(material)
 
 
@@ -150,7 +153,7 @@ def cross(w, arm, up, down):
 def crucifix():
     metal = brass()
     slab(cross(2.9, 11.6, 18.4, 18.0), 2.4, brass(0.12), 0.7)
-    o = slab(cross(1.9, 10.6, 17.4, 17.0), 2.4, wood((0.05, 0.016, 0.006), (0.20, 0.075, 0.026)), 0.3)
+    o = slab(cross(1.9, 10.6, 17.4, 17.0), 2.4, wood((0.05, 0.016, 0.006), (0.20, 0.075, 0.026), wax=0.0), 0.3)
     o.location.y = -1.0 * U
     corpus(metal)
     ring_above(21.0, metal)
@@ -158,18 +161,6 @@ def crucifix():
 
 def oval(a, b, n=96):
     return [(a * math.cos(2 * math.pi * i / n), b * math.sin(2 * math.pi * i / n)) for i in range(n)]
-
-
-def medal():
-    metal = brass(0.05)
-    slab(oval(11.0, 14.0), 1.6, metal, 0.7)
-    a = np.linspace(0, 2 * math.pi, 40, endpoint=False)
-    tube([(10.6 * math.cos(t), -1.5, 13.6 * math.sin(t)) for t in a], 0.75, metal, True)
-    # The cross over the M of Mary.
-    slab([(x * .52, z * .42 + 2.2) for x, z in cross(1.7, 8.0, 17.0, 6.0)], 1.2, metal, 0.35).location.y = -1.6 * U
-    tube([(-5.2, -1.9, -7.8), (-4.6, -1.9, -.6), (-4.6, -1.9, -.6), (0, -1.9, -5.6), (0, -1.9, -5.6), (4.6, -1.9, -.6), (4.6, -1.9, -.6), (5.2, -1.9, -7.8)], 0.72, metal)
-    tube([(-6.0, -1.9, -.2), (-2, -1.9, -.2), (2, -1.9, -.2), (6.0, -1.9, -.2)], 0.5, metal)
-    ring_above(17.0, metal)
 
 
 def knot():
@@ -181,34 +172,322 @@ def knot():
     tube(path, 1.75, m.m, True)
 
 
-def link():
-    metal = brass(0.08)
+def link(metal):
     loop(-3.9, 3.3, 1.75, 0.62, metal, 0.25)
     loop(0, 2.7, 1.6, 0.62, metal, 1.35)
     loop(3.9, 3.3, 1.75, 0.62, metal, 0.25)
 
 
+# ── The precious ones ─────────────────────────────────────────────────────────────────────────────────────────
+def silver(dark=0.0):
+    m = Mat("silver", Base_Color=(0.90 - dark, 0.89 - dark, 0.87 - dark), Metallic=1.0, Roughness=0.2)
+    m.grain(55, 0.06, 4, roughness=(0.14, 0.32))
+    return m.m
+
+
+def gold(dark=0.0):
+    m = Mat("gold", Base_Color=(1.0 - dark, 0.64 - dark * .8, 0.20 - dark * .2), Metallic=1.0, Roughness=0.17)
+    m.grain(55, 0.05, 4, roughness=(0.12, 0.28))
+    return m.m
+
+
+def pearl(body, edge, coat=0.9):
+    """Nacre: one colour in the middle and another toward the edge, under a clear skin."""
+    m = Mat("pearl", Roughness=0.24, Specular_IOR_Level=0.6, Coat_Weight=coat, Coat_Roughness=0.07, Subsurface_Weight=0.35,
+            Subsurface_Radius=(1.0, 0.8, 0.7), Subsurface_Scale=0.03)
+    facing = m.node("ShaderNodeLayerWeight", Blend=0.42)
+    ramp = m.node("ShaderNodeValToRGB")
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.05, (*body, 1)
+    e[1].position, e[1].color = 0.85, (*edge, 1)
+    m.link(facing, "Facing", ramp, "Fac")
+    m.link(ramp, "Color", m.b, "Base Color")
+    return m.m
+
+
+def stone(name, colour, ior):
+    m = Mat(name, Base_Color=colour, Roughness=0.0, IOR=ior, Transmission_Weight=1.0, Specular_IOR_Level=0.5)
+    return m.m
+
+
+GEMS = {"diamond": ((0.97, 0.985, 1.0), 2.2), "ruby": ((0.90, 0.012, 0.045), 1.77), "emerald": ((0.02, 0.62, 0.20), 1.62),
+        "topaz": ((0.13, 0.56, 0.95), 1.66), "amethyst": ((0.50, 0.12, 0.88), 1.60)}
+
+
+def cut(points, material, where=(0, 0, 0)):
+    """A cut stone, its table to the eye: the hull of its corners, every facet flat."""
+    import bmesh
+    b = bmesh.new()
+    for x, z, y in points:
+        b.verts.new((x * U, -y * U, z * U))
+    bmesh.ops.convex_hull(b, input=b.verts)
+    bmesh.ops.dissolve_limit(b, angle_limit=0.02, verts=b.verts, edges=b.edges)
+    bmesh.ops.recalc_face_normals(b, faces=b.faces)
+    m = bpy.data.meshes.new("stone")
+    b.to_mesh(m)
+    b.free()
+    m.materials.append(material)
+    o = bpy.data.objects.new("stone", m)
+    o.location = tuple(c * U for c in where)
+    bpy.context.collection.objects.link(o)
+    return o
+
+
+def ring_of(n, r, y, turn=0.0, sx=1.0, sz=1.0):
+    return [(r * sx * math.cos(2 * math.pi * (i + turn) / n), r * sz * math.sin(2 * math.pi * (i + turn) / n), y) for i in range(n)]
+
+
+def brilliant(r, sx=1.0, sz=1.0):
+    return (ring_of(8, r * .46, r * .36, .5, sx, sz) + ring_of(8, r * .74, r * .25, 0, sx, sz) + ring_of(16, r, r * .04, .5, sx, sz) + ring_of(16, r, -r * .03, .5, sx, sz)
+            + ring_of(16, r * .60, -r * .34, 0, sx, sz) + ring_of(8, r * .30, -r * .62, .5, sx, sz) + ring_of(8, r * .05, -r * .80, 0, sx, sz))
+
+
+def steps(w, h, corner, deep):
+    """The emerald's own cut: a cropped rectangle in steps."""
+    out = []
+    for k, y in ((.60, .34), (.82, .22), (1.0, .05), (1.0, -.04), (.72, -.36), (.40, -.60), (.10, -.74)):
+        c = corner * k
+        a, b = w * k, h * k
+        out += [(x, z, y * deep) for x, z in ((a - c, b), (a, b - c), (a, -b + c), (a - c, -b), (-a + c, -b), (-a, -b + c), (-a, b - c), (-a + c, b))]
+    return out
+
+
+def setting(outline, metal, claws, deep=4.2):
+    """A cup of metal behind the stone, its edge as a cord of grains, and the claws that hold it."""
+    # Behind it, a polished foil in folds, as jewellers set under a stone: it gives the light back in pieces.
+    foil(max(abs(x) for x, _ in outline), max(abs(z) for _, z in outline), deep + 5.4)
+    tube([(x * 1.03, 0.9, z * 1.03) for x, z in outline], 1.15, metal, True)
+    tube([(x * 1.12, 2.2, z * 1.12) for x, z in outline], 0.7, metal, True)
+    lengths = [math.dist(outline[i], outline[(i + 1) % len(outline)]) for i in range(len(outline))]
+    total, n = sum(lengths), 30
+    for g in range(n):
+        at, i = total * g / n, 0
+        while at > lengths[i]:
+            at -= lengths[i]
+            i += 1
+        t = at / lengths[i]
+        x, z = (outline[i][c] + (outline[(i + 1) % len(outline)][c] - outline[i][c]) * t for c in (0, 1))
+        grain(x * 1.12, 0.9, z * 1.12, 0.78, metal)
+    for a in claws:
+        x, z = max(outline, key=lambda q: q[0] * math.cos(a) + q[1] * math.sin(a))
+        o = grain(x * .95, -1.2, z * .95, 1.5, metal)
+        o.scale = (1, .8, 1)
+
+
+def grain(x, y, z, r, material):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=r * U, location=(x * U, y * U, z * U))
+    o = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    o.data.materials.append(material)
+    return o
+
+
+def foil(w, h, y):
+    m = Mat("foil", Base_Color=(0.96, 0.96, 0.97), Metallic=1.0, Roughness=0.06).m
+    verts, faces, n = [(0, y + 2.0, 0)], [], 32
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        k = 1.0 if i % 2 else 0.97
+        verts.append((w * .5 * math.cos(a), y - (2.4 if i % 2 else -1.0), h * .5 * math.sin(a)))
+        verts.append((w * k * math.cos(a), y - (3.0 if i % 2 else 6.5), h * k * math.sin(a)))
+    for i in range(n):
+        j = (i + 1) % n
+        faces += [(0, 1 + 2 * i, 1 + 2 * j), (1 + 2 * i, 2 + 2 * i, 2 + 2 * j), (1 + 2 * i, 2 + 2 * j, 1 + 2 * j)]
+    mesh("foil", verts, faces, m, smooth=False)
+
+
+def ends(at, metal):
+    for side in (-1, 1):
+        a = np.linspace(0, 2 * math.pi, 20, endpoint=False)
+        tube([(side * at + 1.9 * math.cos(t), 1.2, 1.9 * math.sin(t)) for t in a], 0.6, metal, True)
+
+
+def gem(name):
+    colour, ior = GEMS[name]
+    m = stone(name, colour, ior)
+    q = [math.pi / 4 + k * math.pi / 2 for k in range(4)]
+    if name == "emerald":
+        w, h, c = 9.4, 11.4, 3.6
+        cut(steps(w, h, c, 9.5), m)
+        setting([(w - c, h), (w, h - c), (w, -h + c), (w - c, -h), (-w + c, -h), (-w, -h + c), (-w, h - c), (-w + c, h)], gold(), q)
+    else:
+        sx, sz = {"diamond": (1, 1), "ruby": (.9, 1.06), "topaz": (1, 1), "amethyst": (1.05, .92)}[name]
+        n = {"diamond": 48, "ruby": 48, "topaz": 48, "amethyst": 48}[name]
+        cut(brilliant(11.2, sx, sz), m)
+        setting([(11.2 * sx * math.cos(2 * math.pi * i / n), 11.2 * sz * math.sin(2 * math.pi * i / n)) for i in range(n)], gold(), q)
+    ends(14.4, gold())
+
+
+def enamel(colour=(0.012, 0.055, 0.30)):
+    m = Mat("enamel", Base_Color=colour, Roughness=0.40, Metallic=0.0, Specular_IOR_Level=0.25, Coat_Weight=0.25, Coat_Roughness=0.10)
+    m.grain(30, 0.05, 3, colour=(tuple(c * .8 for c in colour), tuple(c * 1.5 for c in colour)))
+    return m.m
+
+
+def struck(face, metal, blue=False):
+    """A face of the medal in metal: polished where it stands out, dark with age in its hollows; [blue], enamel in the field."""
+    import medal
+    from scipy import ndimage
+    h, plain = getattr(medal, face)()
+    if blue:  # enamel is poured and lies smooth
+        h = h * (1 - ndimage.gaussian_filter(plain.astype(float), 3))
+    old = np.clip((ndimage.gaussian_filter(h, .55 * medal.S) - h) / .38, 0, 1)
+    # The field is left matt and darker, as on a proof coin, and what stands out of it shines.
+    old = np.maximum(old, plain * (.62 if not blue else 0))
+    k = 2
+    h, plain, old = h[::k, ::k], ndimage.gaussian_filter(plain.astype(float), 1.5)[::k, ::k], ndimage.gaussian_filter(old, 1.2)[::k, ::k]
+    x, z = medal.X[::k, ::k], medal.Z[::k, ::k]
+    rows, cols = h.shape
+    inside = medal.oval(medal.A * .995, medal.B * .995)[::k, ::k] < 1
+    at = np.arange(rows * cols).reshape(rows, cols)
+    good = inside[:-1, :-1] & inside[1:, :-1] & inside[1:, 1:] & inside[:-1, 1:]
+    q = np.stack([at[:-1, :-1][good], at[1:, :-1][good], at[1:, 1:][good], at[:-1, 1:][good]], 1)
+    used = np.unique(q)
+    new = np.zeros(rows * cols, int)
+    new[used] = np.arange(len(used))
+    verts = np.stack([x.ravel(), -1.0 - .9 * h.ravel(), z.ravel()], 1)[used]
+    base = (1.0, 0.64, 0.20) if metal == "gold" else (0.90, 0.89, 0.87)
+    m = Mat(metal, Base_Color=base, Metallic=1.0, Roughness=0.24)
+    m.grain(60, 0.03, 3, roughness=(0.18, 0.34))
+    aged = m.node("ShaderNodeAttribute", attribute_name="old")
+    shade = m.node("ShaderNodeMix", data_type="RGBA")
+    colours = [n for n in shade.inputs if n.type == "RGBA"]
+    colours[0].default_value, colours[1].default_value = (*base, 1), ((*(c * f for c, f in zip(base, (.20, .15, .10))), 1) if metal == "gold" else (.13, .13, .14, 1))
+    m.link(aged, "Fac", shade, 0)
+    m.t.links.new([n for n in shade.outputs if n.type == "RGBA"][0], m.b.inputs["Base Color"])
+    if blue:
+        glaze = enamel()
+        out = [n for n in m.t.nodes if n.type == "OUTPUT_MATERIAL"][0]
+        b = m.node("ShaderNodeBsdfPrincipled")
+        for key in ("Base Color", "Roughness", "Metallic", "Coat Weight", "Coat Roughness"):
+            b.inputs[key].default_value = glaze.node_tree.nodes["Principled BSDF"].inputs[key].default_value
+        b.inputs["Base Color"].default_value = (0.005, 0.022, 0.18, 1)
+        where = m.node("ShaderNodeAttribute", attribute_name="plain")
+        mix = m.node("ShaderNodeMixShader")
+        m.link(where, "Fac", mix, 0)
+        m.t.links.new(m.b.outputs[0], mix.inputs[1])
+        m.t.links.new(b.outputs[0], mix.inputs[2])
+        m.t.links.new(mix.outputs[0], out.inputs["Surface"])
+    mesh("face", [tuple(v) for v in verts], [tuple(int(c) for c in f) for f in new[q]], m.m, old=old.ravel()[used], plain=plain.ravel()[used])
+    body = gold() if metal == "gold" else silver()
+    slab(oval(10.6, 14.7), 1.8, body, 0.45).location.y = 2.2 * U
+    ring_above(17.2, body)
+
+
+def flared(arm, up, down, w=2.2, wide=4.0):
+    """A cross whose arms open toward their ends."""
+    def side(x, z):
+        return [(x, z)]
+    c = 10.0
+    return [(-w, c + w), (-wide, up - 1.2), (-wide * .55, up), (wide * .55, up), (wide, up - 1.2), (w, c + w), (arm - 1.2, c + wide), (arm, c + wide * .55), (arm, c - wide * .55), (arm - 1.2, c - wide),
+            (w, c - w), (wide, -down + 1.2), (wide * .55, -down), (-wide * .55, -down), (-wide, -down + 1.2), (-w, c - w), (-arm + 1.2, c - wide), (-arm, c - wide * .55), (-arm, c + wide * .55), (-arm + 1.2, c + wide)]
+
+
+def precious_cross():
+    """Gold and rubies: one at each end, small ones down the arms, and a figure of white gold."""
+    metal = gold()
+    slab(flared(12.6, 19.4, 19.0), 2.4, metal, .8)
+    slab(flared(11.4, 18.2, 17.8, 1.3, 2.9), 2.4, satin(), .15).location.y = -.75 * U
+    red = stone("ruby", *GEMS["ruby"])
+    for x, z, r in ((0, 16.2, 2.15), (-9.6, 10, 2.15), (9.6, 10, 2.15), (0, -15.8, 2.15), (0, -11.6, 1.15), (0, -8.9, .95)):
+        cut(brilliant(r), red, (x * U and x, -3.0, z))
+        a = np.linspace(0, 2 * math.pi, 16, endpoint=False)
+        tube([(x + r * 1.08 * math.cos(t), -2.6, z + r * 1.08 * math.sin(t)) for t in a], .38, metal, True)
+        slab([(x + r * math.cos(t), z + r * math.sin(t)) for t in a], .3, metal, .05).location.y = -2.0 * U
+    corpus(silver(), .82, -.6)
+    ring_above(21.6, metal)
+
+
+def satin():
+    m = Mat("satin", Base_Color=(0.86, 0.50, 0.15), Metallic=1.0, Roughness=0.5)
+    m.grain(110, 0.18, 4)
+    return m.m
+
+
+def silver_cross():
+    metal = silver()
+    slab(cross(2.9, 11.6, 18.4, 18.0), 2.4, metal, 0.7)
+    o = slab(cross(1.9, 10.6, 17.4, 17.0), 2.4, ebony(0.0), 0.3)
+    o.location.y = -1.0 * U
+    corpus(metal)
+    ring_above(21.0, metal)
+
+
+def ebony(wax=1.0):
+    return wood((0.006, 0.0045, 0.004), (0.045, 0.028, 0.020), wax)
+
+
+def lapis():
+    m = Mat("lapis", Roughness=0.16, Coat_Weight=0.8, Coat_Roughness=0.05)
+    m.grain(24, 0.0, 9, colour=((0.010, 0.025, 0.19), (0.028, 0.085, 0.46)))
+    return m.m
+
+
+def rose():
+    m = Mat("rose", Base_Color=(0.93, 0.50, 0.53), Roughness=0.08, Coat_Weight=0.7, Coat_Roughness=0.03, Subsurface_Weight=1.0, Subsurface_Radius=(1.0, .55, .55), Subsurface_Scale=0.09)
+    m.grain(12, 0.0, 6, colour=((0.86, 0.38, 0.42), (0.97, 0.66, 0.66)))
+    return m.m
+
+
+def filigree(metal):
+    """A hollow ball of wire scrolls and grains."""
+    r = 12.6
+    round_bead(r * .86, metal_dark(metal), .92)
+    for k in range(8):
+        a0 = 2 * math.pi * k / 8
+        path = []
+        for t in np.linspace(-1.25, 1.25, 26):
+            a = a0 + .26 * math.sin(t * 5)
+            path.append((r * .95 * math.sin(t), r * math.cos(t) * math.cos(a), r * math.cos(t) * math.sin(a)))
+        tube(path, .62, metal)
+        for t in (-.62, 0, .62):
+            grain(r * .97 * math.sin(t), r * 1.0 * math.cos(t) * math.cos(a0 + .39), r * math.cos(t) * math.sin(a0 + .39), 1.15, metal)
+
+
+def metal_dark(metal):
+    return gold(.45) if metal.name.startswith("gold") else silver(.5)
+
+
+def cupped(r, at, metal, petals, core):
+    """Only the cups: the bead they hold hides what is behind it."""
+    caps(r, at, metal, petals)
+    core.is_holdout = True
+
+
 PIECES = {
-    "small": lambda: (round_bead(10, wood(), wobble=0.012), caps(6.4, 9.2, brass())),
-    "large": lambda: (round_bead(13.4, wood((0.11, 0.030, 0.011), (0.38, 0.125, 0.040)), 0.90, 0.012), caps(12.4, 11.6, brass(), 8)),
-    "crucifix": crucifix, "medal": medal,
-    "spacer": lambda: (round_bead(6.4, brass(), 0.8), caps(7.0, 5.2, brass(0.1))),
-    "knot": knot, "link": link,
-    "plain": lambda: (round_bead(10, clear(True)), caps(6.4, 9.2, brass())),
-    "matt": lambda: round_bead(10, clear(False)),
-    "plainlarge": lambda: (round_bead(13.4, clear(True), 0.90), caps(12.4, 11.6, brass(), 8)),
-    "mattlarge": lambda: round_bead(13.4, clear(False), 0.90),
+    "olive": lambda: round_bead(10, wood(), wobble=0.012),
+    "ebony": lambda: round_bead(10, ebony(), wobble=0.006),
+    "lapis": lambda: round_bead(10, lapis()),
+    "rose": lambda: round_bead(10, rose()),
+    "pearl1": lambda: round_bead(10, pearl((0.92, 0.84, 0.70), (0.90, 0.58, 0.56)), 1.0),
+    "pearl2": lambda: round_bead(9.8, pearl((0.90, 0.64, 0.30), (0.80, 0.42, 0.22)), 1.04, 0.03),
+    "pearl3": lambda: round_bead(9.7, pearl((0.92, 0.50, 0.46), (0.74, 0.28, 0.46)), .98, 0.012),
+    "pearl4": lambda: round_bead(10, pearl((0.13, 0.15, 0.17), (0.05, 0.17, 0.13)), 1.0),
+    "pearl5": lambda: round_bead(9.6, pearl((0.72, 0.80, 0.94), (0.34, 0.42, 0.84)), 1.05, 0.02),
+    "bigolive": lambda: round_bead(13.4, wood((0.11, 0.030, 0.011), (0.38, 0.125, 0.040)), 0.90, 0.012),
+    "bigebony": lambda: round_bead(13.4, ebony(), 0.90, 0.006),
+    "bigpearl": lambda: round_bead(13.0, pearl((0.93, 0.85, 0.72), (0.90, 0.58, 0.56)), 0.96, 0.012),
+    "filigreegold": lambda: filigree(gold()), "filigreesilver": lambda: filigree(silver()),
+    **{name: (lambda name=name: gem(name)) for name in GEMS},
+    "clear": lambda: round_bead(10, clear(True)), "bigclear": lambda: round_bead(13.4, clear(True), 0.90),
+    "matt": lambda: round_bead(10, clear(False)), "bigmatt": lambda: round_bead(13.4, clear(False), 0.90),
+    "capsgold": lambda: cupped(6.4, 9.2, gold(), 0, round_bead(10, clear(False))),
+    "capssilver": lambda: cupped(6.4, 9.2, silver(), 0, round_bead(10, clear(False))),
+    "bigcapsgold": lambda: cupped(12.4, 11.6, gold(), 8, round_bead(13.4, clear(False), .90)),
+    "bigcapssilver": lambda: cupped(12.4, 11.6, silver(), 8, round_bead(13.4, clear(False), .90)),
+    "linkgold": lambda: link(gold(.05)), "linksilver": lambda: link(silver(.05)),
+    "spacergold": lambda: (round_bead(6.4, gold(), 0.8), caps(7.0, 5.2, gold(0.1))),
+    "spacersilver": lambda: (round_bead(6.4, silver(), 0.8), caps(7.0, 5.2, silver(0.1))),
+    "knot": knot,
+    "crossolive": crucifix, "crosssilver": silver_cross, "crossruby": precious_cross,
+    "medalgold": lambda: struck("front", "gold"), "medalgoldback": lambda: struck("back", "gold"),
+    "medalsilver": lambda: struck("front", "silver"), "medalsilverback": lambda: struck("back", "silver"),
+    "medalblue": lambda: struck("front", "gold", True), "medalblueback": lambda: struck("back", "gold", True),
+    "medalsea": lambda: struck("front", "silver", True), "medalseaback": lambda: struck("back", "silver", True),
 }
 
 
-def scene(piece, side, size, samples):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    s = bpy.context.scene
-    s.render.engine = "CYCLES"
-    c = s.cycles
-    c.device, c.samples, c.use_adaptive_sampling, c.adaptive_threshold = "CPU", samples, True, 0.01
-    c.use_denoising, c.denoiser, c.max_bounces, c.sample_clamp_indirect = True, "OPENIMAGEDENOISE", 10, 6.0
-    PIECES[piece]()
+def candlelight(s, side):
     # The flame: below, a little before the thread, tall and narrow, so that it is a flame in what it shines on.
     a = math.radians(SIDES[side])
     far = 78
@@ -228,6 +507,36 @@ def scene(piece, side, size, samples):
     sky.inputs["Color"].default_value, sky.inputs["Strength"].default_value = (0.55, 0.42, 0.34, 1), 0.05
     light("card", (0.4, -5.0, 0.6), (3.2, 2.0), 20, (1.0, 0.74, 0.48))
     light("window", (-2.4, 0.6, 2.6), (1.6, 1.4), 26, (0.86, 0.88, 1.0))
+    # Metal and cut stones live on what they reflect: other flames, far off in the dark.
+    for x, z, p in ((-3.4, 1.6, 9), (2.8, 2.6, 7), (3.6, -1.2, 9), (-1.6, -3.4, 8), (0.9, 3.8, 6)):
+        light("far", (x, -4.6, z), (0.35, 0.5), p, (1.0, 0.72, 0.42), at=(0, 0, 0))
+
+
+def daylight(s):
+    """A bright room: a tall window up to the left, a pale wall behind the eye and darker corners for the metal to show its form."""
+    world = bpy.data.worlds.new("room")
+    s.world = world
+    world.use_nodes = True
+    sky = world.node_tree.nodes["Background"]
+    sky.inputs["Color"].default_value, sky.inputs["Strength"].default_value = (0.80, 0.86, 1.0, 1), 0.16
+    light("window", (-3.2, -4.0, 4.4), (1.7, 2.6), 235, (1.0, 0.97, 0.92), at=(0, 0, 0))
+    light("wall", (4.4, -3.4, 0.4), (0.9, 4.0), 46, (0.90, 0.94, 1.0), at=(0, 0, 0))
+    light("table", (0.4, -2.0, -4.2), (3.0, 1.0), 30, (1.0, 0.90, 0.78), at=(0, 0, 0))
+    # What a cut stone gives back is what stands behind the eye.
+    light("before", (0.5, -6.0, 0.7), (3.0, 1.7), 62, (1.0, 0.99, 0.97), at=(0, 0, 0))
+    for x, z, p in ((-1.1, 1.3, 10), (1.5, 0.9, 8), (0.6, -1.5, 8), (-1.7, -0.7, 8), (0.1, 2.6, 9), (2.6, 2.4, 9)):
+        light("glint", (x, -5.0, z), (0.3, 0.3), p, (1, 1, 1), at=(0, 0, 0))
+
+
+def scene(piece, side, size, samples):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    s = bpy.context.scene
+    s.render.engine = "CYCLES"
+    c = s.cycles
+    c.device, c.samples, c.use_adaptive_sampling, c.adaptive_threshold = "CPU", samples, True, 0.01
+    c.use_denoising, c.denoiser, c.max_bounces, c.sample_clamp_indirect = True, "OPENIMAGEDENOISE", 14, 8.0
+    PIECES[piece]()
+    daylight(s) if side == DAY else candlelight(s, side)
     cam = bpy.data.cameras.new("eye")
     eye = bpy.data.objects.new("eye", cam)
     bpy.context.collection.objects.link(eye)
@@ -238,13 +547,15 @@ def scene(piece, side, size, samples):
     s.render.film_transparent = True
     s.render.image_settings.file_format, s.render.image_settings.color_mode = "PNG", "RGBA"
     s.view_settings.view_transform, s.view_settings.look = "Filmic", "High Contrast"
+    # So near the flame, wood and brass take plenty of it; the clear beads are bright of their own.
+    s.view_settings.exposure = (0.25 if side == DAY else 0.0 if "clear" in piece or "matt" in piece or "pearl" in piece else 0.75)
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("out")
     a.add_argument("--only", default=",".join(PIECES))
-    a.add_argument("--sides", default="0,1,2")
+    a.add_argument("--sides", default="0,1,2,3")
     a.add_argument("--size", type=int, default=160)
     a.add_argument("--samples", type=int, default=160)
     o = a.parse_args(sys.argv[1:])

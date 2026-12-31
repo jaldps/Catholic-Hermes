@@ -59,8 +59,10 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -82,6 +84,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
@@ -190,8 +193,8 @@ fun candleGroups(texts: List<String>): List<IntRange> {
     return groups
 }
 
-/** The beads of the group in hand: what each one is and, where the devotion gives them one, their colour. */
-class CandleBeads(val active: Int, val kinds: List<BeadKind>, val colors: List<Color?> = emptyList()) { val count get() = kinds.size }
+/** The whole string, in the order it is prayed, and the bead in hand. */
+class CandleBeads(val active: Int, val pieces: List<BeadPiece>) { val count get() = pieces.size }
 
 /** What candlelight shows at one moment: a step of a rosary, a day of a novena, a part of an office. */
 class CandlelightPage(
@@ -336,7 +339,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
         val total = page.parts.size + if (ends) 1 else 0
         // Upright, a prayer by steps has two small keys under «Década 1 de 5»: its words pass below them.
         val crown = if (page.bySteps && !sideways && !exploring) 26.dp else 0.dp
-        val shelf = with(density) { (safe.top + crown + if (sideways) 60.dp else 84.dp).roundToPx() }
+        val shelf = with(density) { (safe.top + crown + if (sideways) (if (page.bySteps) 66.dp else 60.dp) else 84.dp).roundToPx() }
 
         suspend fun move(to: Int) { if (still) scroll.scrollTo(to) else scroll.animateScrollTo(to, tween(420)) }
         fun show(part: Int) {
@@ -423,8 +426,10 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().onSizeChanged { viewport = it.height }.graphicsLayer {}
                     .alphaMask {
                         val h = size.height
-                        val top = (safe.top + crown + if (sideways) 20.dp else 40.dp).toPx() / h
-                        Brush.verticalGradient(0f to Color.Transparent, (top * 0.6f) to Color.Transparent, (top + 44.dp.toPx() / h) to Color.Black,
+                        val top = (safe.top + if (sideways) 20.dp else 40.dp).toPx() / h
+                        // By steps there are keys up there: the words are gone before they reach them.
+                        val keys = if (page.bySteps && !exploring) (safe.top + if (sideways) 44.dp else 84.dp).toPx() / h else null
+                        Brush.verticalGradient(0f to Color.Transparent, (keys ?: (top * 0.6f)) to Color.Transparent, (keys?.plus(22.dp.toPx() / h) ?: (top + 44.dp.toPx() / h)) to Color.Black,
                             (1f - 26.dp.toPx() / h) to Color.Black, 1f to Color.Transparent)
                     }
                 ) {
@@ -640,108 +645,147 @@ internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent:
 
 private val Melt = arrayOf(0f to Color.Transparent, 0.25f to Color.Black.copy(alpha = 0.16f), 0.5f to Color.Black.copy(alpha = 0.5f), 0.75f to Color.Black.copy(alpha = 0.84f), 1f to Color.Black)
 
-/** The pictures of `candles/beads.webp`, one row each, in `tools/oratory_scene/pack_beads.py`'s order. */
-private enum class BeadArt { SMALL, LARGE, CRUCIFIX, MEDAL, SPACER, KNOT, LINK, BODY, LARGE_BODY, SHINE, LARGE_SHINE }
+/**
+ * How the string moves when a bead is told: a spring draws it one bead on, and what hangs from it swings. Lengths are
+ * the frame's units and angles are degrees; it is worked out in small steps and rests as soon as nothing is seen to move.
+ */
+internal class StrandMotion(start: Float) {
+    var at by mutableFloatStateOf(start); private set
+    /** The crucifix and the medal, on their ring; the large beads, stiffer; and the give of the chain. */
+    var swing by mutableFloatStateOf(0f); private set
+    var rock by mutableFloatStateOf(0f); private set
+    var dip by mutableFloatStateOf(0f); private set
+    private var pace = 0f; private var swingPace = 0f; private var rockPace = 0f; private var dipPace = 0f
 
-/** Units of the drawn frame, 48 wide: half of what the piece takes of the thread. */
-private fun BeadKind.reach() = when (this) { BeadKind.LARGE -> 15.6f; BeadKind.SMALL -> 11.8f; BeadKind.SEPARATOR -> 8.4f; BeadKind.KNOT -> 4.6f; BeadKind.CRUCIFIX, BeadKind.MEDAL -> 8f }
-/** The crucifix and the medal hang by their ring; from it to their foot. */
-private val BeadKind.ring get() = when (this) { BeadKind.CRUCIFIX -> 21f; BeadKind.MEDAL -> 17f; else -> 0f }
-private val BeadKind.drop get() = when (this) { BeadKind.CRUCIFIX -> 40f; BeadKind.MEDAL -> 32f; else -> 15f }
+    fun rest(where: Float) { at = where; swing = 0f; rock = 0f; dip = 0f; pace = 0f; swingPace = 0f; rockPace = 0f; dipPace = 0f }
+
+    /** What hangs, moved by [pull], how hard the thread is drawn. */
+    private fun hang(pull: Float, dt: Float) {
+        // The string goes to the left as [at] grows, and what hangs is left behind, to the right.
+        swingPace += (-34f * swing - 2.5f * swingPace - 0.42f * pull) * dt; swing += swingPace * dt
+        rockPace += (-120f * rock - 6f * rockPace - 0.55f * pull) * dt; rock += rockPace * dt
+        dipPace += (-150f * dip - 9f * dipPace + 4.2f * abs(pace)) * dt; dip += dipPace * dt
+    }
+    private val hangsStill get() = abs(swing) < 0.12f && abs(swingPace) < 0.6f && abs(rock) < 0.12f && abs(rockPace) < 0.9f && abs(dipPace) < 0.5f
+
+    /** Goes where a finger or another spring has the thread, [where], and only what hangs is worked out; false once it is still. */
+    fun follow(where: Float, seconds: Float): Boolean {
+        val time = seconds.coerceIn(0.001f, 0.05f)
+        // A finger comes in jumps: its pace is smoothed before anything swings by it.
+        val next = pace + ((where - at) / time - pace) * minOf(1f, time * 22f)
+        val pull = ((next - pace) / time).coerceIn(-2400f, 2400f)
+        pace = next; at = where
+        var left = time
+        while (left > 0f) { val dt = minOf(left, 0.004f); left -= dt; hang(pull, dt) }
+        val still = abs(pace) < 0.5f && hangsStill
+        if (still) rest(where)
+        return !still
+    }
+
+    /** Advances [seconds]; false once it is still. */
+    fun step(target: Float, seconds: Float): Boolean {
+        var left = seconds.coerceIn(0f, 0.05f)
+        while (left > 0f) {
+            val dt = minOf(left, 0.004f); left -= dt
+            val pull = 72f * (target - at) - 14.5f * pace
+            pace += pull * dt; at += pace * dt
+            hang(pull, dt)
+        }
+        val still = abs(target - at) < 0.05f && abs(pace) < 0.5f && hangsStill
+        if (still) rest(target)
+        return !still
+    }
+}
 
 /**
- * The rosary by candlelight: turned olive wood, brass and chain, path-traced like the candles. The flame is below, or
- * [beside] when the phone lies down, and each bead is seen lit from there. Those prayed have the light; those to come
- * wait in the half-dark; the one in hand is a little nearer.
+ * The person's rosary by candlelight. The bead in hand is always in the middle, over the flame, a little nearer; telling
+ * it draws the string on by one, as between the fingers. The flame is below, or [beside] when the phone lies down, and
+ * each bead is seen lit from there. Those prayed have the light; those to come wait in the half-dark.
  */
 @Composable
 internal fun Strand(beads: CandleBeads, beside: Boolean, glow: () -> Float, modifier: Modifier) {
     val ember = Color(0xFFFF9A3C)
     val still = LocalAppDesign.current.reduceMotion || LocalInspectionMode.current
-    val sheet = rememberAssetBitmap("candles/beads.webp", 480)
-    // A run longer than a decade shows the beads around the one in hand.
-    val shown = 13
-    val first = if (beads.count <= shown) 0 else (beads.active - shown / 2).coerceIn(0, beads.count - shown)
-    val last = minOf(beads.count, first + shown) - 1
-    val along = remember(beads.kinds, first) {
-        FloatArray(last - first + 1).also { for (i in 1..it.lastIndex) it[i] = it[i - 1] + beads.kinds[first + i - 1].reach() + 9f + beads.kinds[first + i].reach() }
+    val pieces = beads.pieces
+    val pictures = rememberBeadPictures(pieces)
+    val thread = remember(pieces) { BeadThread(pieces) }
+    val along = thread.along
+    val target = along[beads.active]
+    val motion = remember(thread) { StrandMotion(target) }
+    LaunchedEffect(motion, target, still) {
+        // Back to the start, or to another mystery, is no telling of beads.
+        if (still || abs(motion.at - target) > 150f) { motion.rest(target); return@LaunchedEffect }
+        var before = withFrameNanos { it }
+        do { val now = withFrameNanos { it }; val on = motion.step(target, (now - before) / 1e9f); before = now } while (on)
     }
-    val hand = remember(beads.kinds) { Animatable(beads.active.toFloat()) }
-    LaunchedEffect(hand, beads.active) {
-        if (still || abs(hand.value - beads.active) > 1.5f) hand.snapTo(beads.active.toFloat()) else hand.animateTo(beads.active.toFloat(), tween(420))
-    }
-    val unit = 0.78f
-    val length = along.last()
-    val sag = (length * 0.055f).coerceAtMost(15f)
-    val low = (first..last).maxOf { i -> beads.kinds[i].drop * 1.2f + if (beads.kinds[i].ring > 0f) sag / 2 else sag }
+    val unit = 0.86f
+    val sag = 15f
+    // Over the flame, a crucifix needs room to hang.
+    val held = pieces[beads.active]
+    val low by animateFloatAsState(if (held.hangs) sag + 6f + held.drop * 1.1f else sag + 20f, if (still) snap() else tween(360), label = "hung")
     Canvas(modifier.fillMaxWidth().height(((18f + low) * unit).dp).clearAndSetSemantics {}.testTag("candlelight_beads")) {
-        val u = minOf(unit.dp.toPx(), size.width / (length + 62f))
+        val u = unit.dp.toPx()
         val light = glow()
-        val top = 18f * u
-        fun x(at: Float) = size.width / 2 + (at - length / 2) * u
-        fun y(at: Float): Float { val d = (at - length / 2) / (length / 2).coerceAtLeast(1f); return top + sag * u * (1f - d * d) }
-        fun tilt(at: Float) = Math.toDegrees(kotlin.math.atan2((y(at + 1f) - y(at - 1f)).toDouble(), (2 * u).toDouble())).toFloat()
-        /** A picture with [anchor], in units above its middle, on the thread. */
-        fun piece(art: BeadArt, at: Float, scale: Float, strength: Float, turn: Float, alpha: Float = 1f, stain: Color = Color.White, anchor: Float = 0f, add: Boolean = false) {
-            if (sheet == null) return
-            val cell = sheet.width / 3
-            val away = (x(at) - size.width / 2) / density
-            val side = if (beside) 2 else if (abs(away) < 18f) 0 else if (abs(away) < 69f) 1 else 2
-            val wide = 48f * u * scale
-            val centre = Offset(x(at), y(at))
-            withTransform({
-                translate(centre.x, centre.y)
-                rotate(turn, Offset.Zero)
-                // Drawn with the flame at their right, as for the left of the thread.
-                if (beside || away > 0f) scale(-1f, 1f, Offset.Zero)
-            }) {
-                drawImage(sheet, IntOffset(side * cell, art.ordinal * cell), IntSize(cell, cell),
-                    IntOffset((-wide / 2).roundToInt(), (-wide / 2 + anchor * u * scale).roundToInt()), IntSize(wide.roundToInt(), wide.roundToInt()),
-                    alpha = alpha, colorFilter = ColorFilter.lighting(Color(stain.red * strength, stain.green * strength, stain.blue * strength), Color.Black),
-                    blendMode = if (add) BlendMode.Plus else BlendMode.SrcOver, filterQuality = FilterQuality.High)
-            }
+        val half = size.width / 2 / u
+        val hand = motion.at
+        val give = sag + motion.dip
+        fun y(rel: Float): Float { val d = rel / half; return (18f + give * (1f - d * d)) * u }
+        fun spot(rel: Float) = Offset(size.width / 2 + rel * u, y(rel))
+        fun tilt(rel: Float) = Math.toDegrees(kotlin.math.atan2((y(rel + 1f) - y(rel - 1f)).toDouble(), (2 * u).toDouble())).toFloat()
+        /** Both ends go into the dark. */
+        fun seen(rel: Float): Float { val t = ((half - abs(rel) - 4f) / 46f).coerceIn(0f, 1f); return t * t * (3f - 2f * t) }
+        fun picture(name: String, rel: Float, scale: Float, strength: Float, turn: Float, stain: Color = Color.White, ring: Float = 0f, add: Boolean = false, flip: Boolean = false) {
+            val alpha = seen(rel)
+            val filter = ColorFilter.lighting(Color(stain.red * strength, stain.green * strength, stain.blue * strength), Color.Black)
+            fun side(n: Int, mirrored: Boolean, share: Float) = drawBeadPicture(pictures[name], n, spot(rel), u * scale, turn, ring, mirrored, alpha * share, filter, add)
+            // The pictures have the flame below, half aside and far aside, at their right; as a bead goes by, one gives way to the next.
+            if (beside) return side(2, true, 1f)
+            if (ring > 0f) return side(0, false, 1f)
+            val off = abs(rel)
+            val aside = if (off < 52f) off / 52f else 1f + ((off - 52f) / 64f).coerceAtMost(1f)
+            val from = aside.toInt().coerceAtMost(1)
+            val over = aside - from
+            if (over < 0.97f) side(from, if (from == 0) flip else rel > 0f, 1f)
+            if (over > 0.03f) side(from + 1, rel > 0f, if (over < 0.97f) over else 1f)
         }
-        val told = { i: Float -> (hand.value - i + 1f).coerceIn(0f, 1f) }
-        fun lit(share: Float) = (0.42f + 0.52f * share) * (0.88f + 0.12f * light)
-        val corded = beads.kinds.any { it == BeadKind.KNOT }
-        if (corded) drawPath(Path().apply { moveTo(x(-14f), y(-14f)); for (n in 1..32) { val at = -14f + (length + 28f) * n / 32; lineTo(x(at), y(at)) } },
-            Brush.horizontalGradient(0f to Color(0x006B4526), 0.1f to Color(0xFF6B4526), 0.9f to Color(0xFF6B4526), 1f to Color(0x006B4526), startX = x(-14f), endX = x(length + 14f)), style = Stroke(2.2f * u, cap = StrokeCap.Round))
-        else {
-            for (i in 0 until along.lastIndex) {
-                val a = along[i] + beads.kinds[first + i].reach(); val b = along[i + 1] - beads.kinds[first + i + 1].reach()
-                piece(BeadArt.LINK, (a + b) / 2, 0.86f, lit(told(first + i + 1f)), tilt((a + b) / 2))
-            }
-            // Beyond both ends the chain goes on into the dark.
-            for (n in 0..1) for (end in 0..1) {
-                val kind = beads.kinds[if (end == 0) first else last]
-                val out = kind.reach() + 4.5f + 10f * n
-                val at = if (end == 0) -out else length + out
-                piece(BeadArt.LINK, at, 0.86f, lit(if (end == 0) 1f else 0f), tilt(at), alpha = if (n == 0) 0.6f else 0.22f)
-            }
+        fun told(rel: Float) = (1f - rel / 32f).coerceIn(0f, 1f)
+        fun lit(share: Float) = (0.46f + 0.48f * share) * (0.88f + 0.12f * light)
+        val near = pieces.indices.filter { abs(along[it] - hand) < half + 60f }
+        if (near.isEmpty()) return@Canvas
+        if (pieces.any { it.kind == BeadKind.KNOT }) {
+            val a = maxOf(along.first() - hand - 14f, -half); val b = minOf(along.last() - hand + 14f, half)
+            drawPath(Path().apply { spot(a).let { moveTo(it.x, it.y) }; for (n in 1..32) spot(a + (b - a) * n / 32).let { lineTo(it.x, it.y) } },
+                Brush.horizontalGradient(0f to Color(0x006B4526), 0.12f to Color(0xFF6B4526), 0.88f to Color(0xFF6B4526), 1f to Color(0x006B4526), startX = spot(a).x, endX = spot(b).x), style = Stroke(2.2f * u, cap = StrokeCap.Round))
+        } else for ((i, where) in thread.links) {
+            val rel = where - hand
+            if (abs(rel) < half + 24f) picture(pieces[i].link, rel, 0.86f, lit(told(rel + 16f)), tilt(rel))
+        }
+        for (i in near) {
+            val join = thread.joinAt(i) ?: continue
+            val medal = pieces[i].before ?: continue
+            picture(medal.body, join - hand, 1f, lit(told(join - hand)), motion.swing, ring = medal.ring)
         }
         // The one in hand last: it is nearer than its neighbours.
-        for (i in (first..last).sortedBy { it == beads.active }) {
-            val at = along[i - first]
-            val kind = beads.kinds[i]
-            val near = (1f - abs(hand.value - i)).coerceIn(0f, 1f)
-            val scale = 1f + 0.22f * near
-            val strength = lit(told(i.toFloat())) + 0.20f * near
-            val turn = if (kind.ring > 0f) 0f else tilt(at)
-            if (near > 0f) {
-                val centre = Offset(x(at), y(at) + if (kind.ring > 0f) kind.ring * u else 0f)
+        for (i in near.sortedByDescending { abs(along[it] - hand) }) {
+            val rel = along[i] - hand
+            val piece = pieces[i]
+            val close = (1f - abs(rel) / 30f).coerceIn(0f, 1f).let { it * it * (3f - 2f * it) }
+            val scale = 1f + 0.22f * close
+            val strength = lit(told(rel)) + 0.10f * close
+            val turn = when { piece.hangs -> motion.swing; piece.kind == BeadKind.LARGE -> tilt(rel) + motion.rock; else -> tilt(rel) + motion.rock * 0.35f }
+            if (close > 0f) {
+                val centre = spot(rel) + Offset(0f, piece.ring * u)
                 val around = 38f * u
-                drawCircle(Brush.radialGradient(0f to ember.copy(alpha = 0.34f * near * light.coerceAtMost(1.2f)), 0.35f to ember.copy(alpha = 0.20f * near), 0.7f to ember.copy(alpha = 0.05f * near), 1f to ember.copy(alpha = 0f), center = centre, radius = around), around, centre)
+                drawCircle(Brush.radialGradient(0f to ember.copy(alpha = 0.34f * close * light.coerceAtMost(1.2f)), 0.35f to ember.copy(alpha = 0.20f * close), 0.7f to ember.copy(alpha = 0.05f * close), 1f to ember.copy(alpha = 0f), center = centre, radius = around), around, centre)
             }
-            val stain = beads.colors.getOrNull(i)
-            val big = kind == BeadKind.LARGE
-            if (stain != null && kind.ring == 0f) {
-                val size = scale * when (kind) { BeadKind.SEPARATOR -> 0.66f; BeadKind.KNOT -> 0.46f; else -> 1f }
-                piece(if (big) BeadArt.LARGE_BODY else BeadArt.BODY, at, size, strength, turn, stain = stain)
-                piece(if (big) BeadArt.LARGE_SHINE else BeadArt.SHINE, at, size, strength.coerceAtMost(1f), turn, add = true)
-            } else piece(when (kind) {
-                BeadKind.SMALL -> BeadArt.SMALL; BeadKind.LARGE -> BeadArt.LARGE; BeadKind.CRUCIFIX -> BeadArt.CRUCIFIX
-                BeadKind.MEDAL -> BeadArt.MEDAL; BeadKind.SEPARATOR -> BeadArt.SPACER; BeadKind.KNOT -> BeadArt.KNOT
-            }, at, scale, strength, turn, anchor = kind.ring)
+            val flip = i % 2 == 1
+            val bright = strength.coerceAtMost(1f)
+            val stain = piece.stain
+            // A dark colour would be lost in the half-dark: it keeps more of its light.
+            if (stain != null) picture(piece.body, rel, scale * piece.size, strength.coerceAtLeast(0.66f - 0.2f * stain.luminance()), turn, stain = stain, flip = flip)
+            else picture(piece.body, rel, scale, bright, turn, ring = piece.ring, flip = flip)
+            piece.shine?.let { picture(it, rel, scale * piece.size, bright, turn, add = true, flip = flip) }
+            piece.cups?.let { picture(it, rel, scale * piece.size, bright, turn, flip = flip) }
         }
     }
 }

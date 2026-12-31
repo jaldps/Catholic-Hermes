@@ -63,7 +63,7 @@ internal object BackupValidation {
                     "settings" -> when(pref.key) {
                         "language", "design_language", "theme_preset", "dark_mode_setting", "font_family_choice",
                         "active_bible_translation_id", "bible_default_editions", "track_progress", "mass_reading_source",
-                        "rosary_large_bead_feedback" -> "STRING"
+                        "rosary_large_bead_feedback", "rosary_look" -> "STRING"
                         "has_chosen_language", "reduce_motion", "reduce_transparency", "high_contrast", "is_full_ccc_downloaded", "calendar_epiphany_sunday", "calendar_ascension_sunday", "calendar_corpus_sunday" -> "BOOLEAN"
                         "font_size_scale", "audio_narration_speed" -> "FLOAT"
                         "last_read_question" -> "INT"
@@ -75,7 +75,7 @@ internal object BackupValidation {
                     "reminders" -> when {
                         pref.key.startsWith("rem_enabled_") -> "BOOLEAN"
                         pref.key.startsWith("rem_time_") || pref.key == "novena_name" -> "STRING"
-                        pref.key.startsWith("rem_style_") || pref.key.startsWith("notice_style_") -> "STRING"
+                        pref.key.startsWith("rem_style_") || pref.key.startsWith("notice_style_") || pref.key == "notice_mass_days" -> "STRING"
                         pref.key == "novena_start_epoch_day" || pref.key.startsWith("prep_invite_") || pref.key.startsWith("rem_gcal_event_") -> "LONG"
                         else -> null
                     }

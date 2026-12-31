@@ -149,7 +149,7 @@ object NoticeScheduler {
                     AppLog.failure(LogEvent.REMINDER_SCHEDULE, error)
                     emptyMap()
                 }
-            } else emptyMap())
+            } else emptyMap(), massDays = settings.massDays)
         var scheduled = 0
         for (type in NoticeType.entries) {
             val pref = settings.pref(type)
@@ -229,7 +229,7 @@ object NoticeScheduler {
             NoticeProgress.load(app, today = java.time.LocalDate.ofEpochDay(today.toEpochDay())) else null
         return NoticeContext(prefs?.calendarRules ?: com.example.data.liturgy.CalendarRules(), settings.obligationDays,
             progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance,
-            if (type == NoticeType.FIRST_FRIDAY_SATURDAY) monthlySeries(app) else emptyMap())
+            if (type == NoticeType.FIRST_FRIDAY_SATURDAY) monthlySeries(app) else emptyMap(), settings.massDays)
     }
 
     /**

@@ -23,6 +23,7 @@ enum class NoticeType(val id: String, val group: NoticeGroup, val defaultHour: I
     SEASON_WEEKLY("season_weekly", NoticeGroup.SEASON, 9, 0),
     FEAST_EVE("feast_eve", NoticeGroup.FEASTS, 19, 0),
     FEAST_DAY("feast_day", NoticeGroup.FEASTS, 8, 0),
+    MASS_TODAY("mass_today", NoticeGroup.REMINDERS, 7, 30),
     SUNDAY_MASS("sunday_mass", NoticeGroup.REMINDERS, 18, 0),
     HOLY_DAY_OF_OBLIGATION("holy_day_of_obligation", NoticeGroup.REMINDERS, 19, 30),
     FAST_ABSTINENCE("fast_abstinence", NoticeGroup.REMINDERS, 19, 0),
@@ -35,10 +36,19 @@ enum class NoticeType(val id: String, val group: NoticeGroup, val defaultHour: I
 
     /** The devotions among the notices, which may also arrive as a full-screen window (`notice_style_<id>`). */
     val offersFullScreen: Boolean
-        get() = this == NOVENA_DAY || this == ROSARY_EVENING || this == EXAMEN_NIGHT || this == PLAN_DAY
+        get() = this == MASS_TODAY || this == NOVENA_DAY || this == ROSARY_EVENING || this == EXAMEN_NIGHT || this == PLAN_DAY
 
     companion object {
         fun byId(id: String?): NoticeType? = entries.firstOrNull { it.id == id }
+    }
+}
+
+/** The days «Misa de hoy» arrives: every day, or only Sundays and the holy days the person ticked. */
+enum class MassDays(val id: String) {
+    DAILY("daily"), OBLIGATION("obligation");
+
+    companion object {
+        fun fromId(id: String?): MassDays = entries.firstOrNull { it.id == id } ?: DAILY
     }
 }
 
@@ -156,7 +166,8 @@ data class NoticeContext(
     val plan: PlanNoticeData? = null,
     val obligationFollowTransfer: Boolean = false,
     val fridayPenance: FridayPenance = FridayPenance.OFF,
-    val firstMonthSeries: Map<FirstMonthPractice, FirstMonthSeries> = emptyMap()
+    val firstMonthSeries: Map<FirstMonthPractice, FirstMonthSeries> = emptyMap(),
+    val massDays: MassDays = MassDays.DAILY
 )
 
 /**
@@ -199,6 +210,8 @@ object NoticeSelector {
         return ((date.toEpochDay() - firstSunday.toEpochDay()) / 7).toInt()
     }
 
+    private val DAYS_WITHOUT_MASS = setOf("good_friday", "holy_saturday_no_daytime_mass")
+
     private fun isFirstSaturdayOfMonth(date: CalendarDate) = date.isoDayOfWeek == 6 && date.day <= 7
 
     /** Does [type] have something to say on [date], judging by the calendar alone? (Progress is checked when it fires.) */
@@ -234,6 +247,16 @@ object NoticeSelector {
             }
             NoticeType.FEAST_EVE -> NoticeCelebrations.on(date.plusDays(1), rules)?.let { key ->
                 notices.celebrations[key]?.let { message("$key.eve", it.eve, it.day.action) }
+            }
+            NoticeType.MASS_TODAY -> {
+                val due = context.massDays == MassDays.DAILY || date.isSunday ||
+                    ObligationDays.on(date, rules, context.obligationDays, context.obligationFollowTransfer) != null
+                val day = LiturgicalCalendar.dayInfo(date, rules)
+                // The Church celebrates no Mass on Good Friday, nor by day on Holy Saturday.
+                if (!due || day.lectionaryKey in DAYS_WITHOUT_MASS) null
+                else notices.reminders[type.id]?.let { text ->
+                    message(type.id, text) { it.replace("{{celebration}}", day.title.get(language)) }
+                }
             }
             NoticeType.SUNDAY_MASS -> if (date.isoDayOfWeek != 6) null
                 else notices.reminders[type.id]?.let { message(type.id, it) }

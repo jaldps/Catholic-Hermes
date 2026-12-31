@@ -142,9 +142,12 @@ Rama `claude/eloquent-franklin-5ie2sj`.
 - **Sin corregir, ya estaba en la 2.7.8:** en horizontal y con letra al 130 %, la tarjeta de la Divina Misericordia es más alta que la del Rosario (`CompactPrayerGuidesTest`).
 - **Sin comprobar en un teléfono:** sonido y giro del video, TalkBack y la descarga completa.
 
-## Después de la 2.9.0 (sin publicar)
+## 2.10.0 (código 111)
 
 - **Velas sin piso.** Al moverlas ya no arrastran un trozo de suelo; queda solo una sombra corta. La luz sobre la imagen es más natural.
-- **«Luz de la vela».** En la penumbra, los rezos por pasos tienen «Anterior» y «Siguiente» a los lados de la vela, y «Al inicio» (que se puede deshacer) y «Escuchar» arriba. Las cuentas cuelgan de un hilo curvo. Ver `docs/design/CATHOLIC1.md` §5.10.
-- **Pendiente:** las imágenes y los videos del tutorial muestran aún las velas con piso; faltan 26 imágenes de novenas.
+- **«Luz de la vela».** En la penumbra, los rezos por pasos tienen «Anterior» y «Siguiente» a los lados de la vela, y «Al inicio» (que se puede deshacer) y «Escuchar» arriba. Ver `docs/design/CATHOLIC1.md` §5.10.
+- **«Mi rosario».** Cuentas, crucifijo, medalla y cadena en 3D, a elegir en Opciones del Rosario y de las coronillas: seis rosarios hechos (uno de joyas) y cada parte por separado. Se ve en la página, en el mapa y a la luz de la vela. La cuenta en curso va en el centro y lo que cuelga se balancea un poco. Ver §5.11.
+- **«Avisos a pantalla completa».** Una fila en Recordatorios abre la hoja que elige cuáles llegan como ventana: Coronilla (15:00), «Misa de hoy» (nuevo, 7:30; cada día o solo domingos y preceptos; calla el Viernes Santo y el Sábado Santo), novena en curso y Rosario. Apagar uno lo deja como notificación. La ventana de la Coronilla cita el Diario de Santa Faustina, 1320, el mismo texto de la pantalla del Rosario.
+- **Tutoriales.** Dos temas nuevos («Rezar a la luz de la vela» y «Avisos a pantalla completa») y los del Rosario, el oratorio y los recordatorios al día. Lo demás no se rehace: `build.py --only=…` y `video.py --splice …` tocan solo los temas que cambian.
+- **Pendiente:** faltan 26 imágenes de novenas.
 - **Sin comprobar en un teléfono:** el tacto de los botones nuevos, TalkBack y la fluidez al arrastrar la vela.

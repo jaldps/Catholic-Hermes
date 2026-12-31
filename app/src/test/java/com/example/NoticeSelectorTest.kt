@@ -47,6 +47,23 @@ class NoticeSelectorTest {
         assertEquals(NoticesCatalog.REMINDER_KEYS, notices.reminders.keys)
     }
 
+    @Test fun todaysMassNamesTheDayAndSkipsTheDaysWithoutMass() {
+        val type = NoticeType.MASS_TODAY
+        val weekday = d(2026, 10, 27)
+        val said = pick(type, weekday)!!
+        assertTrue(said.body, said.body.contains(LiturgicalCalendar.dayInfo(weekday).title.es) && "{{" !in said.body)
+        assertEquals("BIBLE", said.action)
+        val goodFriday = LiturgicalCalendar.holyThursday(2027).plusDays(1)
+        assertNull(pick(type, goodFriday)); assertNull(pick(type, goodFriday.plusDays(1)))
+        assertNotNull(pick(type, goodFriday.plusDays(2)))
+        // Only Sundays and the holy days the person ticked.
+        val obligation = NoticeContext(obligationDays = setOf("all_saints"), massDays = com.example.data.notices.MassDays.OBLIGATION)
+        assertNull(pick(type, weekday, obligation))
+        assertNotNull(pick(type, d(2026, 10, 25), obligation))
+        assertNotNull(pick(type, d(2027, 11, 1), obligation))
+        assertNull(pick(type, d(2026, 12, 8), obligation))
+    }
+
     @Test fun monthlyDevotionsOnlyNotifyOnTheEveOfAnActivePendingDate() {
         val friday = FirstMonthPractice.FIRST_FRIDAYS
         val saturday = FirstMonthPractice.FIRST_SATURDAYS

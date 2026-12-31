@@ -2,7 +2,10 @@ package com.example.ui.components
 
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -24,6 +27,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.input.key.*
@@ -57,6 +62,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlinx.coroutines.flow.first
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -318,6 +324,9 @@ private fun restRadius(kind: BeadKind): Float = when (kind) {
     BeadKind.KNOT -> 5f
 }
 
+/** Of a made strand on the page: dp for each unit of its pictures. */
+private const val MadeUnit = 0.74f
+
 /** A shallow parabola that keeps the bead in hand at the same centre. */
 private fun strandOffset(position: Float, length: Float, depth: Float): Float {
     val distance = (2f * position / length.coerceAtLeast(1f) - 1f).coerceIn(-1f, 1f)
@@ -386,10 +395,12 @@ fun BeadReel(
     gestureHaptics: Boolean = true,
     /** Vertical only: bead spacing, and whether the strand is drawn whole from the top instead of centring the bead in hand. */
     pitch: Dp = 24.dp,
-    fitAll: Boolean = false
+    fitAll: Boolean = false,
+    /** What each bead is made of, one for one with [beads]; without it they are drawn plainly. */
+    pieces: List<BeadPiece>? = null
 ) {
     if (orientation == Orientation.Vertical) {
-        VerticalBeadReel(beads, activeBead, onSelectBead, modifier, subStepCount, subStepIndex, style, gestureHaptics, pitch, fitAll)
+        VerticalBeadReel(beads, activeBead, onSelectBead, modifier, subStepCount, subStepIndex, style, gestureHaptics, pitch, fitAll, pieces?.takeIf { it.size == beads.size })
         return
     }
     if (beads.isEmpty()) return
@@ -407,8 +418,12 @@ fun BeadReel(
     // reel): they read the bead in hand through this, never a copy captured when the drag began.
     val inHand by rememberUpdatedState(target)
 
+    val made = pieces?.takeIf { flat && it.size == beads.size }
+    val pictures = rememberBeadPictures(made)
+    val thread = remember(made) { made?.let(::BeadThread) }
     // Bead positions along the strand (dp from the first bead's centre).
-    val along = remember(beads, flat) {
+    val along = remember(beads, flat, thread) {
+        if (thread != null) return@remember FloatArray(beads.size) { thread.along[it] * MadeUnit }
         val xs = FloatArray(beads.size)
         for (i in 1 until beads.size) {
             if (flat) {
@@ -441,13 +456,27 @@ fun BeadReel(
         }
     }
 
+    // What hangs from a made strand swings as it goes by, whether a finger or the step draws it.
+    val motion = remember(along) { StrandMotion(alongAt(position.value)) }
+    LaunchedEffect(motion, still, made != null) {
+        if (made == null) return@LaunchedEffect
+        if (still) { snapshotFlow { alongAt(position.value) }.collect { motion.rest(it) }; return@LaunchedEffect }
+        while (true) {
+            snapshotFlow { alongAt(position.value) }.first { it != motion.at }
+            var before = withFrameNanos { it }
+            do { val now = withFrameNanos { it }; val on = motion.follow(alongAt(position.value), (now - before) / 1e9f); before = now } while (on)
+        }
+    }
+    val lie by animateFloatAsState(if (made?.get(target)?.hangs == true) 1f else 0f, if (still) snap() else tween(320), label = "lie")
+    val shadow = beadShadow()
+
     BoxWithConstraints(modifier.fillMaxWidth().height(height)) {
         val widthPx = with(density) { maxWidth.toPx() }
         Canvas(
             Modifier
                 .fillMaxWidth()
                 .height(height)
-                .pointerInput(beads, widthPx, flat, gestureHaptics) {
+                .pointerInput(along, widthPx, flat, gestureHaptics) {
                     detectTapGestures { tap ->
                         val hit = ReelGesture.hit(along, alongAt(position.value), density.density, widthPx, tap.x)
                         if (hit != null && hit !in gestureStyle.dimmed) {
@@ -456,7 +485,7 @@ fun BeadReel(
                         }
                     }
                 }
-                .pointerInput(beads, widthPx, flat, if (flat) target else 0, gestureHaptics) {
+                .pointerInput(along, widthPx, flat, if (flat) target else 0, gestureHaptics) {
                     var lastTick = inHand
                     detectHorizontalDragGestures(
                         onDragStart = { lastTick = position.value.roundToInt() },
@@ -473,7 +502,7 @@ fun BeadReel(
                         }
                     ) { change, dragAmount ->
                         change.consume()
-                        val pitchPx = (if (flat) 24f else 30f) * density.density
+                        val pitchPx = (if (made != null) 24.1f else if (flat) 24f else 30f) * density.density
                         val next = (position.value - dragAmount / pitchPx).coerceIn(0f, beads.lastIndex.toFloat())
                         scope.launch { position.snapTo(next) }
                         val r = next.roundToInt()
@@ -489,6 +518,43 @@ fun BeadReel(
             val half = w / 2f
             val pos = position.value
             val centreAlong = alongAt(pos)
+            if (made != null && thread != null) {
+                val u = MadeUnit * dpx
+                // A bead goes through the middle; the thread climbs for a crucifix or a medal in hand to hang whole.
+                val level = size.height * (0.46f - 0.27f * lie)
+                val depth = minOf(8f * dpx, w * 0.03f) * (1f - 0.55f * lie) + motion.dip * 0.4f * dpx
+                fun x(place: Float) = place * u - centreAlong * dpx + half
+                fun y(x: Float) = level + strandOffset(x, w, depth)
+                fun tilt(x: Float) = Math.toDegrees(kotlin.math.atan2((y(x + u) - y(x - u)).toDouble(), (2 * u).toDouble())).toFloat()
+                fun edge(x: Float): Float { val t = (minOf(x, w - x) / (44f * dpx)).coerceIn(0f, 1f); return t * t * (3f - 2f * t) }
+                fun out(x: Float) = x < -20f * dpx || x > w + 20f * dpx
+                if (made.any { it.kind == BeadKind.KNOT }) {
+                    val a = x(thread.along.first() - 8f).coerceAtLeast(0f); val b = x(thread.along.last() + 8f).coerceAtMost(w)
+                    if (b > a) drawPath(Path().apply { moveTo(a, y(a)); for (n in 1..24) (a + (b - a) * n / 24).let { lineTo(it, y(it)) } }, Color(0xFF8A6038), style = Stroke(1.6f * u, cap = StrokeCap.Round))
+                } else for ((i, place) in thread.links) x(place).let { x ->
+                    if (!out(x)) drawBeadPicture(pictures[made[i].link], BY_DAY, Offset(x, y(x)), u * 0.9f, tilt(x), alpha = edge(x) * beadPresence((pos - i + 1f).coerceIn(0f, 1f), 0f))
+                }
+                val near = made.indices.filter { !out(x(thread.along[it])) }.sortedByDescending { abs(it - pos) }
+                for (i in made.indices) thread.joinAt(i)?.let(::x)?.let { x ->
+                    if (!out(x)) drawBeadByDay(pictures, made[i].before!!, Offset(x, y(x)), u, motion.swing, edge(x) * beadPresence((pos - i + 1f).coerceIn(0f, 1f), 0f), shadow)
+                }
+                for (i in near) {
+                    val piece = made[i]
+                    val x = x(thread.along[i])
+                    val at = Offset(x, y(x))
+                    val inHand = (1f - abs(i - pos)).coerceIn(0f, 1f)
+                    val dimmed = i in style.dimmed
+                    val alpha = edge(x) * if (dimmed) 0.24f else beadPresence((pos - i).coerceIn(0f, 1f), inHand)
+                    if (inHand > 0f && !dimmed) {
+                        val centre = at + Offset(0f, piece.ring * u)
+                        val r = (if (piece.hangs) 26f else piece.radius + 11f) * u
+                        drawCircle(Brush.radialGradient(0f to palette.gold.copy(alpha = 0.55f), 0.55f to palette.gold.copy(alpha = 0.34f), 1f to palette.gold.copy(alpha = 0f), center = centre, radius = r), r, centre, alpha = inHand)
+                    }
+                    val turn = when { piece.hangs -> motion.swing; piece.kind == BeadKind.LARGE -> tilt(x) + motion.rock; else -> tilt(x) + motion.rock * 0.35f }
+                    drawBeadByDay(pictures, piece, at, u * (1f + 0.24f * inHand), turn, alpha, shadow, mirrored = !piece.hangs && i % 2 == 1)
+                }
+                return@Canvas
+            }
             if (flat) {
                 // Catholic1's compact strand drapes toward the bead in hand.
                 // The primary-axis positions still drive taps and scrubbing.
@@ -820,9 +886,14 @@ fun RosaryLoopMap(
     style: BeadStyle = BeadStyle.Plain,
     /** The rosary's own shape (loop, medal, pendant) or, for other chaplets, one closed ring. */
     ring: Boolean = false,
-    gestureHaptics: Boolean = true
+    gestureHaptics: Boolean = true,
+    pieces: List<BeadPiece>? = null
 ) {
     if (beads.isEmpty()) return
+    val made = pieces?.takeIf { it.size == beads.size }
+    val pictures = rememberBeadPictures(made)
+    val shadow = beadShadow()
+    val gold = LocalAppDesign.current.palette.gold
     val inks = pearlInks()
     val density = LocalDensity.current
     val view = LocalView.current
@@ -870,7 +941,20 @@ fun RosaryLoopMap(
                     drawLine(if (prayed) inks.toldThread else inks.thread, Offset(g.centre.x, t), Offset(g.centre.x, b), stroke, StrokeCap.Round)
                 }
             }
-            beads.forEachIndexed { i, kind ->
+            if (made != null) {
+                made.forEachIndexed { i, piece ->
+                    val c = g.centres[i]
+                    val u = when (piece.kind) { BeadKind.CRUCIFIX -> g.crucifixHeight / 41f; BeadKind.MEDAL -> g.medal / 11f; BeadKind.LARGE -> if (piece.hangs) g.large / 11f else g.large / piece.radius; else -> g.small / 10f }
+                    val current = i == activeBead
+                    if (current) {
+                        val r = piece.radius * u + 9.dp.toPx()
+                        drawCircle(Brush.radialGradient(0f to gold.copy(alpha = 0.6f), 0.6f to gold.copy(alpha = 0.4f), 1f to gold.copy(alpha = 0f), center = c, radius = r), r, c)
+                    }
+                    // Along the ring, or down the pendant, as the thread goes through it.
+                    val turn = if (piece.hangs) 0f else g.angles[i]?.let { Math.toDegrees(it.toDouble()).toFloat() + 90f } ?: 90f
+                    drawBeadByDay(pictures, piece, c, u * if (current) 1.2f else 1f, turn, if (i in style.dimmed) 0.24f else beadPresence(if (i < activeBead) 1f else 0f, if (current) 1f else 0f), shadow, centred = true)
+                }
+            } else beads.forEachIndexed { i, kind ->
                 val c = g.centres[i]
                 val current = i == activeBead
                 val told = i < activeBead
@@ -909,11 +993,14 @@ fun RosaryLoopMap(
 /** A single adjustable control; the drawn 24 dp beads are not separate tap targets. */
 @Composable
 private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int) -> Unit,
-    modifier: Modifier, subSteps: Int, subIndex: Int, style: BeadStyle, gestureHaptics: Boolean, pitchDp: Dp = 24.dp, fitAll: Boolean = false) {
+    modifier: Modifier, subSteps: Int, subIndex: Int, style: BeadStyle, gestureHaptics: Boolean, pitchDp: Dp = 24.dp, fitAll: Boolean = false, pieces: List<BeadPiece>? = null) {
     if (beads.isEmpty()) return
     val inks = pearlInks()
     val inkOutline = LocalAppDesign.current.palette.textPrimary.copy(alpha = 0.55f)
     val lightDay = !LocalAppDesign.current.isDark
+    val pictures = rememberBeadPictures(pieces)
+    val shadow = beadShadow()
+    val gold = LocalAppDesign.current.palette.gold
     val view = LocalView.current
     val select by rememberUpdatedState(onSelect)
     val gestureStyle by rememberUpdatedState(style)
@@ -993,13 +1080,39 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
         val topInset = if (fitAll) (15.dp.toPx() - pitch / 2f).coerceAtLeast(0f) else 0f
         fun y(i: Int) = if (fitAll) topInset + (i + 0.5f) * pitch else centre + (i - position) * pitch
         fun opacity(y: Float) = if (fitAll) 1f else (minOf(y, size.height - y) / 20.dp.toPx()).coerceIn(0f, 1f)
-        for (i in 0 until beads.lastIndex) {
+        if (pieces != null) {
+            // Upright, the beads of a decade are strung closer: what they are made of shrinks with their spacing.
+            val u = minOf(pitch / 31f, 0.8.dp.toPx())
+            // The pictures lie along the thread and have the window at their left: turned over, they still have it there.
+            fun lean(y: Float) = -90f - Math.toDegrees(kotlin.math.atan2((xOf(y + 1f) - xOf(y - 1f)).toDouble(), 2.0)).toFloat()
+            for (i in 0 until beads.lastIndex) {
+                val a = y(i) + pieces[i].radius * u; val b = y(i + 1) - pieces[i + 1].radius * u
+                val mid = (a + b) / 2
+                if (b <= a || b < 0 || a > size.height) continue
+                drawBeadPicture(pictures[pieces[i].link], BY_DAY, Offset(xOf(mid), mid), u * 0.8f, lean(mid), mirrored = true, alpha = opacity(mid) * beadPresence((position - i).coerceIn(0f, 1f), 0f))
+            }
+            for (i in beads.indices.sortedByDescending { abs(it - position) }) {
+                val y = y(i)
+                if (y < -20.dp.toPx() || y > size.height + 20.dp.toPx()) continue
+                val piece = pieces[i]
+                val at = Offset(xOf(y), y)
+                val inHand = (1f - abs(i - position)).coerceIn(0f, 1f)
+                val dimmed = i in style.dimmed
+                if (inHand > 0f && !dimmed) {
+                    val r = (if (piece.hangs) 22f else piece.radius + 10f) * u
+                    drawCircle(Brush.radialGradient(0f to gold.copy(alpha = 0.55f), 0.55f to gold.copy(alpha = 0.34f), 1f to gold.copy(alpha = 0f), center = at, radius = r), r, at, alpha = inHand * opacity(y))
+                }
+                val scale = (if (piece.hangs) 0.74f else 1f) * (1f + 0.2f * inHand)
+                drawBeadByDay(pictures, piece, at, u * scale, if (piece.hangs) 0f else lean(y), opacity(y) * if (dimmed) 0.24f else beadPresence((position - i).coerceIn(0f, 1f), inHand), shadow, mirrored = !piece.hangs, centred = true)
+            }
+        }
+        if (pieces == null) for (i in 0 until beads.lastIndex) {
             val a = y(i); val b = y(i + 1)
             if (b < 0 || a > size.height) continue
             drawLine(if (i < position) inks.toldThread else inks.thread,
                 Offset(xOf(a), a), Offset(xOf(b), b), 1.dp.toPx(), StrokeCap.Round)
         }
-        beads.indices.forEach { i ->
+        if (pieces == null) beads.indices.forEach { i ->
             val y = y(i)
             if (y < -20.dp.toPx() || y > size.height + 20.dp.toPx()) return@forEach
             val emphasis = (1f - abs(i - position)).coerceIn(0f, 1f)

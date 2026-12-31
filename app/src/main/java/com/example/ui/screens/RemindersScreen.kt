@@ -296,6 +296,17 @@ fun RemindersScreen(
         }
     }
 
+    val fullScreenNotices: @Composable () -> Unit = {
+        FullScreenNoticesRow(
+            lang = lang,
+            onFirstEnable = {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission()) {
+                    notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            },
+            onSaved = { toast = it }
+        )
+    }
     // Entering from a tracked devotion places its own notice first, without
     // creating another setting or losing access to the remaining notices.
     val noticeContent: @Composable () -> Unit = {
@@ -339,6 +350,7 @@ fun RemindersScreen(
                 Column(Modifier.fillMaxWidth()) {
                     com.example.ui.components.SaveFailureNotice("reminders", lang)
                     com.example.ui.components.SaveFailureNotice("calendar-sync", lang)
+                    fullScreenNotices()
                     if (!notificationGranted || !exactAlarmGranted) {
                         AppBanner(lang.pick3("Permisos pendientes", "Permissions pending", "Permissões pendentes"),
                             lang.pick3("Activa notificaciones y alarmas exactas.", "Turn on notifications and exact alarms.", "Ative notificações e alarmes exatos."),
@@ -467,6 +479,13 @@ fun RemindersScreen(
                             )
                         }
                     }
+                }
+            }
+
+            item(key = "full_screen_notices") {
+                Column {
+                    fullScreenNotices()
+                    Spacer(Modifier.height(design.spacing.sectionGap - 8.dp))
                 }
             }
 

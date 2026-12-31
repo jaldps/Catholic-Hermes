@@ -1867,6 +1867,19 @@
     }
   },
   "reminders": {
+    "mass_today": {
+      "title": {
+        "es": "Misa de hoy",
+        "en": "Today’s Mass",
+        "pt": "Missa de hoje"
+      },
+      "body": {
+        "es": "Hoy: {{celebration}}. Reserva un momento para la Misa y lee antes sus lecturas.",
+        "en": "Today: {{celebration}}. Set aside time for Mass and read its readings beforehand.",
+        "pt": "Hoje: {{celebration}}. Reserve um momento para a Missa e leia antes as leituras."
+      },
+      "action": "BIBLE"
+    },
     "sunday_mass": {
       "title": {
         "es": "Misa del domingo",

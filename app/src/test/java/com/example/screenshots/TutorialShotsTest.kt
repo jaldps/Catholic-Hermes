@@ -277,6 +277,19 @@ abstract class TutorialShots(private val share: Int) {
                     "type" -> { write(rest.substringBefore(' '), spoken(rest.substringAfter(' '))); settle(900) }
                     "enter" -> { bringIntoView(rest).performImeAction(); settle(600) }
                     "back" -> { goBack(); settle(700) }
+                    // The full-screen window of a reminder, which the app opens as its own activity.
+                    "alert" -> {
+                        val id = rest.substringBefore(' ')
+                        val reminder = checkNotNull(com.example.data.reminders.ReminderCatalog.byId(id))
+                        val alert = com.example.ui.alerts.PrayerAlertModel(id, reminder.title(language.code), rest.substringAfter(' '), reminder.body(language.code), language, id, 0)
+                        while (windows().isNotEmpty()) { goBack(); settle(700) }
+                        compose.runOnUiThread { compose.activity.setContent {
+                            SanctaFidesTheme(designLanguage = initial.designLanguage, darkModeSetting = "DARK", reduceMotion = true) {
+                                com.example.ui.alerts.PrayerAlertScreen(alert, {}, {})
+                            }
+                        } }
+                        settle(1500); frame(null)
+                    }
                     "wait" -> settle(rest.toLong())
                     "tags" -> println("TAGS ${scene.id}: ${tags().joinToString(" ")}")
                     else -> error("Unknown command: $command")

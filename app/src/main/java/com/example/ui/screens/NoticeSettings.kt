@@ -37,6 +37,7 @@ import com.example.data.liturgy.CalendarRules
 import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.models.AppLanguage
 import com.example.data.notices.FridayPenance
+import com.example.data.notices.MassDays
 import com.example.data.notices.NoticeContext
 import com.example.data.notices.NoticeGroup
 import com.example.data.notices.NoticeMessage
@@ -74,6 +75,7 @@ internal fun noticeTitle(type: NoticeType, lang: AppLanguage): String = when (ty
     NoticeType.SEASON_WEEKLY -> lang.pick3("Propuesta de la semana", "This week's practice", "Proposta da semana")
     NoticeType.FEAST_EVE -> lang.pick3("Víspera de la fiesta", "Eve of the feast", "Véspera da festa")
     NoticeType.FEAST_DAY -> lang.pick3("Día de la fiesta", "Day of the feast", "Dia da festa")
+    NoticeType.MASS_TODAY -> lang.pick3("Misa de hoy", "Today’s Mass", "Missa de hoje")
     NoticeType.SUNDAY_MASS -> lang.pick3("Misa del domingo", "Sunday Mass", "Missa do domingo")
     NoticeType.HOLY_DAY_OF_OBLIGATION -> lang.pick3("Días de precepto", "Holy days of obligation", "Dias de preceito")
     NoticeType.FAST_ABSTINENCE -> lang.pick3("Ayuno y abstinencia", "Fasting and abstinence", "Jejum e abstinência")
@@ -95,9 +97,14 @@ internal fun noticeCadence(type: NoticeType, lang: AppLanguage): String = when (
     NoticeType.FAST_ABSTINENCE -> lang.pick3("La víspera", "The evening before", "Na véspera")
     NoticeType.NOVENA_DAY -> lang.pick3("Cada día, si hay una novena en curso", "Daily, while a novena is in progress", "Cada dia, se houver uma novena em curso")
     NoticeType.PLAN_DAY -> lang.pick3("Cada día, si hay un plan en curso", "Daily, while a plan is in progress", "Cada dia, se houver um plano em curso")
-    NoticeType.ROSARY_EVENING, NoticeType.EXAMEN_NIGHT -> lang.pick3("Cada día", "Every day", "Todos os dias")
+    NoticeType.MASS_TODAY, NoticeType.ROSARY_EVENING, NoticeType.EXAMEN_NIGHT -> lang.pick3("Cada día", "Every day", "Todos os dias")
     NoticeType.CONFESSION_GENTLE -> lang.pick3("Una vez al mes, el primer sábado", "Once a month, on the first Saturday", "Uma vez por mês, no primeiro sábado")
     NoticeType.FIRST_FRIDAY_SATURDAY -> lang.pick3("La víspera, si tienes una serie en curso", "The evening before, while a series is in progress", "Na véspera, se houver uma série em andamento")
+}
+
+internal fun massDaysLabel(days: MassDays, lang: AppLanguage): String = when (days) {
+    MassDays.DAILY -> lang.pick3("Cada día", "Every day", "Todos os dias")
+    MassDays.OBLIGATION -> lang.pick3("Domingos y días de precepto", "Sundays and holy days", "Domingos e dias de preceito")
 }
 
 private fun groupTitle(group: NoticeGroup, lang: AppLanguage) = when (group) {
@@ -127,11 +134,15 @@ private fun example(type: NoticeType, settings: NoticeSettings, lang: AppLanguag
     val sample = NoticeContext(CalendarRules(), settings.obligationDays.ifEmpty { ObligationDays.KEYS },
         NovenaNoticeData(com.example.data.models.LocalizedText("San José", "Saint Joseph", "São José"), 3),
         PlanNoticeData(com.example.data.models.LocalizedText("La Biblia en un año", "The Bible in a year", "A Bíblia em um ano"), 12),
-        settings.obligationFollowTransfer, settings.fridayPenance)
+        settings.obligationFollowTransfer, settings.fridayPenance, massDays = settings.massDays)
     val from = LiturgicalCalendar.today()
     val date = NoticeSelector.nextOccurrence(type, from, notices, sample) ?: return null
     return NoticeSelector.select(type, date, notices, sample, lang)
 }
+
+/** The same example outside the notice's own sheet, with nothing personal chosen. */
+internal fun noticeExample(type: NoticeType, lang: AppLanguage): NoticeMessage? =
+    runCatching { example(type, NoticeSettings(true, emptyMap(), emptySet()), lang) }.getOrNull()
 
 /**
  * The liturgical notices of the Reminders screen, in three groups (Tiempo litúrgico · Fiestas · Recordatorios). Each
@@ -197,7 +208,8 @@ internal fun NoticeSettingsSection(
                         if (chosen == 0) lang.pick3("Elige los días de tu país", "Choose local holy days", "Escolha os dias do seu país")
                         else lang.pick3("$chosen ${if (chosen == 1) "día elegido" else "días elegidos"}", "$chosen ${if (chosen == 1) "day" else "days"} chosen",
                             "$chosen ${if (chosen == 1) "dia escolhido" else "dias escolhidos"}")
-                    } else noticeCadence(type, lang)
+                    } else if (type == NoticeType.MASS_TODAY && settings?.massDays == MassDays.OBLIGATION) massDaysLabel(MassDays.OBLIGATION, lang)
+                    else noticeCadence(type, lang)
                     val fullScreen = noticeStyles[type.id] == ReminderStyle.INTRUSIVE
                     NoticeRow(
                         title = noticeTitle(type, lang),
@@ -235,8 +247,9 @@ internal fun NoticeSettingsSection(
         var minute by remember(open) { mutableIntStateOf(pref.minute) }
         // The catalog is parsed once and cached (normally already by the scheduler at start), so this is cheap.
         var fridayPenance by remember(open) { mutableStateOf(current.fridayPenance) }
-        val preview = remember(open, lang, current, fridayPenance) {
-            runCatching { example(open, current.copy(fridayPenance = fridayPenance), lang) }.getOrNull()
+        var massDays by remember(open) { mutableStateOf(current.massDays) }
+        val preview = remember(open, lang, current, fridayPenance, massDays) {
+            runCatching { example(open, current.copy(fridayPenance = fridayPenance, massDays = massDays), lang) }.getOrNull()
         }
         AppSheet(onDismiss = {
             sheetFor = null
@@ -256,37 +269,23 @@ internal fun NoticeSettingsSection(
                         FridayPenance.OTHER to lang.pick3("Otra penitencia u obra de caridad", "Another penance or work of charity", "Outra penitência ou obra de caridade"),
                         FridayPenance.OFF to lang.pick3("Sin aviso los viernes", "No Friday reminder", "Sem aviso às sextas-feiras")
                     )
-                    // The sheet already insets its content; cancel the group's own gutter so the
-                    // options line up with the title above.
-                    val gutter = design.spacing.gutter
-                    AppListGroup(Modifier.layout { measurable, constraints ->
-                        val g = gutter.roundToPx()
-                        val placeable = measurable.measure(constraints.copy(
-                            minWidth = constraints.maxWidth + 2 * g, maxWidth = constraints.maxWidth + 2 * g))
-                        layout(constraints.maxWidth, placeable.height) { placeable.place(-g, 0) }
-                    }.selectableGroup()) {
-                        options.forEachIndexed { index, (option, label) ->
-                            if (index > 0) AppDivider()
-                            val chosen = fridayPenance == option
-                            Row(
-                                Modifier.fillMaxWidth()
-                                    .selectable(selected = chosen, role = Role.RadioButton, onClick = { fridayPenance = option })
-                                    .testTag("notice_friday_${option.id}")
-                                    .heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(label, style = styles.body, color = p.textPrimary, modifier = Modifier.weight(1f))
-                                RadioButton(chosen, onClick = null, colors = RadioButtonDefaults.colors(
-                                    selectedColor = p.accent, unselectedColor = p.textSecondary
-                                ))
-                            }
-                        }
-                    }
+                    ChoiceGroup(options.map { (option, label) -> Triple(option, label, "notice_friday_${option.id}") }, fridayPenance) { fridayPenance = it }
                     Spacer(Modifier.height(8.dp))
                     Text(lang.pick3("Los viernes de Cuaresma conservan el aviso de abstinencia.",
                         "Fridays in Lent still have an abstinence reminder.",
                         "As sextas-feiras da Quaresma continuam com aviso de abstinência."),
                         style = styles.footnote, color = p.textSecondary)
+                    Spacer(Modifier.height(14.dp))
+                }
+                if (open == NoticeType.MASS_TODAY) {
+                    ChoiceGroup(MassDays.entries.map { Triple(it, massDaysLabel(it, lang), "notice_mass_${it.id}") }, massDays) { massDays = it }
+                    if (massDays == MassDays.OBLIGATION) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(lang.pick3("Los días de precepto son los que marcas en «Días de precepto».",
+                            "Holy days are the ones you tick in “Holy days of obligation”.",
+                            "Os dias de preceito são os que você marca em «Dias de preceito»."),
+                            style = styles.footnote, color = p.textSecondary)
+                    }
                     Spacer(Modifier.height(14.dp))
                 }
                 TimeWheel(hour = pref.hour, minute = pref.minute, is24h = is24h, lang = lang,
@@ -342,7 +341,11 @@ internal fun NoticeSettingsSection(
                             reschedule({ store.setFridayPenance(choice, h, m, enable) },
                                 lang.pick3("Aviso actualizado.", "Notice updated.", "Aviso atualizado."))
                         } else {
-                            reschedule({ store.setTime(open, h, m) }, lang.pick3("Horario actualizado.", "Time updated.", "Horário atualizado."))
+                            val mass = massDays
+                            reschedule({
+                                store.setTime(open, h, m)
+                                if (open == NoticeType.MASS_TODAY) store.setMassDays(mass)
+                            }, lang.pick3("Horario actualizado.", "Time updated.", "Horário atualizado."))
                         }
                     },
                     tag = "notice_save"
@@ -417,6 +420,39 @@ internal fun NoticeSettingsSection(
                     }
                 )
                 Spacer(Modifier.height(4.dp))
+            }
+        }
+    }
+}
+
+/** Radio rows in a list group, inside a sheet's padded column. */
+@Composable
+private fun <T> ChoiceGroup(options: List<Triple<T, String, String>>, selected: T, onSelect: (T) -> Unit) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    // The sheet already insets its content; cancel the group's own gutter so the
+    // options line up with the title above.
+    val gutter = design.spacing.gutter
+    AppListGroup(Modifier.layout { measurable, constraints ->
+        val g = gutter.roundToPx()
+        val placeable = measurable.measure(constraints.copy(
+            minWidth = constraints.maxWidth + 2 * g, maxWidth = constraints.maxWidth + 2 * g))
+        layout(constraints.maxWidth, placeable.height) { placeable.place(-g, 0) }
+    }.selectableGroup()) {
+        options.forEachIndexed { index, (option, label, tag) ->
+            if (index > 0) AppDivider()
+            val chosen = selected == option
+            Row(
+                Modifier.fillMaxWidth()
+                    .selectable(selected = chosen, role = Role.RadioButton, onClick = { onSelect(option) })
+                    .testTag(tag)
+                    .heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(label, style = LocalAppTextStyles.current.body, color = p.textPrimary, modifier = Modifier.weight(1f))
+                RadioButton(chosen, onClick = null, colors = RadioButtonDefaults.colors(
+                    selectedColor = p.accent, unselectedColor = p.textSecondary
+                ))
             }
         }
     }

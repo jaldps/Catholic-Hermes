@@ -1,10 +1,12 @@
 """Films the tutorial: the same texts and pictures, narrated, with the place to touch marked and a chapter per topic.
 
-Usage: python3 tools/tutorial/video.py es|en|pt [--draft] [--only topic,topic] [--model DIR] [--voice N]
+Usage: python3 tools/tutorial/video.py es|en|pt [--draft] [--only topic,topic] [--splice topic,topic] [--model DIR] [--voice N]
 Needs app/src/main/assets/tutorial/tutorial.json (build.py), the pictures in app/build/screenshots/tutorial/<lang>,
 ffmpeg, Pillow, numpy and sherpa-onnx with the Supertonic 3 files listed in data/audio/Supertonic.kt.
 The same files, byte for byte, are also in the npm packages @3sln/donki-lle-voice-multi, -2 and -3 (0.1.1), in base64
 pieces listed by voice.js: check them against the SHA-256 in Supertonic.kt before use.
+--splice films only the topics named and those the present video lacks, and copies the rest of it untouched: every topic
+starts on a key frame, in the half second of silence before its voice, so the cuts need no new encoding.
 --draft films without a voice, with the length the voice would have.
 Writes app/src/main/assets/tutorial/video_<lang>.mp4 and .json (or build/tutorial-video/draft_<lang>.mp4)."""
 import argparse, hashlib, json, re, subprocess, wave
@@ -244,8 +246,81 @@ def film(job):
     return out
 
 
+def soundtrack(shots, files):
+    """The scenes of one topic with their length, and its sound."""
+    scenes, audio = [], []
+    for look, source, place, text in shots:
+        if files:
+            with wave.open(str(files[text])) as w: sound = np.frombuffer(w.readframes(w.getnframes()), "<i2")
+        else: sound = np.zeros(int(len(text) / 15.5 * RATE), "<i2")
+        seconds = max(3.4 if place else 2.6, 0.45 + len(sound) / RATE + (0.85 if place else 0.65))
+        seconds = round(seconds * FPS) / FPS
+        samples = np.zeros(round(seconds * RATE), "<i2"); at = int(0.45 * RATE); samples[at:at + len(sound)] = sound
+        audio.append(samples)
+        scenes.append((card(*look[1:]) if look[0] == "card" else step_page(*look[1:]), source, place, seconds))
+    return scenes, np.concatenate(audio)
+
+
+SOUND = ["-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100", "-c:a", "aac", "-b:a", "32k"]
+
+
+def sing(path, samples):
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(samples.tobytes())
+
+
+def splice(lang, pieces, changed, a):
+    """Films the changed and new topics and puts them in their place in the present video, copying everything else."""
+    ffmpeg = ["ffmpeg", "-y", "-loglevel", "error"]
+    video = ASSETS / f"video_{lang}.mp4"
+    old = json.loads(video.with_suffix(".json").read_text())
+    order = sorted(old["starts"], key=old["starts"].get)
+    ends = dict(zip(order, [old["starts"][n] for n in order[1:]] + [old["duration"]]))
+    fresh = [ident for ident, _ in pieces if ident in changed or ident not in order]
+    kept = [ident for ident, _ in pieces if ident not in fresh]
+    assert kept == [n for n in order if n in kept], "a kept topic changed its place"
+    assert changed <= {ident for ident, _ in pieces}, changed
+    shots = {ident: s for ident, s in pieces if ident in fresh}
+    files = voices(list(dict.fromkeys(s[3] for v in shots.values() for s in v)), lang, a.model, a.voice)
+    jobs, sounds = [], {}
+    for ident in fresh:
+        scenes, sounds[ident] = soundtrack(shots[ident], files)
+        jobs.append((WORK / f"{lang}_new_{ident}.mp4", scenes))
+    print(f"{lang}: films {', '.join(fresh)}", flush=True)
+    with ProcessPoolExecutor(4) as pool: filmed = dict(zip(fresh, pool.map(film, jobs)))
+    parts, starts, clock, run = [], {}, 0, []
+
+    def copy_run():
+        """Neighbours that stay as they were leave in one piece, with no cut between them."""
+        if not run: return
+        start, end = old["starts"][run[0]], ends[run[-1]]
+        part = WORK / f"{lang}_part_{len(parts):02d}.ts"
+        # Seek a hair inside the first frame, so the key frame of the topic is the one taken.
+        subprocess.run([*ffmpeg, "-ss", f"{start / 1000 + 0.01:.3f}" if start else "0", "-i", video, "-t", f"{(end - start) / 1000 - 0.011:.3f}", "-c", "copy",
+            "-bsf:v", "h264_mp4toannexb", "-avoid_negative_ts", "make_zero", part], check=True)
+        parts.append((part, end - start)); run.clear()
+
+    for ident, _ in pieces:
+        starts[ident] = clock
+        if ident in fresh:
+            copy_run()
+            sound = WORK / f"{lang}_new.wav"; sing(sound, sounds[ident])
+            part = WORK / f"{lang}_part_{len(parts):02d}.ts"
+            subprocess.run([*ffmpeg, "-i", filmed[ident], "-i", sound, "-c:v", "copy", "-bsf:v", "h264_mp4toannexb", *SOUND, part], check=True)
+            length = round(len(sounds[ident]) / RATE * 1000); parts.append((part, length)); clock += length
+        else:
+            run.append(ident); clock += ends[ident] - old["starts"][ident]
+    copy_run()
+    listing = WORK / f"{lang}.txt"
+    listing.write_text("".join(f"file '{p}'\nduration {length / 1000:.3f}\n" for p, length in parts))
+    out = WORK / f"spliced_{lang}.mp4"
+    subprocess.run([*ffmpeg, "-f", "concat", "-safe", "0", "-i", listing, "-c", "copy", "-bsf:a", "aac_adtstoasc", "-movflags", "+faststart", out], check=True)
+    out.with_suffix(".json").write_text(json.dumps({"duration": clock, "starts": starts}))
+    print(out, f"{out.stat().st_size / 1e6:.1f} MB, {clock / 60000:.1f} min, {len(parts)} parts")
+
+
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("lang", choices=WORDS); a.add_argument("--draft", action="store_true"); a.add_argument("--only")
+    a = argparse.ArgumentParser(); a.add_argument("lang", choices=WORDS); a.add_argument("--draft", action="store_true"); a.add_argument("--only"); a.add_argument("--splice")
     a.add_argument("--model"); a.add_argument("--voice", type=int, default=2); a = a.parse_args()
     lang, i, say = a.lang, list(WORDS).index(a.lang), WORDS[a.lang]
     tutorial = json.loads((ASSETS / "tutorial.json").read_text("utf-8"))
@@ -265,33 +340,25 @@ def main():
                 shots.append((("step", chapter, title, s["text"][i], n, len(t["steps"])), str(blurred), s["at"][i], s["text"][i]))
             shots.append((("card", title, say["example"], [(None, t["example"][i])], None), None, None, f"{say['example']}: {t['example'][i]}"))
             pieces.append((t["id"], shots))
+    if a.splice is not None: return splice(lang, pieces, set(a.splice.split(",")) - {""}, a)
     WORK.mkdir(parents=True, exist_ok=True)
     texts = list(dict.fromkeys(s[3] for _, shots in pieces for s in shots))
     files = None if a.draft else voices(texts, lang, a.model, a.voice)
     jobs, audio, starts, clock = [], [], {}, 0.0
     for ident, shots in pieces:
-        scenes = []; starts[ident] = round(clock * 1000)
-        for look, source, place, text in shots:
-            if files:
-                with wave.open(str(files[text])) as w: sound = np.frombuffer(w.readframes(w.getnframes()), "<i2")
-            else: sound = np.zeros(int(len(text) / 15.5 * RATE), "<i2")
-            seconds = max(3.4 if place else 2.6, 0.45 + len(sound) / RATE + (0.85 if place else 0.65))
-            seconds = round(seconds * FPS) / FPS
-            samples = np.zeros(round(seconds * RATE), "<i2"); at = int(0.45 * RATE); samples[at:at + len(sound)] = sound
-            audio.append(samples); clock += seconds
-            page = card(*look[1:]) if look[0] == "card" else step_page(*look[1:])
-            scenes.append((page, source, place, seconds))
+        starts[ident] = round(clock * 1000)
+        scenes, sound = soundtrack(shots, files)
+        audio.append(sound); clock += sum(scene[3] for scene in scenes)
         jobs.append((WORK / f"{lang}_{len(jobs):03d}_{ident}.mp4", scenes))
     print(f"{lang}: {len(pieces)} topics, {clock / 60:.1f} min", flush=True)
     with ProcessPoolExecutor(4) as pool: parts = list(pool.map(film, jobs))
     listing = WORK / f"{lang}.txt"; listing.write_text("".join(f"file '{p}'\n" for p in parts))
     sound = WORK / f"{lang}.wav"
-    with wave.open(str(sound), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(np.concatenate(audio).tobytes())
+    sing(sound, np.concatenate(audio))
     trial = a.draft or only
     out = WORK / f"draft_{lang}.mp4" if trial else ASSETS / f"video_{lang}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", listing, "-i", sound, "-c:v", "copy",
-        "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100", "-c:a", "aac", "-b:a", "32k", "-movflags", "+faststart", out], check=True)
+        *SOUND, "-movflags", "+faststart", out], check=True)
     for p in parts: p.unlink()
     out.with_suffix(".json").write_text(json.dumps({"duration": round(clock * 1000), "starts": starts}))
     print(out, f"{out.stat().st_size / 1e6:.1f} MB")

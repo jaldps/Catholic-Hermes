@@ -253,9 +253,28 @@ Segunda forma de acompañar, a elección de la persona: una oración sola, ilumi
 - **Uso:** un toque sigue; la vela abre los controles unos segundos (fijos con TalkBack). Los textos largos van por párrafos: el que se reza, iluminado.
 - **Pasos: «Luz de la vela»** (elección del dueño entre seis; Rosario, coronillas y los rezos que van por pasos). «Anterior» y «Siguiente» ocupan todo el lado de la vela, 116 dp y el alto entero de su zona, sin fondo ni borde: una flecha, el nombre y la propia luz de la vela, que al tocar llega de golpe a ese lado y se apaga despacio. «Siguiente» va en oro. Si no cabe el nombre queda la flecha. El primero y el último se atenúan. «Siguiente» baja antes lo que falte por leer; con la voz activa pasa de oración.
 - **«Al inicio» y «Escuchar»**, dos iconos de 48 dp en una cápsula bajo «Década 1 de 5» (tumbado, a su lado). Tras «Al inicio» el mismo botón es «Deshacer» hasta avanzar. Al abrir los controles de la vela, todos dejan su lugar.
-- **Cuentas en un hilo que cede en el centro** (hasta 9 dp), como en la página del Rosario.
+- **Las cuentas:** el rosario de la persona (§5.11), con la luz desde donde está la llama. La cuenta en curso va siempre en el centro, crece un 22 % y tiene un halo cálido; al pasarla corre toda la sarta. Lo rezado tiene la luz y lo que falta espera en penumbra. Con reducción de movimiento, la cuenta llega sin animación.
 - **Vela y llama:** las elegidas en Mi oratorio (diez ceras y seis llamas). La luz mueve la imagen un 8 % como mucho; el texto y sus colores no cambian nunca.
 - **La página de debajo sigue siendo la dueña** del progreso, la voz y las cuentas.
+
+### 5.11 Mi rosario
+
+La persona elige de qué está hecho su rosario (`RosaryLook`, en Opciones → «Mi rosario»). Es el mismo en la página, en el mapa de la oración y a la luz de la vela.
+
+- **Enteros:** Olivo (de entrada), Joyas, Ébano y plata, Nácar, Lapislázuli y Minimalista, que es la sarta dibujada de siempre; a la luz de la vela, Minimalista se ve de olivo.
+- **Por partes:** cuentas pequeñas, cuentas grandes, crucifijo, Medalla Milagrosa (acuñada o con esmalte azul) y metal dorado o plateado.
+- **Joyas:** diamante, rubí, esmeralda, topacio azul y amatista, uno por misterio; cinco perlas que se alternan sin repetirse seguidas; crucifijo de oro y rubíes; la medalla de frente entre el crucifijo y las tres primeras, y su reverso donde empiezan las décadas.
+- **Piezas:** modeladas y trazadas en `tools/oratory_scene/beads.py` (los relieves de la medalla, en `medal.py`), con cuatro luces cada una: tres de la vela y la del día. `pack_beads.py` las deja en `assets/beads/`. No hay material de terceros.
+- **Movimiento** (`StrandMotion`): lo que cuelga se balancea sobre su argolla unos pocos grados y las cuentas grandes ceden un poco; se detiene solo. Sigue también al dedo que arrastra.
+- **Progreso:** lo rezado, entero; lo que falta, más pálido; la cuenta en curso, mayor y con halo de oro.
+- **Coronillas con color propio:** lo conservan, sobre una cuenta clara teñida. Las de nudos van en cordón.
+
+### 5.12 Avisos a pantalla completa
+
+- **Dónde.** Recordatorios, primera fila. Abre una hoja con un interruptor por aviso: Coronilla, Misa de hoy, novena y Rosario. La fila nombra los que están encendidos.
+- **Qué significa el interruptor.** Encendido: el aviso está activo y llega como ventana. Apagado: deja de ser ventana y, si estaba activo, sigue como notificación. El estilo también se cambia en la ficha de cada aviso.
+- **La ventana.** Paleta de noche, imagen con velo, título, hora y una cita con su fuente en tarjeta opaca. Dos botones: la acción (dorado, texto azul) y «Cerrar». La de la Misa dice «Para hoy» y «Ver las lecturas».
+- **Permiso.** Al encender uno sin «Mostrar sobre otras apps», se explica y se ofrece abrir los ajustes. Sin él llega igual con el teléfono bloqueado.
 
 ## 6. Iconos
 

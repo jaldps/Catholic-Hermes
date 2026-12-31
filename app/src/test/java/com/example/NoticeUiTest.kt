@@ -109,6 +109,25 @@ class NoticeUiTest {
         assertTrue(runBlocking { NoticeStore(app).settings.first() }.pref(NoticeType.SUNDAY_MASS).enabled)
     }
 
+    @Test fun theWindowIsChosenNoticeByNotice() {
+        launch(AppDestination.REMINDERS)
+        waitFor("reminders_screen")
+        val styles = com.example.data.reminders.ReminderStore(app)
+        runBlocking { styles.setNoticeStyle("mass_today", com.example.data.reminders.ReminderStyle.DISCREET) }
+        compose.onNodeWithTag("reminders_screen").performScrollToNode(hasTestTag("full_screen_notices"))
+        compose.onNodeWithTag("full_screen_notices", useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("full_screen_sheet")
+        fun mass() = runBlocking { NoticeStore(app).settings.first().pref(NoticeType.MASS_TODAY).enabled to styles.noticeStyles.first()["mass_today"] }
+        compose.onNodeWithTag("full_screen_mass_today", useUnmergedTree = true).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(15_000) { mass() == (true to com.example.data.reminders.ReminderStyle.INTRUSIVE) }
+        waitFor("overlay_permission_sheet")
+        compose.onNodeWithTag("overlay_permission_later", useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+        // Off takes the window away and leaves the notification.
+        compose.onNodeWithTag("full_screen_mass_today", useUnmergedTree = true).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(15_000) { mass() == (true to com.example.data.reminders.ReminderStyle.DISCREET) }
+        assertEquals(com.example.data.reminders.ReminderStyle.DISCREET, runBlocking { styles.noticeStyles.first() }["rosary_evening"])
+    }
+
     @Test fun holyDaysAskWhichDaysAndExplainTheConference() {
         launch(AppDestination.REMINDERS)
         waitFor("reminders_screen")

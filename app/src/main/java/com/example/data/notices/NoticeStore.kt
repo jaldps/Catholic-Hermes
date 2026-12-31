@@ -22,7 +22,8 @@ data class NoticeSettings(
     val prefs: Map<NoticeType, NoticePref>,
     val obligationDays: Set<String>,
     val obligationFollowTransfer: Boolean = false,
-    val fridayPenance: FridayPenance = FridayPenance.OFF
+    val fridayPenance: FridayPenance = FridayPenance.OFF,
+    val massDays: MassDays = MassDays.DAILY
 ) {
     fun pref(type: NoticeType): NoticePref = prefs[type] ?: NoticePref(false, type.defaultHour, type.defaultMinute)
     val anyEnabled: Boolean get() = prefs.values.any { it.enabled }
@@ -42,6 +43,7 @@ class NoticeStore(
         val OBLIGATION_DAYS = stringSetPreferencesKey("notice_obligation_days")
         val OBLIGATION_FOLLOW_TRANSFER = booleanPreferencesKey("notice_obligation_follow_transfer")
         val FRIDAY_PENANCE = stringPreferencesKey("notice_friday_penance")
+        val MASS_DAYS = stringPreferencesKey("notice_mass_days")
 
         fun parse(prefs: Preferences, available: Boolean = true): NoticeSettings = NoticeSettings(
             available = available,
@@ -56,7 +58,8 @@ class NoticeStore(
             },
             obligationDays = prefs[OBLIGATION_DAYS].orEmpty().filter { it in ObligationDays.KEYS }.toSet(),
             obligationFollowTransfer = prefs[OBLIGATION_FOLLOW_TRANSFER] == true,
-            fridayPenance = FridayPenance.fromId(prefs[FRIDAY_PENANCE])
+            fridayPenance = FridayPenance.fromId(prefs[FRIDAY_PENANCE]),
+            massDays = MassDays.fromId(prefs[MASS_DAYS])
         )
     }
 
@@ -74,6 +77,10 @@ class NoticeStore(
     suspend fun setTime(type: NoticeType, hour: Int, minute: Int) {
         require(hour in 0..23 && minute in 0..59)
         dataStore.edit { it[timeKey(type)] = "%02d:%02d".format(java.util.Locale.ROOT, hour, minute) }
+    }
+
+    suspend fun setMassDays(days: MassDays) {
+        dataStore.edit { it[MASS_DAYS] = days.id }
     }
 
     suspend fun setObligationDays(days: Set<String>, followTransfer: Boolean? = null) {

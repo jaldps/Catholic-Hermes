@@ -141,6 +141,11 @@ import com.example.ui.components.rememberLatinChoice
 import com.example.ui.components.BeadKind
 import com.example.ui.components.BeadReel
 import com.example.ui.components.RosaryLoopMap
+import com.example.ui.components.RosaryLook
+import com.example.ui.components.RosaryLookSheet
+import com.example.ui.components.RosaryPreset
+import com.example.ui.components.rosaryPieces
+import com.example.ui.components.BeadPiece
 import com.example.ui.design.AppSupportingPaneLayout
 import com.example.ui.design.AppPaneSide
 import com.example.ui.design.AppPaneWidth
@@ -1025,7 +1030,7 @@ internal fun countLine(step: GuideStep, lang: AppLanguage): String? =
 //
 // Artwork, progress, prayer and narration describe the same guide step.
 
-private enum class RosarySheet { MYSTERIES, OPTIONS, MYSTERY, VARIABLES, INFO, READING, ART_CREDIT }
+private enum class RosarySheet { MYSTERIES, OPTIONS, MYSTERY, VARIABLES, INFO, READING, ART_CREDIT, BEADS }
 
 /** The quiet "then …" line under the prayer text. */
 /** Title row to text, and text to the "then" line. */
@@ -1207,6 +1212,10 @@ fun RosaryScreen(
     val guide = when (spec.devotion) { Devotion.ROSARY -> rosaryGuide; Devotion.MERCY -> mercyGuide; Devotion.OTHER -> chapletGuide?.guide ?: mercyGuide }
     val index = session.stepIn(spec.devotion).coerceIn(0, guide.steps.lastIndex)
     val step = guide.steps[index]
+    // What the string is made of, for the page, the map and candlelight. The simple one is drawn, but not by candlelight.
+    val storedLook by preferences.rosaryLook.collectAsState(initial = null)
+    val look = remember(storedLook) { RosaryLook.fromStored(storedLook) }
+    val pieces = remember(guide, beadStyle, look) { rosaryPieces(guide.beads.map { it.kind }, guide.beads.indices.map { beadStyle.color(it) }, look) }
     // The Divine Mercy chaplet opens with the promise of the Hour of Mercy, under its first step.
     val showsMercyPromise = spec.devotion == Devotion.MERCY && index == 0
     val section = guide.sections.lastOrNull { it.index == step.section } ?: guide.sections.first()
@@ -1392,7 +1401,8 @@ fun RosaryScreen(
                 else if (bead == step.bead) playBeadFeedback(guide.beads[bead].kind == BeadKind.LARGE)
             },
             subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
-            style = beadStyle, flat = true, height = 48.dp, gestureHaptics = false,
+            style = beadStyle, flat = true, height = if (look.drawn) 48.dp else 62.dp, gestureHaptics = false,
+            pieces = pieces.takeUnless { look.drawn },
             modifier = Modifier.testTag(spec.reelTag).semantics {
                 contentDescription = listOfNotNull(where, step.name, count).joinToString(", ")
                 stateDescription = stepText
@@ -1497,6 +1507,7 @@ fun RosaryScreen(
                                 orientation = androidx.compose.foundation.gestures.Orientation.Vertical,
                                 flat = true, gestureHaptics = false,
                                 pitch = if (fitAll) fitPitch else 24.dp, fitAll = fitAll,
+                                pieces = if (look.drawn) null else remember(pieces, stripBeads) { stripBeads.map { pieces[it] } },
                                 modifier = Modifier.testTag(spec.reelTag).semantics {
                                     contentDescription = lang.pick("Cuentas de esta década", "This decade's beads", "Contas desta dezena") +
                                         ": " + lang.pick("cuenta ${at + 1} de ${stripBeads.size}", "bead ${at + 1} of ${stripBeads.size}", "conta ${at + 1} de ${stripBeads.size}") +
@@ -1547,7 +1558,8 @@ fun RosaryScreen(
     // Where the person was when they went back to the start by candlelight, until they go on.
     var restartedFrom by rememberSaveable(devotionKey) { mutableStateOf<Int?>(null) }
     LaunchedEffect(index) { if (index > 0) restartedFrom = null }
-    val beadsInHand = remember(guide, step.section) { guide.steps.filter { it.section == step.section }.map { it.bead }.distinct().sorted() }
+    // The whole string goes by over the flame; what is not prayed in this devotion is left out.
+    val string = remember(guide) { guide.steps.map { it.bead }.distinct().sorted() }
     CandlelightPrayer(candle, lang, CandlelightPage(
         key = prayerKey,
         artAsset = artPath,
@@ -1563,9 +1575,8 @@ fun RosaryScreen(
             if (showsMercyPromise) CandlePart("promise") { MercyHourPromise(lang, Modifier.padding(top = 12.dp)) } else null
         ),
         beads = CandleBeads(
-            beadsInHand.indexOf(step.bead).coerceAtLeast(0),
-            beadsInHand.map { guide.beads.getOrNull(it)?.kind ?: BeadKind.SMALL },
-            beadsInHand.map { beadStyle.color(it) }
+            string.indexOf(step.bead).coerceAtLeast(0),
+            remember(string, pieces) { string.mapNotNull { pieces.getOrNull(it) } }
         ),
         onPrevious = if (index > 0) ({ go(index - 1) }) else null,
         onNext = if (index < guide.steps.lastIndex) ({ go(index + 1) }) else null,
@@ -1604,6 +1615,8 @@ fun RosaryScreen(
             instructionsOn = instructionsOn,
             onToggleInstructions = { dispatch(RosaryEvent.ToggleInstructions) },
             onReading = { sheet = RosarySheet.READING },
+            look = look, pieces = pieces,
+            onBeads = { sheet = RosarySheet.BEADS },
             onCandlelight = if (candle.open) null else ({ sheet = null; candle.enter() }),
             onOpenCatalogue = { sheet = null; onOpenChaplets() },
             onGo = { target ->
@@ -1655,6 +1668,7 @@ fun RosaryScreen(
             onDismiss = { sheet = null }
         )
         RosarySheet.READING -> PrayerReadingSheet(lang) { sheet = null }
+        RosarySheet.BEADS -> RosaryLookSheet(lang, look, { chosen -> scope.launch { preferences.setRosaryLook(chosen.stored) } }) { sheet = null }
         RosarySheet.ART_CREDIT -> AppSheet(
             onDismiss = { sheet = null }, title = lang.pick("Créditos de la imagen", "Image credits", "Créditos da imagem")
         ) {
@@ -1946,12 +1960,7 @@ private fun LandscapeMeditation(step: GuideStep, lang: AppLanguage) {
 private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
     val p = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
-    val quote = when (lang) {
-        AppLanguage.ES -> "«A las tres de la tarde implora Mi misericordia, especialmente para los pecadores; y aunque sea por un brevísimo momento, sumérgete en Mi Pasión, particularmente en Mi abandono en el momento de la agonía. Esta es la hora de la gran misericordia para todo el mundo. Te permitiré penetrar en Mi tristeza mortal. En esta hora no negaré nada al alma que Me pida por los méritos de Mi Pasión»"
-        AppLanguage.EN -> "“At three o’clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. I will allow you to enter into My mortal sorrow. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion”"
-        AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. […] Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»"
-    }
-    val source = lang.pick("Diario de Santa Faustina, 1320", "Diary of Saint Faustina, 1320", "Diário de Santa Faustina, 1320")
+    val (quote, source) = com.example.ui.alerts.PrayerAlertContent.mercyHour(lang)
     // The chaplet's own promises, each with its own number of the Diary. 811 speaks of the hour of death.
     val chapletQuote = when (lang) {
         AppLanguage.ES -> "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte» (687)\n\n«Defenderé como Mi gloria a cada alma que rece esta coronilla en la hora de la muerte» (811)"
@@ -2469,6 +2478,9 @@ private fun OptionsSheet(
     instructionsOn: Boolean,
     onToggleInstructions: () -> Unit,
     onReading: () -> Unit,
+    look: RosaryLook,
+    pieces: List<BeadPiece>,
+    onBeads: () -> Unit,
     onCandlelight: (() -> Unit)?,
     onOpenCatalogue: () -> Unit,
     onGo: (Int) -> Unit,
@@ -2484,6 +2496,9 @@ private fun OptionsSheet(
     val settings: @Composable () -> Unit = {
         AppListGroup {
             if (onCandlelight != null) AppListRow(candlelightLabel(lang), onClick = onCandlelight, modifier = Modifier.testTag("rosary_candlelight"))
+            if (guide.beads.isNotEmpty()) AppListRow(lang.pick("Mi rosario", "My rosary", "Meu terço"),
+                trailingText = RosaryPreset.of(look)?.label(lang) ?: lang.pick("A mi gusto", "My own", "Do meu jeito"),
+                onClick = onBeads, modifier = Modifier.testTag("rosary_look"))
             AppListRow(
                 title = lang.pick("Guía de oración", "Prayer guidance", "Guia de oração"),
                 trailingText = if (instructionsOn) lang.pick("Activa", "On", "Ativo") else lang.pick("Inactiva", "Off", "Desativado"),
@@ -2591,7 +2606,8 @@ private fun OptionsSheet(
                 onSelectBead = { bead -> guide.firstStepOn(bead).takeIf { it >= 0 }?.let(onGo) },
                 modifier = m.testTag("rosary_loop_map"),
                 style = beadStyle,
-                ring = spec.ringMap, gestureHaptics = false
+                ring = spec.ringMap, gestureHaptics = false,
+                pieces = pieces.takeUnless { look.drawn }
             )
         }
         if (guide.beads.isEmpty()) Unit

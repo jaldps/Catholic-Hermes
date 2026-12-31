@@ -63,13 +63,27 @@ s Elige gozosos, dolorosos, gloriosos o luminosos. | Choose Joyful, Sorrowful, G
 e En un viaje, toca ▶ y responde en voz alta mientras la voz guía las decenas. | In the car, tap ▶ and answer aloud while the voice leads the decades. | No carro, toque em ▶ e responda em voz alta enquanto a voz conduz as dezenas.
 @rosary_options ROSARY
 t Opciones del Rosario | Rosary options | Opções do Terço
-w Elige las voces, el latín, la letra y cómo vibra el teléfono. | Choose the voices, the Latin, the text and how the phone vibrates. | Escolha as vozes, o latim, a letra e como o celular vibra.
+w Elige las voces, el latín, cómo vibra el teléfono y de qué está hecho tu rosario. | Choose the voices, the Latin, how the phone vibrates and what your rosary is made of. | Escolha as vozes, o latim, como o celular vibra e de que é feito o seu terço.
 y Para rezarlo a tu manera, incluso sin mirar la pantalla. | To pray it your way, even without looking at the screen. | Para rezar do seu jeito, mesmo sem olhar para a tela.
 s En el Rosario, toca el icono de ajustes, abajo a la derecha. | In the Rosary, tap the settings icon at the bottom right. | No Terço, toque no ícone de ajustes, embaixo à direita.
 s Voces: ambas partes, solo la guía o solo la respuesta. Tú rezas la otra. | Voices: both parts, only the leader or only the response. You pray the other. | Vozes: as duas partes, só o guia ou só a resposta. Você reza a outra.
 s Toca Texto en latín para ver también el latín. | Tap Latin text to see the Latin as well. | Toque em Texto em latim para ver também o latim.
 s La vibración avisa de cada cuenta grande: Larga, o Por número, con tantos toques como el misterio. | The vibration marks each large bead: Long, or Counted, with as many pulses as the mystery. | A vibração avisa cada conta grande: Longa, ou Por número, com tantos toques quanto o mistério.
+s Toca Mi rosario para cambiar sus cuentas, el crucifijo, la medalla y la cadena. | Tap My rosary to change its beads, crucifix, medal and chain. | Toque em Meu terço para mudar as contas, o crucifixo, a medalha e a corrente.
+s Elige uno entero: olivo, joyas, ébano y plata, nácar, lapislázuli o minimalista. | Choose a whole one: olive wood, jewels, ebony and silver, mother-of-pearl, lapis lazuli or minimalist. | Escolha um inteiro: oliveira, joias, ébano e prata, madrepérola, lápis-lazúli ou minimalista.
+s O arma el tuyo, parte por parte. Lo verás también a la luz de la vela. | Or make your own, part by part. You will see it by candlelight as well. | Ou monte o seu, parte por parte. Você o verá também à luz da vela.
 e Con el teléfono en el bolsillo: voz en «Guía» y tú respondes; la vibración te dice por qué misterio vas. | With the phone in your pocket: set the voice to “Leader” and you answer; the vibration tells you which mystery you are on. | Com o celular no bolso: voz em «Guia» e você responde; a vibração diz em que mistério você está.
+@candlelight ROSARY
+t Rezar a la luz de la vela | Pray by candlelight | Rezar à luz da vela
+w Oscurece la pantalla y deja solo la oración, tus cuentas y una vela encendida. | Darkens the screen and leaves only the prayer, your beads and a lit candle. | Escurece a tela e deixa só a oração, as suas contas e uma vela acesa.
+y Para rezar sin nada alrededor que te distraiga. | To pray with nothing around to distract you. | Para rezar sem nada em volta que distraia você.
+s En el Rosario o en una coronilla, toca Opciones. | In the Rosary or in a chaplet, tap Options. | No Terço ou em outra coroa, toque em Opções.
+s Toca Rezar a la luz de la vela. También está en las oraciones y en las novenas. | Tap Pray by candlelight. Prayers and novenas have it too. | Toque em Rezar à luz da vela. Também está nas orações e nas novenas.
+s Toca a la derecha de la vela para seguir, y a la izquierda para volver. | Tap to the right of the candle to go on, and to the left to go back. | Toque à direita da vela para seguir, e à esquerda para voltar.
+s El botón pequeño ▶ lee la oración en voz alta. La flecha circular te lleva al inicio. | The small ▶ button reads the prayer aloud. The circular arrow takes you to the start. | O botão pequeno ▶ lê a oração em voz alta. A seta circular leva você ao início.
+s Toca la vela para abrir la luz, la música y la letra. | Tap the candle to open the light, the music and the text. | Toque na vela para abrir a luz, a música e a letra.
+s Sube o baja la luz, y pon música suave si te ayuda. | Turn the light up or down, and add soft music if it helps. | Aumente ou diminua a luz, e ponha música suave se ajudar.
+e De noche, en tu cuarto: el Rosario a la luz de la vela, con la música baja. | At night, in your room: the Rosary by candlelight, with soft music. | À noite, no seu quarto: o Terço à luz da vela, com a música baixa.
 @rosary_help ROSARY
 t Ayudas para rezar el Rosario | Help while praying the Rosary | Ajudas para rezar o Terço
 w Una guía que explica cada oración, el mapa de las cuentas, la letra y el botón para volver a empezar. | Guidance that explains each prayer, the map of the beads, the text size and a button to start over. | Um guia que explica cada oração, o mapa das contas, a letra e o botão para recomeçar.

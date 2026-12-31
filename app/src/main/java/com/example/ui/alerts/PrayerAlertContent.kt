@@ -34,8 +34,8 @@ internal data class BundledVerse(
 /**
  * What the full-screen prayer alert shows besides the title and the time: a background from the works already in
  * the app, and one supporting line. Every line is text the app already carries with a known source, never a new
- * phrase: the Divine Mercy chaplet's promise exactly as the Rosary screen quotes it (Diary of Saint Faustina, 687 and
- * 811), and verses copied verbatim from the bundled Bibles (Biblia Platense, Douay-Rheims-Challoner, Matos Soares),
+ * phrase: the words on the Hour of Mercy exactly as the Rosary screen quotes them (Diary of Saint Faustina, 1320),
+ * and verses copied verbatim from the bundled Bibles (Biblia Platense, Douay-Rheims-Challoner, Matos Soares),
  * each with its reference. An id with no verified text shows no line.
  */
 object PrayerAlertContent {
@@ -98,20 +98,32 @@ object PrayerAlertContent {
         referenceEs = "Hch 1,14", referenceEn = "Acts 1:14", referencePt = "At 1,14"
     )
 
-    /** Every verse used, so a test can check each one against the bundled Bible files. */
-    internal val VERSES: List<BundledVerse> get() = listOf(LUKE_1_38, LUKE_1_28, MARK_1_35, LUKE_24_29, LUKE_11_28, ACTS_1_14)
+    /** Acts 2:42, copied verbatim from the bundled Bibles (assets/bible/bible_xx.json, «act» 2:42). */
+    internal val ACTS_2_42 = BundledVerse(
+        book = "act", chapter = 2, verse = 42,
+        es = "Ellos perseveraban en la doctrina de los apóstoles y en la comunión, en la fracción del pan y en las oraciones.",
+        en = "And they were persevering in the doctrine of the apostles and in the communication of the breaking of bread and in prayers.",
+        pt = "Perseveravam na doutrina dos Apóstolos, nas reuniões comuns, na fracção do pão e nas orações.",
+        referenceEs = "Hch 2,42", referenceEn = "Acts 2:42", referencePt = "At 2,42"
+    )
 
-    /** The chaplet's own promise, word for word as RosaryScreen's MercyHourPromise shows it, with its source. */
-    private fun chapletPromise(language: AppLanguage): PrayerAlertLine = when (language) {
+    /** Every verse used, so a test can check each one against the bundled Bible files. */
+    internal val VERSES: List<BundledVerse> get() = listOf(LUKE_1_38, LUKE_1_28, MARK_1_35, LUKE_24_29, LUKE_11_28, ACTS_1_14, ACTS_2_42)
+
+    /**
+     * The Lord's words on three o'clock, the Hour of Mercy (Diary of Saint Faustina, 1320). One text for the chaplet's
+     * window and for the promises card of the Rosary screen.
+     */
+    internal fun mercyHour(language: AppLanguage): PrayerAlertLine = when (language) {
         AppLanguage.ES -> PrayerAlertLine(
-            "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte […] Defenderé como Mi propia gloria a cada alma que rece esta coronilla»",
-            "Diario de Santa Faustina, 687 y 811")
+            "«A las tres de la tarde implora Mi misericordia, especialmente para los pecadores; y aunque sea por un brevísimo momento, sumérgete en Mi Pasión, particularmente en Mi abandono en el momento de la agonía. Esta es la hora de la gran misericordia para todo el mundo. Te permitiré penetrar en Mi tristeza mortal. En esta hora no negaré nada al alma que Me pida por los méritos de Mi Pasión»",
+            "Diario de Santa Faustina, 1320")
         AppLanguage.EN -> PrayerAlertLine(
-            "“Whoever will recite it will receive great mercy at the hour of death […] I will defend as My own glory every soul that will say this chaplet”",
-            "Diary of Saint Faustina, 687 and 811")
+            "“At three o’clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. I will allow you to enter into My mortal sorrow. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion”",
+            "Diary of Saint Faustina, 1320")
         AppLanguage.PT -> PrayerAlertLine(
-            "«Quem quer que a recite receberá grande misericórdia na hora da morte […] Defenderei como Minha própria glória cada alma que recitar este terço»",
-            "Diário de Santa Faustina, 687 e 811")
+            "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. […] Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»",
+            "Diário de Santa Faustina, 1320")
     }
 
     /**
@@ -120,7 +132,7 @@ object PrayerAlertContent {
      */
     fun lineFor(id: String, language: String): PrayerAlertLine? {
         val lang = AppLanguage.fromCode(language)
-        if (id == "coronilla") return chapletPromise(lang)
+        if (id == "coronilla") return mercyHour(lang)
         val verse = when {
             id.startsWith("angelus_") -> LUKE_1_38
             id == "rosary" || id == "rosary_evening" -> LUKE_1_28
@@ -128,6 +140,7 @@ object PrayerAlertContent {
             id == "night_prayer" || id == "examen_night" -> LUKE_24_29
             id == "daily_reading" || id == "plan_day" -> LUKE_11_28
             id == "novena_day" -> ACTS_1_14
+            id == "mass_today" -> ACTS_2_42
             else -> null
         } ?: return null
         return PrayerAlertLine(verse.text(lang), verse.source(lang))
@@ -141,6 +154,7 @@ object PrayerAlertContent {
         id == "morning_prayer" -> "heroes/sunrise_mountains.jpg"
         id == "night_prayer" || id == "examen_night" -> "heroes/church_window_light.jpg"
         id == "novena_day" -> "heroes/votive_candles.jpg"
+        id == "mass_today" -> "heroes/mysteries/luminous_5_eucharist.jpg"
         else -> "heroes/cathedral_dome.jpg"
     }
 }

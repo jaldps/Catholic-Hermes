@@ -172,11 +172,11 @@ class PrayerAlertTest {
 
     @Test fun everySupportingLineHasASourceAndTheVersesMatchTheBundledBibles() {
         for (lang in listOf("es", "en", "pt")) {
-            for (id in ReminderCatalog.DEFAULTS.map { it.id } + listOf("novena_day", "rosary_evening", "examen_night", "plan_day")) {
+            for (id in ReminderCatalog.DEFAULTS.map { it.id } + listOf("mass_today", "novena_day", "rosary_evening", "examen_night", "plan_day")) {
                 val line = PrayerAlertContent.lineFor(id, lang)
                 assertNotNull("$id/$lang", line)
                 assertTrue(line!!.text.isNotBlank() && line.source.isNotBlank())
-                assertTrue(app.assets.list("heroes")!!.contains(PrayerAlertContent.backgroundFor(id).removePrefix("heroes/")))
+                assertTrue(app.assets.open(PrayerAlertContent.backgroundFor(id)).use { it.read() >= 0 })
             }
             assertNull(PrayerAlertContent.lineFor("sunday_mass", lang))
             val raw = app.assets.open("bible/bible_$lang.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -186,7 +186,7 @@ class PrayerAlertTest {
                 assertTrue("${verse.book} ${verse.chapter}:${verse.verse} ($lang) must be the bundled text", raw.contains("\"$escaped\""))
             }
         }
-        assertTrue(PrayerAlertContent.lineFor("coronilla", "es")!!.source.contains("687"))
+        assertTrue(PrayerAlertContent.lineFor("coronilla", "es")!!.source.contains("1320"))
     }
 
     @Test fun windowShowsTitleTimeLineAndBothButtonsInEachLanguage() {
