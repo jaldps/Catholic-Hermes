@@ -255,7 +255,8 @@ object NoticeSelector {
                 // The Church celebrates no Mass on Good Friday, nor by day on Holy Saturday.
                 if (!due || day.lectionaryKey in DAYS_WITHOUT_MASS) null
                 else notices.reminders[type.id]?.let { text ->
-                    message(type.id, text) { it.replace("{{celebration}}", day.title.get(language)) }
+                    message(type.id, text) { it.replace("{{celebration}}",
+                        day.title.get(language).removePrefix(CelebrationRank.OPTIONAL_MEMORIAL.displayName.get(language) + ": ")) }
                 }
             }
             NoticeType.SUNDAY_MASS -> if (date.isoDayOfWeek != 6) null

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -203,7 +204,8 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
     ) {
         if (background != null) {
             // Decorative: the words below carry everything the painting suggests.
-            Image(background, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Image(background, contentDescription = null, contentScale = ContentScale.Crop,
+                alignment = PrayerAlertContent.focusOf(model.id), modifier = Modifier.fillMaxSize())
         }
         Box(
             Modifier
@@ -216,7 +218,10 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                     )
                 )
         )
-        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+        // The two answers stay in place; only the words scroll when they do not fit.
+        val lying = com.example.ui.design.appIsLandscapePhone()
+        Column(Modifier.fillMaxSize().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
             val viewport = maxHeight
             Column(
                 Modifier
@@ -229,7 +234,7 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = viewport)
-                        .padding(horizontal = 28.dp, vertical = 24.dp),
+                        .padding(start = 28.dp, end = 28.dp, top = 24.dp),
                     verticalArrangement = Arrangement.Bottom,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -261,7 +266,8 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                                 modifier = Modifier.testTag("prayer_alert_time")
                             )
                         }
-                        if (model.body.isNotBlank() && model.body != model.title) {
+                        // The chaplet's line only says its name again, and the quotation says why.
+                        if (model.body.isNotBlank() && model.body != model.title && model.id != "coronilla") {
                             Spacer(Modifier.height(8.dp))
                             Text(model.body, style = styles.subhead, color = Color.White.copy(alpha = 0.86f),
                                 modifier = Modifier.testTag("prayer_alert_body"))
@@ -276,31 +282,24 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                                     modifier = Modifier.testTag("prayer_alert_source"))
                             }
                         }
-                        Spacer(Modifier.height(24.dp))
-                        val openLabel = if (mass) lang.pick3("Ver las lecturas", "See the readings", "Ver as leituras")
-                            else lang.pick3("Ir a la oración", "Go to the prayer", "Ir para a oração")
-                        val closeLabel = lang.pick3("Cerrar", "Close", "Fechar")
-                        AppPrimaryCapsule(
-                            label = openLabel,
-                            onClick = onOpenPrayer,
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .semantics { contentDescription = "$openLabel: ${model.title}" },
-                            tag = "prayer_alert_open"
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        AppSecondaryCapsule(
-                            label = closeLabel,
-                            onClick = onClose,
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .semantics { contentDescription = closeLabel },
-                            fillWidth = true,
-                            tag = "prayer_alert_close"
-                        )
                     }
                 }
             }
+        }
+        val openLabel = if (mass) lang.pick3("Ver las lecturas", "See the readings", "Ver as leituras")
+            else lang.pick3("Ir a la oración", "Go to the prayer", "Ir para a oração")
+        val closeLabel = lang.pick3("Cerrar", "Close", "Fechar")
+        val open: @Composable (Modifier) -> Unit = {
+            AppPrimaryCapsule(label = openLabel, onClick = onOpenPrayer,
+                modifier = it.heightIn(min = 48.dp).semantics { contentDescription = "$openLabel: ${model.title}" }, tag = "prayer_alert_open")
+        }
+        val close: @Composable (Modifier) -> Unit = {
+            AppSecondaryCapsule(label = closeLabel, onClick = onClose,
+                modifier = it.heightIn(min = 48.dp).semantics { contentDescription = closeLabel }, fillWidth = true, tag = "prayer_alert_close")
+        }
+        val answers = Modifier.padding(horizontal = 28.dp).padding(top = if (lying) 12.dp else 20.dp, bottom = if (lying) 12.dp else 24.dp).widthIn(max = 560.dp).fillMaxWidth()
+        if (lying) Row(answers, horizontalArrangement = Arrangement.spacedBy(12.dp)) { open(Modifier.weight(1f)); close(Modifier.weight(1f)) }
+        else Column(answers, verticalArrangement = Arrangement.spacedBy(10.dp)) { open(Modifier); close(Modifier) }
         }
     }
 }

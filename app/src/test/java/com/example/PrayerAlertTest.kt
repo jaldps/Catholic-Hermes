@@ -92,7 +92,7 @@ class PrayerAlertTest {
         assertEquals(ReminderCatalog.DEFAULTS.map { it.id }.toSet(), styles.keys)
         assertTrue(styles.values.all { it == ReminderStyle.DISCREET })
         assertTrue(store.noticeStyles.first().values.all { it == ReminderStyle.DISCREET })
-        assertEquals(setOf("novena_day", "rosary_evening", "examen_night", "plan_day"), store.noticeStyles.first().keys)
+        assertEquals(setOf("mass_today", "novena_day", "rosary_evening", "examen_night", "plan_day"), store.noticeStyles.first().keys)
 
         store.setStyle("coronilla", ReminderStyle.INTRUSIVE)
         store.setNoticeStyle("novena_day", ReminderStyle.INTRUSIVE)
@@ -211,11 +211,11 @@ class PrayerAlertTest {
             compose.onNodeWithText(words.first).assertIsDisplayed()
             compose.onNodeWithTag("prayer_alert_time").assertIsDisplayed()
             compose.onNodeWithTag("prayer_alert_source").performScrollTo()
-            compose.onNodeWithText(words.second).performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText(words.third).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText(words.second).assertIsDisplayed()
+            compose.onNodeWithText(words.third).assertIsDisplayed()
         }
-        compose.onNodeWithTag("prayer_alert_open").performScrollTo().performClick()
-        compose.onNodeWithTag("prayer_alert_close").performScrollTo().performClick()
+        compose.onNodeWithTag("prayer_alert_open").performClick()
+        compose.onNodeWithTag("prayer_alert_close").performClick()
         assertEquals(1, opened)
         assertEquals(1, closed)
     }

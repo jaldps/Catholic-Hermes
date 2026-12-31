@@ -146,6 +146,13 @@ object PrayerAlertContent {
         return PrayerAlertLine(verse.text(lang), verse.source(lang))
     }
 
+    /** What the picture must keep when the screen cuts it: the beads at one side, the Lord's face at the top. */
+    fun focusOf(id: String): androidx.compose.ui.Alignment = when (id) {
+        "rosary", "rosary_evening" -> androidx.compose.ui.BiasAlignment(-0.58f, -0.4f)
+        "coronilla" -> androidx.compose.ui.BiasAlignment(0f, -1f)
+        else -> androidx.compose.ui.Alignment.Center
+    }
+
     /** A bundled hero image that fits the prayer; the window veils it for legibility. */
     fun backgroundFor(id: String): String = when {
         id.startsWith("angelus_") -> "heroes/mary_statue.jpg"
