@@ -42,6 +42,7 @@ import com.example.ui.AppDestination
 import com.example.ui.MainApp
 import com.example.ui.theme.SanctaFidesTheme
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -67,7 +68,10 @@ class NoticeUiTest {
 
     @After fun close() {
         compose.runOnUiThread { compose.activity.setContent {} }
-        compose.waitForIdle(); runBlocking { PersonalDataCommands.awaitIdle() }
+        compose.waitForIdle()
+        // A write may still have to answer on the main thread: let it run while waiting, instead of blocking it.
+        val idle = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default).async { PersonalDataCommands.awaitIdle() }
+        compose.waitUntil(30_000) { shadowOf(android.os.Looper.getMainLooper()).idle(); idle.isCompleted }
         Thread.sleep(300)
         tts?.release(); repo?.close(); db?.close()
     }
