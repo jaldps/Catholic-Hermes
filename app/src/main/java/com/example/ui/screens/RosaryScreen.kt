@@ -1566,6 +1566,7 @@ fun RosaryScreen(
         ),
         onPrevious = if (index > 0) ({ go(index - 1) }) else null,
         onNext = if (index < guide.steps.lastIndex) ({ go(index + 1) }) else null,
+        onRestart = { restart() },
         listening = narration.isSpeaking,
         preparing = preparingVoice,
         onListen = { toggleNarration() },

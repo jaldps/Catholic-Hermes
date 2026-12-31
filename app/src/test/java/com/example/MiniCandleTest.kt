@@ -71,7 +71,7 @@ class MiniCandleTest {
                         CandlelightPrayer(candle, AppLanguage.ES, CandlelightPage(
                             key = step, artAsset = null, title = "Paso $step", byParagraph = paragraphs > 1,
                             parts = List(paragraphs) { i -> CandlePart(i) { Text("Párrafo $i", Modifier.height(60.dp)) } },
-                            onPrevious = if (step > 0) ({ step-- }) else null, onNext = if (step < 2) ({ step++ }) else null,
+                            onPrevious = if (step > 0) ({ step-- }) else null, onNext = if (step < 2) ({ step++ }) else null, onRestart = { step = 0 },
                             onListen = {}
                         ))
                     }
@@ -184,6 +184,26 @@ class MiniCandleTest {
         for (key in listOf("candlelight_previous", "candlelight_listen", "candlelight_next")) compose.onNodeWithTag(key).assertWidthIsAtLeast(48.dp)
         // The first page has nothing before it: the button waits, dimmed.
         compose.onNodeWithTag("candlelight_previous").assertIsNotEnabled()
+    }
+
+    @Test fun byStepsTheKeysStayInSightAndDoWhatTheySay() {
+        OratoryAmbience.chooseCompany(OratoryCompany.CANDLELIGHT)
+        show()
+        for (key in listOf("restart", "previous", "next", "listen")) compose.onNodeWithTag("candlelight_step_$key").assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        // Nothing before the first step: a tap there does not go on either.
+        compose.onNodeWithTag("candlelight_step_previous").assertIsNotEnabled().performTouchInput { click() }
+        assertEquals(0, step)
+        repeat(2) { compose.onNodeWithTag("candlelight_step_next").performClick() }
+        assertEquals(2, step)
+        compose.onNodeWithTag("candlelight_step_previous").performClick()
+        assertEquals(1, step)
+        compose.onNodeWithTag("candlelight_step_restart").performClick()
+        assertEquals(0, step)
+        // The candle's own controls take their place.
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("candlelight_candle").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithTag("candlelight_steps").assertDoesNotExist()
     }
 
     @Test fun theCandleBringsTheControls() {

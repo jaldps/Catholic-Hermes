@@ -522,7 +522,7 @@ class FullAppScreenshotTest {
                                 detail("light_controls") {}
                                 repeat(7) { act("candlelight_next") }
                                 detail("light_decade") { Thread.sleep(100); compose.mainClock.advanceTimeBy(7_000) }
-                                for (kind in listOf(0, 3)) detail("light_tall$kind") { candle("{\"kind\":$kind,\"flame\":4}") }
+                                for (kind in listOf(0, 3, 8)) detail("light_tall$kind") { candle("{\"kind\":$kind,\"flame\":4}") }
                                 candle(null)
                             }
                             if (destination == AppDestination.PRAYERS) {
