@@ -558,7 +558,13 @@ class FullAppScreenshotTest {
                     } else if (detailsMode == "mirosario") {
                         // «Mi rosario»: the olive strand, the chooser, the jewelled one on the page, in the map and by candlelight.
                         fun settle() { compose.waitForIdle(); Thread.sleep(500); compose.waitForIdle() }
-                        fun act(tag: String) { compose.onAllNodesWithTag(tag)[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+                        // A list row keeps its tag outside the part that answers.
+                        fun act(tag: String) {
+                            val node = compose.onAllNodesWithTag(tag)[0]
+                            if (node.fetchSemanticsNode().config.contains(SemanticsActions.OnClick)) node.performSemanticsAction(SemanticsActions.OnClick)
+                            else compose.onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag(tag)), true)[0].performSemanticsAction(SemanticsActions.OnClick)
+                            settle()
+                        }
                         val dialog = { org.robolectric.shadows.ShadowDialog.getLatestDialog()?.isShowing == true }
                         fun close() {
                             compose.runOnUiThread {
@@ -568,6 +574,11 @@ class FullAppScreenshotTest {
                         }
                         val ambience = com.example.data.audio.OratoryAmbience
                         try {
+                            if (destination == AppDestination.REMINDERS) {
+                                compose.onNodeWithTag("full_screen_notices").performScrollTo(); detail("full_row") { settle() }
+                                act("full_screen_notices"); detail("full_sheet", includeDialog = dialog()) { settle() }
+                                act("full_screen_mass_today"); detail("full_permission", includeDialog = dialog()) { settle() }
+                            }
                             if (destination == AppDestination.ROSARY) {
                                 detail("olive_start") { settle() }
                                 repeat(12) { act("next_bead_button") }
