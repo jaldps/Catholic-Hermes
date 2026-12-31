@@ -275,7 +275,9 @@ La persona elige de qué está hecho su rosario (`RosaryLook`, en Opciones → �
 - **Dónde.** Recordatorios, primera fila. Abre una hoja con un interruptor por aviso: Coronilla, Misa de hoy, novena y Rosario. La fila nombra los que están encendidos.
 - **Qué significa el interruptor.** Encendido: el aviso está activo y llega como ventana. Apagado: deja de ser ventana y, si estaba activo, sigue como notificación. El estilo también se cambia en la ficha de cada aviso.
 - **La ventana.** Paleta de noche, imagen con velo, título, hora y una cita con su fuente en tarjeta opaca. Dos botones: la acción (dorado, texto azul) y «Cerrar». La de la Misa dice «Para hoy» y «Ver las lecturas».
-- **Permiso.** Al encender uno sin «Mostrar sobre otras apps», se explica y se ofrece abrir los ajustes. Sin él llega igual con el teléfono bloqueado.
+- **Permiso.** Al encender uno sin «Mostrar sobre otras apps», se explica y se ofrece abrir los ajustes. El texto dice qué pasa sin él según cómo esté el teléfono: con el teléfono bloqueado, como notificación normal o, sin notificaciones, nada. Si hay avisos encendidos y falta el permiso, la hoja lo dice arriba.
+- **La promesa, a su hora.** La cita de las tres (Diario, 1320) solo sale entre las 15:00 y las 15:59; a otra hora salen las promesas de la coronilla (687 y 811).
+- **Misa de hoy.** Nombra la feria cuando la memoria es opcional, y la ofrece detrás; en Cuaresma, del 17 al 24 de diciembre y en la octava de Navidad no la ofrece.
 
 ## 6. Iconos
 
