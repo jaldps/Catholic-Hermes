@@ -1298,7 +1298,7 @@ fun RosaryScreen(
 
     fun go(target: Int) = dispatch(RosaryEvent.GoTo(target))
 
-    val previousLabel = lang.pick("Anterior", "Back", "Anterior")
+    val previousLabel = lang.pick("Anterior", "Previous", "Anterior")
     val nextLabel = lang.pick("Siguiente", "Next", "Seguinte")
     val where = guide.whereLine(step, lang)
     val count = countLine(step, lang)
@@ -2317,7 +2317,7 @@ internal fun CatholicRosaryTransport(
             verticalAlignment = Alignment.CenterVertically) {
             CatholicTransportKey(Icons.Rounded.RestartAlt, lang.pick("Volver al inicio", "Restart", "Voltar ao início"),
                 "rosary_restart_button", canPrevious, false, false, onRestart, Modifier.size(48.dp))
-            CatholicTransportKey(Icons.Rounded.SkipPrevious, lang.pick("Anterior", "Back", "Anterior"),
+            CatholicTransportKey(Icons.Rounded.SkipPrevious, lang.pick("Anterior", "Previous", "Anterior"),
                 spec.prevTag, canPrevious, false, showLabels, onPrevious, Modifier.weight(1f))
             val waiting = preparing && playing
             val preparingLabel = com.example.ui.components.preparingVoiceLabel(lang)

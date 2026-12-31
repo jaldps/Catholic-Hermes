@@ -165,7 +165,7 @@ private fun FullScreenNoticesSheet(
         )
         // Something is on and the phone would not show it as promised: say so here, not only when it is turned on.
         val missing = if (items.any { it.on }) withoutWindowNote(app, lang) else null
-        if (missing != null) Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp)) {
+        if (missing != null) Column(Modifier.padding(bottom = 14.dp)) {
             AppBanner(lang.pick3("Falta «Mostrar sobre otras apps»", "“Display over other apps” is missing", "Falta “Sobrepor a outros apps”"), missing,
                 onClick = onPermission, modifier = Modifier.testTag("full_screen_missing"))
         }

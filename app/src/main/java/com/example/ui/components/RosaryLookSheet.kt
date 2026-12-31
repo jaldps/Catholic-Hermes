@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,7 +99,7 @@ private fun LookPreview(look: RosaryLook, modifier: Modifier) {
             modifier.background(p.groupedSurface, RoundedCornerShape(20.dp)).padding(vertical = 34.dp).clearAndSetSemantics {}.testTag("rosary_look_preview"), height = 48.dp, flat = true, gestureHaptics = false)
         return
     }
-    Canvas(modifier.fillMaxWidth().height(if (appIsLandscapePhone()) 190.dp else 132.dp).background(p.groupedSurface, RoundedCornerShape(20.dp)).clearAndSetSemantics {}.testTag("rosary_look_preview")) {
+    Canvas(modifier.fillMaxWidth().height(if (appIsLandscapePhone()) 140.dp else 132.dp).background(p.groupedSurface, RoundedCornerShape(20.dp)).clearAndSetSemantics {}.testTag("rosary_look_preview")) {
         rows.forEachIndexed { r, pieces ->
             val thread = BeadThread(pieces)
             val length = thread.along.last() + pieces.first().reach + pieces.last().reach
@@ -131,8 +132,16 @@ private fun <T> Part(title: String, options: List<T>, chosen: T?, language: AppL
         val whole = ((room - least * 0.4f) / (least + gap)).toInt().coerceAtLeast(1)
         ((room - gap * whole) / (whole + 0.42f)).coerceAtLeast(least * 0.9f)
     }
-    val step = with(LocalDensity.current) { (card + gap).roundToPx() }
-    val at = rememberScrollState((options.indexOf(chosen) - 1).coerceAtLeast(0) * step)
+    // The chosen one is always whole in view, with a bit of the next: at the start, and when a whole rosary changes it.
+    val index = options.indexOf(chosen)
+    val gutter = design.spacing.gutter
+    val first = gutter + (card + gap) * index
+    val place = if (index < 0) 0.dp else (first + card + (if (index < options.lastIndex) card * 0.3f else gutter) - maxWidth).coerceIn(0.dp, first)
+    val (from, to, left) = with(LocalDensity.current) { Triple(place.roundToPx(), first.roundToPx(), (first + card - maxWidth).roundToPx()) }
+    val at = rememberScrollState(from)
+    LaunchedEffect(index) {
+        if (index >= 0 && at.value !in left..to) if (design.reduceMotion) at.scrollTo(from) else at.animateScrollTo(from)
+    }
     Row(Modifier.horizontalScroll(at).padding(horizontal = design.spacing.gutter).height(IntrinsicSize.Max).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(gap)) {
         for (option in options) {
             val on = option == chosen
