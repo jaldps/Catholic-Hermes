@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -50,6 +51,7 @@ import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.reminders.ReminderScheduler
 import com.example.ui.design.AppCard
+import com.example.ui.design.alphaMask
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.rememberAssetBitmap
@@ -184,6 +186,9 @@ class PrayerAlertActivity : ComponentActivity() {
     }
 }
 
+/** How much of a phone lying down the painting takes. */
+private const val BESIDE = 0.36f
+
 /** The window's content; separate from the activity so it can be checked on its own. */
 @Composable
 fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer: () -> Unit) {
@@ -196,37 +201,47 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
     val line = remember(model.id, lang) { PrayerAlertContent.lineFor(model.id, lang.code) }
     val background = rememberAssetBitmap(PrayerAlertContent.backgroundFor(model.id))
     val spoken = if (model.timeLabel.isBlank()) model.title else "${model.title} · ${model.timeLabel}"
+    // Lying down, the painting stands at the side: under the words there would be no room to see it.
+    val lying = com.example.ui.design.appIsLandscapePhone()
+    val night = Color(0xFF0A1B33)
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF0A1B33))
+            .background(night)
             .testTag("prayer_alert")
     ) {
         if (background != null) {
             // Decorative: the words below carry everything the painting suggests.
             Image(background, contentDescription = null, contentScale = ContentScale.Crop,
-                alignment = PrayerAlertContent.focusOf(model.id), modifier = Modifier.fillMaxSize())
+                alignment = PrayerAlertContent.focusOf(model.id), modifier = if (lying) Modifier.fillMaxHeight().fillMaxWidth(BESIDE) else Modifier.fillMaxSize())
         }
-        Box(
+        if (lying) Box(Modifier.fillMaxHeight().fillMaxWidth(BESIDE).background(Brush.horizontalGradient(0f to night.copy(alpha = 0.10f), 0.6f to night.copy(alpha = 0.25f), 1f to night)))
+        else Box(
             Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
                         0f to Color.Black.copy(alpha = 0.30f),
                         0.45f to Color.Black.copy(alpha = 0.55f),
-                        1f to Color.Black.copy(alpha = 0.88f)
+                        // Behind the answers, no lettering of the painting shows through.
+                        0.9f to Color.Black.copy(alpha = 0.94f),
+                        1f to Color.Black.copy(alpha = 0.97f)
                     )
                 )
         )
         // The two answers stay in place; only the words scroll when they do not fit.
-        val lying = com.example.ui.design.appIsLandscapePhone()
-        Column(Modifier.fillMaxSize().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+        val scroll = rememberScrollState()
+        Column((if (lying) Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(1f - BESIDE) else Modifier.fillMaxSize()).safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
             val viewport = maxHeight
             Column(
                 Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .alphaMask {
+                        val fade = if (scroll.canScrollForward) (36.dp.toPx() / size.height).coerceIn(0f, 1f) else 0f
+                        Brush.verticalGradient(0f to Color.Black, 1f - fade to Color.Black, 1f to if (fade > 0f) Color.Transparent else Color.Black)
+                    }
+                    .verticalScroll(scroll)
             ) {
                 // At least the screen's height, so the words sit low over the painting and scroll when they don't fit
                 // (large text, landscape).
@@ -234,7 +249,8 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = viewport)
-                        .padding(start = 28.dp, end = 28.dp, top = 24.dp),
+                        // The words begin below the Lord's face, however long they are.
+                        .padding(start = if (lying) 12.dp else 28.dp, end = 28.dp, top = if (model.id == "coronilla" && !lying) maxOf(24.dp, viewport * 0.26f) else if (lying) 16.dp else 24.dp),
                     verticalArrangement = Arrangement.Bottom,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -297,7 +313,7 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
             AppSecondaryCapsule(label = closeLabel, onClick = onClose,
                 modifier = it.heightIn(min = 48.dp).semantics { contentDescription = closeLabel }, fillWidth = true, tag = "prayer_alert_close")
         }
-        val answers = Modifier.padding(horizontal = 28.dp).padding(top = if (lying) 12.dp else 20.dp, bottom = if (lying) 12.dp else 24.dp).widthIn(max = 560.dp).fillMaxWidth()
+        val answers = Modifier.padding(start = if (lying) 12.dp else 28.dp, end = 28.dp).padding(top = if (lying) 12.dp else 20.dp, bottom = if (lying) 12.dp else 24.dp).widthIn(max = 560.dp).fillMaxWidth()
         if (lying) Row(answers, horizontalArrangement = Arrangement.spacedBy(12.dp)) { open(Modifier.weight(1f)); close(Modifier.weight(1f)) }
         else Column(answers, verticalArrangement = Arrangement.spacedBy(10.dp)) { open(Modifier); close(Modifier) }
         }
