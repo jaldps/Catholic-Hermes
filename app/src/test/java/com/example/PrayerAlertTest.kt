@@ -186,7 +186,9 @@ class PrayerAlertTest {
                 assertTrue("${verse.book} ${verse.chapter}:${verse.verse} ($lang) must be the bundled text", raw.contains("\"$escaped\""))
             }
         }
-        assertTrue(PrayerAlertContent.lineFor("coronilla", "es")!!.source.contains("1320"))
+        // «At three o'clock… in this hour» is only said then.
+        for (at in listOf("15:00", "15:40", "3:00 PM", "3:00 p. m.")) assertTrue(at, PrayerAlertContent.lineFor("coronilla", "es", at)!!.source.contains("1320"))
+        for (at in listOf("21:00", "3:00 AM", "3:00 a. m.", "13:00", "")) assertTrue(at, PrayerAlertContent.lineFor("coronilla", "es", at)!!.source.contains("687"))
     }
 
     @Test fun windowShowsTitleTimeLineAndBothButtonsInEachLanguage() {

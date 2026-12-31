@@ -665,11 +665,17 @@ internal class StrandMotion(start: Float) {
         swingPace += (-34f * swing - 2.5f * swingPace - 0.42f * pull) * dt; swing += swingPace * dt
         rockPace += (-120f * rock - 6f * rockPace - 0.55f * pull) * dt; rock += rockPace * dt
         dipPace += (-150f * dip - 9f * dipPace + 4.2f * abs(pace)) * dt; dip += dipPace * dt
+        // Drawn by many beads at once it still swings as a rosary in the hand, not as a whip.
+        if (abs(swing) > MOST_SWING) { swing = swing.coerceIn(-MOST_SWING, MOST_SWING); swingPace = 0f }
+        if (abs(rock) > MOST_ROCK) { rock = rock.coerceIn(-MOST_ROCK, MOST_ROCK); rockPace = 0f }
+        if (dip > MOST_DIP) { dip = MOST_DIP; dipPace = 0f }
     }
     private val hangsStill get() = abs(swing) < 0.12f && abs(swingPace) < 0.6f && abs(rock) < 0.12f && abs(rockPace) < 0.9f && abs(dipPace) < 0.5f
 
     /** Goes where a finger or another spring has the thread, [where], and only what hangs is worked out; false once it is still. */
     fun follow(where: Float, seconds: Float): Boolean {
+        // Back to the start, or to another mystery, is no telling of beads.
+        if (abs(where - at) > LEAP) { rest(where); return false }
         val time = seconds.coerceIn(0.001f, 0.05f)
         // A finger comes in jumps: its pace is smoothed before anything swings by it.
         val next = pace + ((where - at) / time - pace) * minOf(1f, time * 22f)
@@ -695,6 +701,14 @@ internal class StrandMotion(start: Float) {
         if (still) rest(target)
         return !still
     }
+
+    companion object {
+        /** Farther than this at once, the string is simply there. */
+        const val LEAP = 150f
+        const val MOST_SWING = 12f
+        const val MOST_ROCK = 9f
+        const val MOST_DIP = 6f
+    }
 }
 
 /**
@@ -714,12 +728,14 @@ internal fun Strand(beads: CandleBeads, beside: Boolean, glow: () -> Float, modi
     val motion = remember(thread) { StrandMotion(target) }
     LaunchedEffect(motion, target, still) {
         // Back to the start, or to another mystery, is no telling of beads.
-        if (still || abs(motion.at - target) > 150f) { motion.rest(target); return@LaunchedEffect }
+        if (still || abs(motion.at - target) > StrandMotion.LEAP) { motion.rest(target); return@LaunchedEffect }
         var before = withFrameNanos { it }
         do { val now = withFrameNanos { it }; val on = motion.step(target, (now - before) / 1e9f); before = now } while (on)
     }
     val unit = 0.86f
     val sag = 15f
+    // The flame redraws the string at every frame: its lights are few, and kept.
+    val filters = remember { HashMap<Color, ColorFilter>() }
     // Over the flame, a crucifix needs room to hang.
     val held = pieces[beads.active]
     val low by animateFloatAsState(if (held.hangs) sag + 6f + held.drop * 1.1f else sag + 20f, if (still) snap() else tween(360), label = "hung")
@@ -736,7 +752,8 @@ internal fun Strand(beads: CandleBeads, beside: Boolean, glow: () -> Float, modi
         fun seen(rel: Float): Float { val t = ((half - abs(rel) - 4f) / 46f).coerceIn(0f, 1f); return t * t * (3f - 2f * t) }
         fun picture(name: String, rel: Float, scale: Float, strength: Float, turn: Float, stain: Color = Color.White, ring: Float = 0f, add: Boolean = false, flip: Boolean = false) {
             val alpha = seen(rel)
-            val filter = ColorFilter.lighting(Color(stain.red * strength, stain.green * strength, stain.blue * strength), Color.Black)
+            val shade = Color(((stain.red * strength).coerceIn(0f, 1f) * 63).toInt() / 63f, ((stain.green * strength).coerceIn(0f, 1f) * 63).toInt() / 63f, ((stain.blue * strength).coerceIn(0f, 1f) * 63).toInt() / 63f)
+            val filter = if (filters.size > 400) { filters.clear(); ColorFilter.lighting(shade, Color.Black) } else filters.getOrPut(shade) { ColorFilter.lighting(shade, Color.Black) }
             fun side(n: Int, mirrored: Boolean, share: Float) = drawBeadPicture(pictures[name], n, spot(rel), u * scale, turn, ring, mirrored, alpha * share, filter, add)
             // The pictures have the flame below, half aside and far aside, at their right; as a bead goes by, one gives way to the next.
             if (beside) return side(2, true, 1f)

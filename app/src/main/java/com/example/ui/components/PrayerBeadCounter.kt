@@ -469,6 +469,7 @@ fun BeadReel(
     }
     val lie by animateFloatAsState(if (made?.get(target)?.hangs == true) 1f else 0f, if (still) snap() else tween(320), label = "lie")
     val shadow = beadShadow()
+    val rim = beadRim()
 
     BoxWithConstraints(modifier.fillMaxWidth().height(height)) {
         val widthPx = with(density) { maxWidth.toPx() }
@@ -551,7 +552,7 @@ fun BeadReel(
                         drawCircle(Brush.radialGradient(0f to palette.gold.copy(alpha = 0.55f), 0.55f to palette.gold.copy(alpha = 0.34f), 1f to palette.gold.copy(alpha = 0f), center = centre, radius = r), r, centre, alpha = inHand)
                     }
                     val turn = when { piece.hangs -> motion.swing; piece.kind == BeadKind.LARGE -> tilt(x) + motion.rock; else -> tilt(x) + motion.rock * 0.35f }
-                    drawBeadByDay(pictures, piece, at, u * (1f + 0.24f * inHand), turn, alpha, shadow, mirrored = !piece.hangs && i % 2 == 1)
+                    drawBeadByDay(pictures, piece, at, u * (1f + 0.24f * inHand), turn, alpha, shadow, mirrored = !piece.hangs && i % 2 == 1, rim = rim)
                 }
                 return@Canvas
             }
@@ -895,6 +896,7 @@ fun RosaryLoopMap(
     val made = pieces?.takeIf { it.size == beads.size }
     val pictures = rememberBeadPictures(made)
     val shadow = beadShadow()
+    val rim = beadRim()
     val gold = LocalAppDesign.current.palette.gold
     val inks = pearlInks()
     val density = LocalDensity.current
@@ -944,6 +946,8 @@ fun RosaryLoopMap(
                 }
             }
             if (made != null) {
+                // The medal that joins the first beads to the decades is passed when the first decade begins, though it is prayed on at the end.
+                val passed = made.indices.any { it <= activeBead && made[it].before != null }
                 made.forEachIndexed { i, piece ->
                     val c = g.centres[i]
                     val u = when (piece.kind) { BeadKind.CRUCIFIX -> g.crucifixHeight / 41f; BeadKind.MEDAL -> g.medal / 11f; BeadKind.LARGE -> if (piece.hangs) g.large / 11f else g.large / piece.radius; else -> g.small / 10f }
@@ -954,7 +958,7 @@ fun RosaryLoopMap(
                     }
                     // Along the ring, or down the pendant, as the thread goes through it.
                     val turn = if (piece.hangs) 0f else g.angles[i]?.let { Math.toDegrees(it.toDouble()).toFloat() + 90f } ?: 90f
-                    drawBeadByDay(pictures, piece, c, u * if (current) 1.2f else 1f, turn, if (i in style.dimmed) 0.24f else beadPresence(if (i < activeBead) 1f else 0f, if (current) 1f else 0f, piece.kind == BeadKind.LARGE), shadow, centred = true)
+                    drawBeadByDay(pictures, piece, c, u * if (current) 1.2f else 1f, turn, if (i in style.dimmed) 0.24f else beadPresence(if (i < activeBead || i == made.lastIndex && piece.kind == BeadKind.MEDAL && passed) 1f else 0f, if (current) 1f else 0f, piece.kind == BeadKind.LARGE), shadow, centred = true, rim = rim)
                 }
             } else beads.forEachIndexed { i, kind ->
                 val c = g.centres[i]
@@ -1002,6 +1006,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
     val lightDay = !LocalAppDesign.current.isDark
     val pictures = rememberBeadPictures(pieces)
     val shadow = beadShadow()
+    val rim = beadRim()
     val gold = LocalAppDesign.current.palette.gold
     val view = LocalView.current
     val select by rememberUpdatedState(onSelect)
@@ -1106,7 +1111,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                     drawCircle(Brush.radialGradient(0f to gold.copy(alpha = 0.55f), 0.55f to gold.copy(alpha = 0.34f), 1f to gold.copy(alpha = 0f), center = at, radius = r), r, at, alpha = inHand * opacity(y))
                 }
                 val scale = (if (piece.hangs) 0.74f else 1f) * (1f + 0.2f * inHand)
-                drawBeadByDay(pictures, piece, at, u * scale, if (piece.hangs) 0f else lean(y), opacity(y) * if (dimmed) 0.24f else beadPresence((position - i).coerceIn(0f, 1f), inHand, piece.kind == BeadKind.LARGE), shadow, mirrored = !piece.hangs, centred = true)
+                drawBeadByDay(pictures, piece, at, u * scale, if (piece.hangs) 0f else lean(y), opacity(y) * if (dimmed) 0.24f else beadPresence((position - i).coerceIn(0f, 1f), inHand, piece.kind == BeadKind.LARGE), shadow, mirrored = !piece.hangs, centred = true, rim = rim)
             }
         }
         if (pieces == null) for (i in 0 until beads.lastIndex) {

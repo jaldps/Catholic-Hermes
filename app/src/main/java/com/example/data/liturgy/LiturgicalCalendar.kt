@@ -492,6 +492,17 @@ object LiturgicalCalendar {
         return "$n$suffix"
     }
 
+    /** The weekday's own name, also when the day admits an optional memorial: the Mass is the weekday's unless that is chosen. */
+    fun weekdayTitleOf(date: CalendarDate, rules: CalendarRules = CalendarRules()): LocalizedText {
+        val season = seasonOf(date, date.year, rules)
+        return weekdayTitle(season, weekOfSeason(date, date.year, season, rules), date)
+    }
+
+    /** Weekdays that keep their Mass, with the saint at most commemorated: Lent, 17 to 24 December and the octave of Christmas. */
+    fun keepsWeekdayMass(date: CalendarDate, season: LiturgicalSeason): Boolean = season == LiturgicalSeason.LENT ||
+        (season == LiturgicalSeason.ADVENT && date.day >= 17) ||
+        (season == LiturgicalSeason.CHRISTMAS && date.month == 12 && date.day >= 25)
+
     private fun weekdayTitle(season: LiturgicalSeason, week: Int, date: CalendarDate): LocalizedText {
         val dayEs = listOf("Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo")[date.isoDayOfWeek - 1]
         val dayEn = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")[date.isoDayOfWeek - 1]
@@ -614,9 +625,7 @@ object LiturgicalCalendar {
                 date.isSunday && (it.rank in setOf(CelebrationRank.MEMORIAL, CelebrationRank.OPTIONAL_MEMORIAL) ||
                     (it.rank == CelebrationRank.FEAST && it.key !in lordFeasts))
             }?.let { original ->
-                val privilegedWeekday = season == LiturgicalSeason.LENT ||
-                    (season == LiturgicalSeason.ADVENT && date.day >= 17) ||
-                    (season == LiturgicalSeason.CHRISTMAS && date.month == 12 && date.day >= 25)
+                val privilegedWeekday = keepsWeekdayMass(date, season)
                 val reduced = privilegedWeekday && original.rank in setOf(CelebrationRank.MEMORIAL, CelebrationRank.OPTIONAL_MEMORIAL)
                 val fixed = if (reduced) original.copy(rank = CelebrationRank.OPTIONAL_MEMORIAL) else original
                 val optional = fixed.rank == CelebrationRank.OPTIONAL_MEMORIAL

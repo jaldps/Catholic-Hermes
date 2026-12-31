@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -16,7 +17,9 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
@@ -56,7 +59,7 @@ internal enum class RosaryCross(override val es: String, override val en: String
 }
 
 internal enum class RosaryMedal(override val es: String, override val en: String, override val pt: String) : RosaryPart {
-    PLAIN("Acuñada", "Struck metal", "Cunhada"), ENAMEL("Esmalte azul", "Blue enamel", "Esmalte azul")
+    PLAIN("Metal acuñado", "Struck metal", "Metal cunhado"), ENAMEL("Esmalte azul", "Blue enamel", "Esmalte azul")
 }
 
 internal enum class RosaryMetal(override val es: String, override val en: String, override val pt: String) : RosaryPart {
@@ -116,6 +119,9 @@ class BeadPiece internal constructor(
 ) {
     val hangs get() = ring > 0f
     val pictures get() = listOfNotNull(body, cups, shine, link)
+    /** As light as the page by day, or as dark as it by night: there it needs an edge to be seen. */
+    internal val pale = !hangs && if (body == "clear" || body == "bigclear") (stain?.luminance() ?: 1f) > 0.55f else body in listOf("pearl1", "pearl5", "bigpearl")
+    internal val deep = !hangs && if (body == "clear" || body == "bigclear") (stain?.luminance() ?: 1f) < 0.10f else body in listOf("ebony", "bigebony", "lapis", "biglapis", "pearl4")
 }
 
 private val Stones = listOf("diamond", "ruby", "emerald", "topaz", "amethyst")
@@ -231,7 +237,7 @@ internal fun DrawScope.drawBeadPicture(sheet: ImageBitmap?, light: Int, at: Offs
 
 /** A piece by day, whole, with its soft shadow on the page. */
 internal fun DrawScope.drawBeadByDay(pictures: Map<String, ImageBitmap>, piece: BeadPiece, at: Offset, unit: Float, turn: Float = 0f, alpha: Float = 1f,
-    shadow: Float = 0.26f, mirrored: Boolean = false, centred: Boolean = false) {
+    shadow: Float = 0.26f, mirrored: Boolean = false, centred: Boolean = false, rim: Color = Color.Unspecified) {
     val u = unit * piece.size
     val ring = if (centred) 0f else piece.ring
     val lie = if (centred && piece.hangs) at + Offset(0f, -unit * 2f) else at
@@ -245,11 +251,20 @@ internal fun DrawScope.drawBeadByDay(pictures: Map<String, ImageBitmap>, piece: 
     fun picture(name: String, filter: ColorFilter? = null, add: Boolean = false) = drawBeadPicture(pictures[name], BY_DAY, lie, u, turn, ring, mirrored, alpha, filter, add)
     picture(piece.body, piece.stain?.let { ColorFilter.lighting(it, Color.Black) })
     piece.shine?.let { picture(it, add = true) }
+    // The edge is firm in what is told and faint in what is to come, where the picture alone would not say it.
+    if (rim != Color.Unspecified && (if (rim.luminance() < 0.5f) piece.pale else piece.deep)) withTransform({ translate(lie.x, lie.y); rotate(turn, Offset.Zero) }) {
+        val half = Size((if (piece.kind == BeadKind.LARGE) 15.5f else 10f) * u, (if (piece.kind == BeadKind.LARGE) 12.2f else 9.8f) * u)
+        drawOval(rim.copy(alpha = 0.62f * alpha * alpha), Offset(-half.width, -half.height), Size(half.width * 2, half.height * 2), style = Stroke(maxOf(1.1f * u, 0.8f * density)))
+    }
     piece.cups?.let { picture(it) }
 }
 
 /** Told beads are whole; those to come wait, paler, and the large ones less so, to be seen coming. */
 internal fun beadPresence(told: Float, inHand: Float, large: Boolean = false): Float { val least = if (large) 0.72f else 0.46f; return least + (1f - least) * maxOf(told, inHand) }
+
+/** The ink of the edges, over the page. */
+@Composable
+internal fun beadRim() = LocalAppDesign.current.palette.textPrimary
 
 @Composable
 internal fun beadShadow() = if (LocalAppDesign.current.isDark) 0.42f else 0.24f

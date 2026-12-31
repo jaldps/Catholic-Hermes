@@ -45,6 +45,31 @@ import com.example.ui.design.AppTextButton
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 
+/**
+ * What happens without «Mostrar sobre otras apps», as the phone is set now; null when the window can open. Said wherever
+ * the person turns a full-screen notice on or tries one.
+ */
+internal fun withoutWindowNote(context: android.content.Context, lang: AppLanguage): String? = when {
+    PrayerAlerts.canDrawOverlays(context) -> null
+    !PrayerAlerts.canNotify(context) -> lang.pick3(
+        "Sin ese permiso y con las notificaciones desactivadas, no puede llegar ningún aviso.",
+        "Without that permission and with notifications off, no notice can arrive.",
+        "Sem essa permissão e com as notificações desativadas, nenhum aviso pode chegar.")
+    !PrayerAlerts.canUseFullScreenIntent(context) -> lang.pick3(
+        "Sin él, el aviso llega como una notificación normal.",
+        "Without it, the notice arrives as an ordinary notification.",
+        "Sem ela, o aviso chega como uma notificação comum.")
+    else -> lang.pick3(
+        "Sin él, el aviso ocupa la pantalla solo cuando el teléfono está bloqueado; si no, llega como notificación.",
+        "Without it, the notice fills the screen only when the phone is locked; otherwise it arrives as a notification.",
+        "Sem ela, o aviso ocupa a tela só quando o celular está bloqueado; caso contrário, chega como notificação.")
+}
+
+/** The answer to a try that opened no window; null when it did. */
+internal fun tryAnswer(context: android.content.Context, lang: AppLanguage, shown: PrayerAlerts.Shown?): String? =
+    if (shown == PrayerAlerts.Shown.WINDOW) null else lang.pick3("Falta el permiso «Mostrar sobre otras apps». ", "The “Display over other apps” permission is missing. ",
+        "Falta a permissão “Sobrepor a outros apps”. ") + withoutWindowNote(context, lang).orEmpty()
+
 /** The word a reminder row adds to its subtitle when it arrives as a full-screen window. */
 internal fun intrusiveStyleLabel(lang: AppLanguage): String =
     lang.pick3("Pantalla completa", "Full screen", "Tela cheia")
@@ -72,7 +97,7 @@ internal fun AlertStyleChoice(
         )
         val options = listOf(
             ReminderStyle.DISCREET to lang.pick3("Discreto · notificación", "Discreet · notification", "Discreto · notificação"),
-            ReminderStyle.INTRUSIVE to lang.pick3("Intrusivo · pantalla completa", "Full screen", "Intrusivo · tela cheia")
+            ReminderStyle.INTRUSIVE to lang.pick3("Pantalla completa · ventana", "Full screen · window", "Tela cheia · janela")
         )
         AppListGroup(Modifier.selectableGroup()) {
             options.forEachIndexed { index, (option, label) ->
@@ -94,9 +119,9 @@ internal fun AlertStyleChoice(
         }
         Text(
             lang.pick3(
-                "El intrusivo muestra una ventana con la oración que tapa todo hasta que la cierras.",
+                "A pantalla completa, una ventana con la oración tapa todo hasta que la cierras.",
                 "Full screen shows a window with the prayer over everything until you close it.",
-                "O intrusivo mostra uma janela com a oração que cobre tudo até você fechá-la."
+                "Em tela cheia, uma janela com a oração cobre tudo até você fechá-la."
             ),
             style = styles.footnote, color = p.textSecondary,
             modifier = Modifier.padding(horizontal = design.spacing.gutter + 18.dp).padding(top = 8.dp)
@@ -105,8 +130,8 @@ internal fun AlertStyleChoice(
 }
 
 /**
- * Explains why the full-screen window needs «Mostrar sobre otras apps» and opens that setting. Without it the
- * reminder still arrives as a full-screen notification when the phone is locked. Closes by itself when the person
+ * Explains why the full-screen window needs «Mostrar sobre otras apps» and opens that setting. It says what
+ * happens without it, as the phone is set ([withoutWindowNote]). Closes by itself when the person
  * comes back with the permission granted. On Android 14+, when full-screen notifications are also denied, a second
  * button opens that setting.
  */
@@ -132,13 +157,10 @@ internal fun OverlayPermissionSheet(lang: AppLanguage, onDismiss: () -> Unit) {
         Column(Modifier.padding(horizontal = design.spacing.gutter)) {
             Text(
                 lang.pick3(
-                    "Para que la ventana de oración aparezca encima de todo, Android necesita el permiso «Mostrar sobre otras apps». " +
-                        "Sin él, el recordatorio llega igual como notificación a pantalla completa cuando el teléfono está bloqueado.",
-                    "For the prayer window to appear over everything, Android needs the “Display over other apps” permission. " +
-                        "Without it, the reminder still arrives as a full-screen notification when the phone is locked.",
-                    "Para que a janela de oração apareça por cima de tudo, o Android precisa da permissão “Sobrepor a outros apps”. " +
-                        "Sem ela, o lembrete chega mesmo assim como notificação em tela cheia quando o celular está bloqueado."
-                ),
+                    "Para que la ventana de oración aparezca encima de todo, Android necesita el permiso «Mostrar sobre otras apps». ",
+                    "For the prayer window to appear over everything, Android needs the “Display over other apps” permission. ",
+                    "Para que a janela de oração apareça por cima de tudo, o Android precisa da permissão “Sobrepor a outros apps”. "
+                ) + remember(resumes, lang) { withoutWindowNote(context, lang) }.orEmpty(),
                 style = styles.subhead, color = p.textSecondary,
                 modifier = Modifier.testTag("overlay_permission_note")
             )

@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -44,6 +46,7 @@ import com.example.data.models.AppLanguage
 import com.example.ui.design.AppSheet
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.appTextScale
 import com.example.ui.design.lumenPress
 
@@ -55,8 +58,9 @@ internal fun RosaryLookSheet(language: AppLanguage, look: RosaryLook, onLook: (R
     val gutter = design.spacing.gutter
     // Changing a part of the simple strand begins from the olive one.
     val own = if (look.drawn) RosaryLook.Default else look
-    AppSheet(onDismiss = onDismiss, title = language.say("Mi rosario", "My rosary", "Meu terço"), tag = "rosary_look_sheet", wide = true) {
-        LookPreview(look, Modifier.padding(horizontal = gutter))
+    AppSheet(onDismiss = onDismiss, title = language.say("Mi rosario", "My rosary", "Meu terço"), tag = "rosary_look_sheet", wide = true,
+        // What is being made stays in view while its parts are chosen.
+        pinned = { LookPreview(look, if (appIsLandscapePhone()) Modifier.padding(start = gutter) else Modifier.padding(horizontal = gutter)) }) {
         Part(language.say("Rosarios", "Rosaries", "Terços"), RosaryPreset.entries, RosaryPreset.of(look), language, 116, { onLook(it.look) }, "rosary_preset") { preset ->
             if (preset.look.drawn) null else rosaryPieces(listOf(BeadKind.SMALL, BeadKind.LARGE, BeadKind.SMALL), emptyList(), preset.look)
         }
@@ -70,9 +74,10 @@ internal fun RosaryLookSheet(language: AppLanguage, look: RosaryLook, onLook: (R
         Part(language.say("Crucifijo", "Crucifix", "Crucifixo"), RosaryCross.entries, own.cross.takeUnless { look.drawn }, language, 104, { onLook(own.copy(cross = it)) }, "rosary_cross") { one(BeadKind.CRUCIFIX, own.copy(cross = it)) }
         Part(language.say("Medalla Milagrosa", "Miraculous Medal", "Medalha Milagrosa"), RosaryMedal.entries, own.medal.takeUnless { look.drawn }, language, 104, { onLook(own.copy(medal = it)) }, "rosary_medal") { one(BeadKind.MEDAL, own.copy(medal = it)) }
         Part(language.say("Metal y cadena", "Metal and chain", "Metal e corrente"), RosaryMetal.entries, own.metal.takeUnless { look.drawn }, language, 104, { onLook(own.copy(metal = it)) }, "rosary_metal") { one(BeadKind.SEPARATOR, own.copy(metal = it)) }
-        Text(language.say("Se ve igual en la página y a la luz de la vela. Las coronillas con colores propios conservan los suyos.",
-            "It looks the same on the page and by candlelight. Chaplets with their own colours keep them.",
-            "Aparece igual na página e à luz da vela. Os terços com cores próprias mantêm as suas."),
+        Text(if (look.drawn) language.say("A la luz de la vela, el minimalista se ve de olivo.", "By candlelight, the minimalist rosary is of olive wood.", "À luz da vela, o minimalista aparece em oliveira.")
+            else language.say("Se ve igual en la página y a la luz de la vela. Las coronillas con colores propios conservan los suyos.",
+                "It looks the same on the page and by candlelight. Chaplets with their own colours keep them.",
+                "Aparece igual na página e à luz da vela. Os terços com cores próprias mantêm as suas."),
             style = LocalAppTextStyles.current.footnote, color = p.textSecondary, modifier = Modifier.padding(horizontal = gutter).padding(top = 16.dp, bottom = 12.dp))
     }
 }
@@ -93,13 +98,13 @@ private fun LookPreview(look: RosaryLook, modifier: Modifier) {
             modifier.background(p.groupedSurface, RoundedCornerShape(20.dp)).padding(vertical = 34.dp).clearAndSetSemantics {}.testTag("rosary_look_preview"), height = 48.dp, flat = true, gestureHaptics = false)
         return
     }
-    Canvas(modifier.fillMaxWidth().height(148.dp).background(p.groupedSurface, RoundedCornerShape(20.dp)).clearAndSetSemantics {}.testTag("rosary_look_preview")) {
+    Canvas(modifier.fillMaxWidth().height(if (appIsLandscapePhone()) 190.dp else 132.dp).background(p.groupedSurface, RoundedCornerShape(20.dp)).clearAndSetSemantics {}.testTag("rosary_look_preview")) {
         rows.forEachIndexed { r, pieces ->
             val thread = BeadThread(pieces)
             val length = thread.along.last() + pieces.first().reach + pieces.last().reach
             val u = minOf((size.width - 32.dp.toPx()) / length, 1.25.dp.toPx())
             val start = (size.width - (thread.along.last()) * u) / 2
-            val level = if (r == 0) 20.dp.toPx() else size.height - 34.dp.toPx()
+            val level = if (r == 0) 20.dp.toPx() else size.height - 32.dp.toPx()
             fun at(place: Float): Offset { val d = place / thread.along.last() * 2 - 1; return Offset(start + place * u, level + (1 - d * d) * 9.dp.toPx() * if (r == 0) 0.4f else 1f) }
             fun tilt(place: Float) = Math.toDegrees(kotlin.math.atan2((at(place + 1f).y - at(place - 1f).y).toDouble(), 2.0 * u)).toFloat()
             for ((i, place) in thread.links) drawBeadPicture(pictures[pieces[i].link], BY_DAY, at(place), u * 0.9f, tilt(place))
@@ -117,14 +122,25 @@ private fun <T> Part(title: String, options: List<T>, chosen: T?, language: AppL
     val p = design.palette
     val styles = LocalAppTextStyles.current
     Text(title, style = styles.headline, color = p.textPrimary, modifier = Modifier.padding(horizontal = design.spacing.gutter).padding(top = 20.dp, bottom = 10.dp).semantics { heading() })
-    Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = design.spacing.gutter).height(IntrinsicSize.Max).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+    // As wide as the words need; and when not all of them fit, the next one shows by half, so it is known to be there.
+    val gap = 10.dp
+    val least = (width * appTextScale().coerceIn(1f, 2f)).dp
+    val room = maxWidth - design.spacing.gutter
+    val card = if ((least + gap) * options.size - gap <= room - design.spacing.gutter) least else {
+        val whole = ((room - least * 0.4f) / (least + gap)).toInt().coerceAtLeast(1)
+        ((room - gap * whole) / (whole + 0.42f)).coerceAtLeast(least * 0.9f)
+    }
+    val step = with(LocalDensity.current) { (card + gap).roundToPx() }
+    val at = rememberScrollState((options.indexOf(chosen) - 1).coerceAtLeast(0) * step)
+    Row(Modifier.horizontalScroll(at).padding(horizontal = design.spacing.gutter).height(IntrinsicSize.Max).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(gap)) {
         for (option in options) {
             val on = option == chosen
             val shape = RoundedCornerShape(16.dp)
             val label = option.label(language)
-            Column(Modifier.width((width * appTextScale().coerceIn(1f, 1.5f)).dp).fillMaxHeight().heightIn(min = 96.dp).lumenPress({ onChoose(option) }, 0.96f, role = Role.RadioButton, shape = shape)
+            Column(Modifier.width(card).fillMaxHeight().heightIn(min = 96.dp).lumenPress({ onChoose(option) }, 0.96f, role = Role.RadioButton, shape = shape)
                 .background(p.groupedSurface, shape).border(if (on) 2.dp else 1.dp, if (on) p.accent else p.hairline, shape)
-                .semantics { selected = on; contentDescription = label }.testTag("${tag}_${option.name.lowercase()}").padding(8.dp),
+                .semantics { selected = on; contentDescription = label }.testTag("${tag}_${option.name.lowercase()}").padding(horizontal = 4.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.fillMaxWidth().height(if (tag == "rosary_cross" || tag == "rosary_medal") 72.dp else 48.dp)) {
                     Swatch(remember(option, pieces(option)?.map { it.body to it.cups }) { pieces(option) })
@@ -137,6 +153,7 @@ private fun <T> Part(title: String, options: List<T>, chosen: T?, language: AppL
                     modifier = Modifier.clearAndSetSemantics {})
             }
         }
+    }
     }
 }
 

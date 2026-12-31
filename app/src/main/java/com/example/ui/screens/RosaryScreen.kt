@@ -172,6 +172,7 @@ import com.example.ui.design.statusBarHeight
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.positionInRoot
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
@@ -493,9 +494,9 @@ private fun endSignRubric(lang: AppLanguage) = lang.pick(
 )
 
 private fun ourFatherRubric(lang: AppLanguage) = lang.pick(
-    "En la primera cuenta grande, reza el Padre Nuestro.",
-    "On the first large bead, pray the Our Father.",
-    "Na primeira conta grande, reze o Pai-Nosso."
+    "En la cuenta que sigue al crucifijo, reza el Padre Nuestro.",
+    "On the bead after the crucifix, pray the Our Father.",
+    "Na conta depois do crucifixo, reze o Pai-Nosso."
 )
 
 private fun mysteryAnnouncement(
@@ -1213,7 +1214,9 @@ fun RosaryScreen(
     val index = session.stepIn(spec.devotion).coerceIn(0, guide.steps.lastIndex)
     val step = guide.steps[index]
     // What the string is made of, for the page, the map and candlelight. The simple one is drawn, but not by candlelight.
-    val storedLook by preferences.rosaryLook.collectAsState(initial = null)
+    // Until it is read, the strand's place is kept empty, so another rosary is never seen for a moment.
+    val storedLook by remember(preferences) { preferences.rosaryLook.map { it.orEmpty() } }.collectAsState(initial = null)
+    val lookKnown = storedLook != null
     val look = remember(storedLook) { RosaryLook.fromStored(storedLook) }
     val pieces = remember(guide, beadStyle, look) { rosaryPieces(guide.beads.map { it.kind }, guide.beads.indices.map { beadStyle.color(it) }, look) }
     // The Divine Mercy chaplet opens with the promise of the Hour of Mercy, under its first step.
@@ -1403,7 +1406,7 @@ fun RosaryScreen(
             subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
             style = beadStyle, flat = true, height = if (look.drawn) 48.dp else 62.dp, gestureHaptics = false,
             pieces = pieces.takeUnless { look.drawn },
-            modifier = Modifier.testTag(spec.reelTag).semantics {
+            modifier = Modifier.graphicsLayer { alpha = if (lookKnown) 1f else 0f }.testTag(spec.reelTag).semantics {
                 contentDescription = listOfNotNull(where, step.name, count).joinToString(", ")
                 stateDescription = stepText
                 customActions = listOf(
@@ -1508,7 +1511,7 @@ fun RosaryScreen(
                                 flat = true, gestureHaptics = false,
                                 pitch = if (fitAll) fitPitch else 24.dp, fitAll = fitAll,
                                 pieces = if (look.drawn) null else remember(pieces, stripBeads) { stripBeads.map { pieces[it] } },
-                                modifier = Modifier.testTag(spec.reelTag).semantics {
+                                modifier = Modifier.graphicsLayer { alpha = if (lookKnown) 1f else 0f }.testTag(spec.reelTag).semantics {
                                     contentDescription = lang.pick("Cuentas de esta década", "This decade's beads", "Contas desta dezena") +
                                         ": " + lang.pick("cuenta ${at + 1} de ${stripBeads.size}", "bead ${at + 1} of ${stripBeads.size}", "conta ${at + 1} de ${stripBeads.size}") +
                                         listOfNotNull(where, step.name, count).joinToString(", ", prefix = ", ")
@@ -1961,13 +1964,7 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
     val p = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
     val (quote, source) = com.example.ui.alerts.PrayerAlertContent.mercyHour(lang)
-    // The chaplet's own promises, each with its own number of the Diary. 811 speaks of the hour of death.
-    val chapletQuote = when (lang) {
-        AppLanguage.ES -> "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte» (687)\n\n«Defenderé como Mi gloria a cada alma que rece esta coronilla en la hora de la muerte» (811)"
-        AppLanguage.EN -> "“Whoever will recite it will receive great mercy at the hour of death” (687)\n\n“At the hour of their death, I defend as My own glory every soul that will say this chaplet” (811)"
-        AppLanguage.PT -> "«Quem quer que a recite receberá grande misericórdia na hora da morte» (687)\n\n«Defendo toda alma que recitar esse terço na hora da morte, como se fosse a Minha própria glória» (811)"
-    }
-    val chapletSource = lang.pick("Diario de Santa Faustina, 687 y 811", "Diary of Saint Faustina, 687 and 811", "Diário de Santa Faustina, 687 e 811")
+    val (chapletQuote, chapletSource) = com.example.ui.alerts.PrayerAlertContent.chapletPromises(lang)
     AppCard(modifier.fillMaxWidth().testTag("mercy_hour_promise")) {
         Text(
             lang.pick("Promesas de la Divina Misericordia", "Promises of Divine Mercy", "Promessas da Divina Misericórdia"),

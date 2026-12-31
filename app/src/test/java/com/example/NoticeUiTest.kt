@@ -122,7 +122,16 @@ class NoticeUiTest {
         compose.waitUntil(15_000) { mass() == (true to com.example.data.reminders.ReminderStyle.INTRUSIVE) }
         waitFor("overlay_permission_sheet")
         compose.onNodeWithTag("overlay_permission_later", useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
-        // Off takes the window away and leaves the notification.
+        // It was off before this sheet turned it on: off again leaves nothing behind.
+        compose.onNodeWithTag("full_screen_mass_today", useUnmergedTree = true).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(15_000) { mass() == (false to com.example.data.reminders.ReminderStyle.DISCREET) }
+        // One that already came as a notification goes back to being one.
+        runBlocking { NoticeStore(app).setEnabled(NoticeType.MASS_TODAY, true) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("full_screen_mass_today", useUnmergedTree = true).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(15_000) { mass() == (true to com.example.data.reminders.ReminderStyle.INTRUSIVE) }
+        waitFor("overlay_permission_sheet")
+        compose.onNodeWithTag("overlay_permission_later", useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("full_screen_mass_today", useUnmergedTree = true).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.waitUntil(15_000) { mass() == (true to com.example.data.reminders.ReminderStyle.DISCREET) }
         assertEquals(com.example.data.reminders.ReminderStyle.DISCREET, runBlocking { styles.noticeStyles.first() }["rosary_evening"])

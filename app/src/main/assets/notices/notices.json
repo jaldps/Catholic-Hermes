@@ -1875,7 +1875,7 @@
       },
       "body": {
         "es": "Hoy: {{celebration}}. Reserva un momento para la Misa y lee antes sus lecturas.",
-        "en": "Today: {{celebration}}. Set aside time for Mass and read its readings beforehand.",
+        "en": "Today: {{celebration}}. Set aside time for Mass and read the readings first.",
         "pt": "Hoje: {{celebration}}. Reserve um momento para a Missa e leia antes as leituras."
       },
       "action": "BIBLE"
@@ -1914,7 +1914,7 @@
       },
       "body": {
         "es": "Hoy es el día {{day}} de la novena de {{novena}}. Reza hoy con confianza.",
-        "en": "Today is day {{day}} of the novena of {{novena}}. Pray today with trust.",
+        "en": "Today is day {{day}} of the novena to {{novena}}. Pray today with trust.",
         "pt": "Hoje é o dia {{day}} da novena de {{novena}}. Reze hoje com confiança."
       },
       "action": "ROSARY"
@@ -1936,7 +1936,7 @@
       "title": {
         "es": "Rosario de la tarde",
         "en": "Evening Rosary",
-        "pt": "Terço da tarde"
+        "pt": "Terço da noite"
       },
       "body": {
         "es": "Al final del día, reza un misterio del Rosario y encomienda el día a Dios.",

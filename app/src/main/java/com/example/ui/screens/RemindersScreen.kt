@@ -350,12 +350,12 @@ fun RemindersScreen(
                 Column(Modifier.fillMaxWidth().padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     com.example.ui.components.SaveFailureNotice("reminders", lang)
                     com.example.ui.components.SaveFailureNotice("calendar-sync", lang)
-                    fullScreenNotices()
                     if (!notificationGranted || !exactAlarmGranted) {
                         AppBanner(lang.pick3("Permisos pendientes", "Permissions pending", "Permissões pendentes"),
                             lang.pick3("Activa notificaciones y alarmas exactas.", "Turn on notifications and exact alarms.", "Ative notificações e alarmes exatos."),
                             modifier = Modifier.testTag("permissions_status"))
                     }
+                    fullScreenNotices()
                 }
             },
             content = {
@@ -683,17 +683,13 @@ fun RemindersScreen(
                 Column(Modifier.padding(horizontal = design.spacing.gutter)) {
                     Spacer(Modifier.height(12.dp))
                     AppSecondaryCapsule(
-                        label = lang.pick3("Probar aviso intrusivo", "Try full-screen alert", "Testar aviso em tela cheia"),
+                        label = lang.pick3("Probar a pantalla completa", "Try full screen", "Testar em tela cheia"),
                         onClick = {
                             val shown = runCatching {
                                 PrayerAlerts.present(app, open.id, open.title(languageCode), clock(hour, minute, is24h, lang),
                                     open.body(languageCode), languageCode)
                             }.getOrNull()
-                            if (shown != PrayerAlerts.Shown.WINDOW) toast = lang.pick3(
-                                "Sin «Mostrar sobre otras apps», el aviso llega como notificación a pantalla completa con el teléfono bloqueado.",
-                                "Without “Display over other apps”, the alert arrives as a full-screen notification when the phone is locked.",
-                                "Sem “Sobrepor a outros apps”, o aviso chega como notificação em tela cheia com o celular bloqueado."
-                            )
+                            tryAnswer(app, lang, shown)?.let { toast = it }
                         },
                         fillWidth = true,
                         tag = "reminder_try_intrusive"

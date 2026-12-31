@@ -4,6 +4,7 @@ import com.example.data.liturgy.CalendarDate
 import com.example.data.liturgy.CalendarRules
 import com.example.data.liturgy.CelebrationRank
 import com.example.data.liturgy.LiturgicalCalendar
+import com.example.data.liturgy.LiturgicalDayInfo
 import com.example.data.liturgy.LiturgicalSeason
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
@@ -222,6 +223,15 @@ object NoticeSelector {
         else -> select(type, date, notices, context, AppLanguage.ES) != null
     }
 
+    /** The day's Mass by its name. A memorial that is only optional never takes the weekday's place: it is offered after it. */
+    private fun massOf(date: CalendarDate, day: LiturgicalDayInfo, rules: CalendarRules, language: AppLanguage): String {
+        if (day.rank != CelebrationRank.OPTIONAL_MEMORIAL) return day.title.get(language)
+        val weekday = LiturgicalCalendar.weekdayTitleOf(date, rules).get(language)
+        if (day.optionalCelebrations.isEmpty() || LiturgicalCalendar.keepsWeekdayMass(date, day.season)) return weekday
+        val word = LocalizedText("opcional", "optional", "facultativa").get(language)
+        return "$weekday; $word: " + day.optionalCelebrations.joinToString(" / ") { it.get(language) }
+    }
+
     fun select(type: NoticeType, date: CalendarDate, notices: Notices, context: NoticeContext, language: AppLanguage): NoticeMessage? {
         fun message(key: String, text: NoticeText, fallbackAction: String? = null, fill: (String) -> String = { it }) =
             NoticeMessage(type, key, fill(text.title.get(language)), fill(text.body.get(language)),
@@ -255,8 +265,7 @@ object NoticeSelector {
                 // The Church celebrates no Mass on Good Friday, nor by day on Holy Saturday.
                 if (!due || day.lectionaryKey in DAYS_WITHOUT_MASS) null
                 else notices.reminders[type.id]?.let { text ->
-                    message(type.id, text) { it.replace("{{celebration}}",
-                        day.title.get(language).removePrefix(CelebrationRank.OPTIONAL_MEMORIAL.displayName.get(language) + ": ")) }
+                    message(type.id, text) { it.replace("{{celebration}}", massOf(date, day, rules, language)) }
                 }
             }
             NoticeType.SUNDAY_MASS -> if (date.isoDayOfWeek != 6) null

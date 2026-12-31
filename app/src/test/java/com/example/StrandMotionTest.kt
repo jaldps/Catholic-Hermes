@@ -28,6 +28,18 @@ class StrandMotionTest {
         assertTrue("rock ${seen.rock}", seen.rock in 2f..12f)
     }
 
+    /** The page draws the string by another spring: however far it goes at once, it never whips. */
+    @Test fun followingALongDrawStaysCalmAndALeapIsNoMovement() {
+        val motion = StrandMotion(0f); var at = 0f; var swing = 0f; var dip = 0f
+        repeat(20) { at += 14f; motion.follow(at, 1 / 60f); swing = maxOf(swing, abs(motion.swing)); dip = maxOf(dip, abs(motion.dip)) }
+        println("drawn: swing $swing, dip $dip")
+        assertTrue("swing $swing", swing in 3f..StrandMotion.MOST_SWING); assertTrue("dip $dip", dip in 0.5f..StrandMotion.MOST_DIP)
+        var frames = 0
+        while (motion.follow(at, 1 / 60f)) { frames++; assertTrue("never rests", frames < 400) }
+        assertFalse(motion.follow(at + 1800f, 1 / 60f))
+        assertEquals(at + 1800f, motion.at, 0f); assertEquals(0f, motion.swing, 0f); assertEquals(0f, motion.dip, 0f)
+    }
+
     @Test fun tellingBeadsFastStaysCalmAtAnyFrameRate() {
         for (frame in listOf(1 / 120f, 1 / 60f, 1 / 20f, 0.4f)) {
             val motion = StrandMotion(0f)

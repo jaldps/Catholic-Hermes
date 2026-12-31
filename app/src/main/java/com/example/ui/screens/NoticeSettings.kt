@@ -81,7 +81,7 @@ internal fun noticeTitle(type: NoticeType, lang: AppLanguage): String = when (ty
     NoticeType.FAST_ABSTINENCE -> lang.pick3("Ayuno y abstinencia", "Fasting and abstinence", "Jejum e abstinência")
     NoticeType.NOVENA_DAY -> lang.pick3("Día de la novena", "Novena day", "Dia da novena")
     NoticeType.PLAN_DAY -> lang.pick3("Día del plan de lectura", "Reading plan day", "Dia do plano de leitura")
-    NoticeType.ROSARY_EVENING -> lang.pick3("Rosario de la tarde", "Evening Rosary", "Terço da tarde")
+    NoticeType.ROSARY_EVENING -> lang.pick3("Rosario de la tarde", "Evening Rosary", "Terço da noite")
     NoticeType.EXAMEN_NIGHT -> lang.pick3("Examen de la noche", "Night examination", "Exame da noite")
     NoticeType.CONFESSION_GENTLE -> lang.pick3("Un gesto de vuelta", "A gesture of return", "Um gesto de volta")
     NoticeType.FIRST_FRIDAY_SATURDAY -> lang.pick3("Primeros viernes y sábados", "First Fridays and Saturdays", "Primeiras sextas-feiras e primeiros sábados")
@@ -309,16 +309,17 @@ internal fun NoticeSettingsSection(
                     Column(Modifier.padding(horizontal = design.spacing.gutter)) {
                         Spacer(Modifier.height(12.dp))
                         AppSecondaryCapsule(
-                            label = lang.pick3("Probar aviso intrusivo", "Try full-screen alert", "Testar aviso em tela cheia"),
+                            label = lang.pick3("Probar a pantalla completa", "Try full screen", "Testar em tela cheia"),
                             onClick = {
-                                runCatching {
+                                val shown = runCatching {
                                     PrayerAlerts.present(
                                         app, open.id, preview?.title ?: noticeTitle(open, lang), clock(hour, minute, is24h, lang),
                                         preview?.body ?: noticeCadence(open, lang), lang.code,
                                         openId = NoticeScheduler.openId(open.id, preview?.action ?: "HOME"),
                                         notificationId = "notice_${open.id}".hashCode()
                                     )
-                                }
+                                }.getOrNull()
+                                tryAnswer(app, lang, shown)?.let(onSaved)
                             },
                             fillWidth = true,
                             tag = "notice_try_intrusive"

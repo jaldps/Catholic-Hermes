@@ -126,13 +126,32 @@ object PrayerAlertContent {
             "Diário de Santa Faustina, 1320")
     }
 
+    /** What the Diary promises to whoever prays the chaplet at any hour (687 and 811, which speaks of the hour of death). */
+    internal fun chapletPromises(language: AppLanguage): PrayerAlertLine = when (language) {
+        AppLanguage.ES -> PrayerAlertLine("«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte» (687)\n\n«Defenderé como Mi gloria a cada alma que rece esta coronilla en la hora de la muerte» (811)",
+            "Diario de Santa Faustina, 687 y 811")
+        AppLanguage.EN -> PrayerAlertLine("“Whoever will recite it will receive great mercy at the hour of death” (687)\n\n“At the hour of their death, I defend as My own glory every soul that will say this chaplet” (811)",
+            "Diary of Saint Faustina, 687 and 811")
+        AppLanguage.PT -> PrayerAlertLine("«Quem quer que a recite receberá grande misericórdia na hora da morte» (687)\n\n«Defendo toda alma que recitar esse terço na hora da morte, como se fosse a Minha própria glória» (811)",
+            "Diário de Santa Faustina, 687 e 811")
+    }
+
+    private val CLOCK = Regex("^\\s*(\\d{1,2})\\D\\d{2}\\s*(.*)$")
+
+    /** Whether [timeLabel], as the clock writes it (15:00, 3:00 PM, 3:00 p. m.), is in the hour that begins at three. */
+    internal fun isHourOfMercy(timeLabel: String): Boolean {
+        val (hour, half) = CLOCK.find(timeLabel)?.destructured ?: return false
+        return hour.toInt() == 15 || hour.toInt() == 3 && half.contains("p", ignoreCase = true)
+    }
+
     /**
      * The supporting line for a reminder id (ReminderCatalog) or a devotion notice id (NoticeType.id), or null when
      * the app has no verified text for it.
      */
-    fun lineFor(id: String, language: String): PrayerAlertLine? {
+    fun lineFor(id: String, language: String, timeLabel: String = "15:00"): PrayerAlertLine? {
         val lang = AppLanguage.fromCode(language)
-        if (id == "coronilla") return mercyHour(lang)
+        // «At three o'clock… in this hour»: only then. At another time, the chaplet's own promises.
+        if (id == "coronilla") return if (isHourOfMercy(timeLabel)) mercyHour(lang) else chapletPromises(lang)
         val verse = when {
             id.startsWith("angelus_") -> LUKE_1_38
             id == "rosary" || id == "rosary_evening" -> LUKE_1_28

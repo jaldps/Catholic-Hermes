@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.notices.NoticeScheduler
@@ -25,6 +26,7 @@ import com.example.data.reminders.ReminderScheduler
 import com.example.data.reminders.ReminderStore
 import com.example.data.reminders.ReminderStyle
 import com.example.ui.alerts.PrayerAlerts
+import com.example.ui.design.AppBanner
 import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
@@ -95,6 +97,8 @@ internal fun FullScreenNoticesRow(
     val items = rememberFullScreenItems(lang, reminders, notices)
     var open by rememberSaveable { mutableStateOf(false) }
     var overlayExplainer by rememberSaveable { mutableStateOf(false) }
+    // What this sheet itself turned on: turning it off again leaves it as it was, without a notification nobody asked for.
+    var begun by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val on = items?.filter { it.on }.orEmpty()
     AppGroupedRow(
         title = lang.pick3("Avisos a pantalla completa", "Full-screen notices", "Avisos em tela cheia"),
@@ -110,19 +114,21 @@ internal fun FullScreenNoticesRow(
         tag = "full_screen_notices",
     )
 
-    if (open && items != null) FullScreenNoticesSheet(lang, items, onDismiss = { open = false }, onToggle = { item, enabled ->
+    if (open && items != null) FullScreenNoticesSheet(lang, items, onDismiss = { open = false }, onPermission = { overlayExplainer = true }, onAnswer = onSaved, onToggle = { item, enabled ->
         if (enabled) onFirstEnable()
         if (enabled && !PrayerAlerts.canDrawOverlays(app)) overlayExplainer = true
+        val undo = !enabled && item.id in begun
+        begun = if (enabled && !item.enabled) begun + item.id else begun - item.id
         PersonalDataCommands.submit("reminders") {
-            // Off keeps the notice as an ordinary notification: only the window goes away.
+            // Off keeps the notice as an ordinary notification, if it already was one: only the window goes away.
             val style = if (enabled) ReminderStyle.INTRUSIVE else ReminderStyle.DISCREET
             if (item.notice == null) {
                 reminders.setStyle(item.id, style)
-                if (enabled) reminders.setEnabled(item.id, true)
+                if (enabled || undo) reminders.setEnabled(item.id, enabled)
                 withTimeout(10_000) { ReminderScheduler.scheduleEnabled(app, lang.code, reminders) }
             } else {
                 reminders.setNoticeStyle(item.id, style)
-                if (enabled) notices.setEnabled(item.notice, true)
+                if (enabled || undo) notices.setEnabled(item.notice, enabled)
                 withTimeout(10_000) { NoticeScheduler.scheduleEnabled(app, notices) }
             }
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
@@ -138,6 +144,8 @@ private fun FullScreenNoticesSheet(
     lang: AppLanguage,
     items: List<FullScreenItem>,
     onDismiss: () -> Unit,
+    onPermission: () -> Unit,
+    onAnswer: (String) -> Unit,
     onToggle: (FullScreenItem, Boolean) -> Unit,
 ) {
     val design = LocalAppDesign.current
@@ -155,6 +163,12 @@ private fun FullScreenNoticesSheet(
             style = styles.subhead, color = p.textSecondary,
             modifier = Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp)
         )
+        // Something is on and the phone would not show it as promised: say so here, not only when it is turned on.
+        val missing = if (items.any { it.on }) withoutWindowNote(app, lang) else null
+        if (missing != null) Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp)) {
+            AppBanner(lang.pick3("Falta «Mostrar sobre otras apps»", "“Display over other apps” is missing", "Falta “Sobrepor a outros apps”"), missing,
+                onClick = onPermission, modifier = Modifier.testTag("full_screen_missing"))
+        }
         Column {
             items.forEachIndexed { i, item ->
                 AppGroupedRow(
@@ -176,9 +190,9 @@ private fun FullScreenNoticesSheet(
             Spacer(Modifier.height(8.dp))
             Text(
                 lang.pick3(
-                    "Si apagas uno, sigue llegando como notificación. La hora se cambia tocando su nombre en Recordatorios.",
-                    "If you turn one off, it still arrives as a notification. Change its time by tapping its name in Reminders.",
-                    "Se você desligar um, ele continua chegando como notificação. Para mudar a hora, toque no nome em Lembretes."
+                    "Si apagas uno que ya recibías, sigue llegando como notificación. La hora se cambia tocando su nombre en Recordatorios.",
+                    "If you turn off one you already received, it still arrives as a notification. Change its time by tapping its name in Reminders.",
+                    "Se você desligar um que já recebia, ele continua chegando como notificação. Para mudar a hora, toque no nome em Lembretes."
                 ),
                 style = styles.footnote, color = p.textSecondary
             )
@@ -188,7 +202,7 @@ private fun FullScreenNoticesSheet(
             AppSecondaryCapsule(
                 label = lang.pick3("Ver un ejemplo", "See an example", "Ver um exemplo"),
                 onClick = {
-                    runCatching {
+                    val shown = runCatching {
                         if (sample.notice == null) {
                             val reminder = requireNotNull(ReminderCatalog.byId(sample.id))
                             PrayerAlerts.present(app, sample.id, reminder.title(lang.code), sample.time, reminder.body(lang.code), lang.code)
@@ -199,7 +213,8 @@ private fun FullScreenNoticesSheet(
                                 openId = NoticeScheduler.openId(sample.id, message?.action ?: "HOME"),
                                 notificationId = "notice_${sample.id}".hashCode())
                         }
-                    }
+                    }.getOrNull()
+                    tryAnswer(app, lang, shown)?.let(onAnswer)
                 },
                 fillWidth = true,
                 tag = "full_screen_try"

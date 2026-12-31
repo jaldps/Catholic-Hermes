@@ -64,6 +64,23 @@ class NoticeSelectorTest {
         assertNull(pick(type, d(2026, 12, 8), obligation))
     }
 
+    /** A memorial that is only optional never takes the weekday's Mass; in Lent and near Christmas it is not even offered. */
+    @Test fun todaysMassKeepsTheWeekdayWhenTheSaintIsOptional() {
+        fun said(date: CalendarDate, lang: AppLanguage = AppLanguage.ES) = pick(NoticeType.MASS_TODAY, date, NoticeContext(), lang)!!.body.also { println(it) }
+        val silvester = said(d(2026, 12, 31))
+        assertTrue(silvester, silvester.startsWith("Hoy: Jueves del tiempo de Navidad. ") && "Silvestre" !in silvester)
+        for (date in listOf(d(2027, 3, 17), d(2027, 2, 11), d(2026, 12, 23))) said(date).let { assertTrue(it, "Memoria" !in it && "opcional" !in it) }
+        val fabian = said(d(2027, 1, 20))
+        assertTrue(fabian, fabian.startsWith("Hoy: Miércoles de la semana") && "; opcional: " in fabian && "Fabián" in fabian && "Sebastián" in fabian)
+        assertTrue("; optional: " in said(d(2027, 1, 20), AppLanguage.EN) && "; facultativa: " in said(d(2027, 1, 20), AppLanguage.PT))
+        // Whenever two memorials meet on a Saturday, neither prefix is left in the sentence.
+        for (year in 2026..2040) for (n in 0..364) {
+            val date = d(year, 1, 1).plusDays(n)
+            val body = pick(NoticeType.MASS_TODAY, date)?.body ?: continue
+            assertTrue("$date $body", "emoria opcional" !in body && "emorias opcionales" !in body && "{{" !in body)
+        }
+    }
+
     @Test fun monthlyDevotionsOnlyNotifyOnTheEveOfAnActivePendingDate() {
         val friday = FirstMonthPractice.FIRST_FRIDAYS
         val saturday = FirstMonthPractice.FIRST_SATURDAYS
@@ -158,7 +175,7 @@ class NoticeSelectorTest {
         val es = pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context)!!
         assertEquals("Novena: día 3", es.title)
         assertEquals("Hoy es el día 3 de la novena de San José. Reza hoy con confianza.", es.body)
-        assertEquals("Today is day 3 of the novena of St. Joseph. Pray today with trust.",
+        assertEquals("Today is day 3 of the novena to St. Joseph. Pray today with trust.",
             pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context, AppLanguage.EN)!!.body)
         assertEquals("Hoje é o dia 3 da novena de São José. Reze hoje com confiança.",
             pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context, AppLanguage.PT)!!.body)

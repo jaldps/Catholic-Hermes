@@ -13,16 +13,24 @@ import numpy as np
 from PIL import Image
 
 CELL, DAY, OUT = 160, 3, "app/src/main/assets/beads"
+FINE = 240  # what is seen larger, in the hand and in the chooser: the crucifixes and the medals
 
 
 def read(name, side):
-    im = Image.open(f"{sys.argv[1]}/{name}-{side}.png").convert("RGBA").convert("RGBa").resize((CELL, CELL), Image.LANCZOS)
+    im = Image.open(f"{sys.argv[1]}/{name}-{side}.png").convert("RGBA").convert("RGBa")
+    cell = FINE if name.startswith(("cross", "medal")) else CELL
+    im = im.resize((cell, cell), Image.LANCZOS)
     p = np.asarray(im.convert("RGBA")).astype(float) / 255
     c = p[..., :3]
     if side == DAY and ("pearl" in name or "clear" in name or "matt" in name):
         c = np.clip(c * 1.13 - .01, 0, 1)
         if "pearl" in name:  # nacre keeps its colour by day
             c = np.clip(c.mean(axis=2, keepdims=True) + (c - c.mean(axis=2, keepdims=True)) * 1.35, 0, 1)
+    if name == "diamond":  # white and lively: only the stone, not its gold
+        y, x = (np.mgrid[0:CELL, 0:CELL] + .5) / CELL * 48 - 24
+        inside = np.clip((1 - np.hypot(x / 12.9, y / 9.9)) * 9, 0, 1)[..., None]
+        lit = np.array([.20, .23, .27] if side == DAY else [.26, .19, .12])
+        c = c * (1 - inside) + (lit + (1 - lit) * np.clip(c, 0, 1) ** .55) * inside
     if name.startswith(("medalblue", "medalsea")):  # royal blue, as fired enamel is
         blue = np.clip((c[..., 2:] - c[..., :1]) / np.maximum(c[..., 2:], .02) * 3.2, 0, 1)
         c = c * (1 - blue) + c * np.array([.30, .42, .95] if side == DAY else [.45, .60, 1.15]) * blue

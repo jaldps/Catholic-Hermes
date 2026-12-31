@@ -34,10 +34,13 @@ object PrayerAlerts {
     const val EXTRA_NOTIFICATION_ID = "prayer_alert_notification_id"
 
     /** How the alert reached the person, for tests and the «Probar» button. */
-    enum class Shown { WINDOW, FULL_SCREEN_NOTIFICATION }
+    enum class Shown { WINDOW, FULL_SCREEN_NOTIFICATION, NOTHING }
 
     /** Whether the person granted «Mostrar sobre otras apps». */
     fun canDrawOverlays(context: Context): Boolean = runCatching { Settings.canDrawOverlays(context) }.getOrDefault(false)
+
+    /** Whether the app's notifications reach the person at all. */
+    fun canNotify(context: Context): Boolean = runCatching { NotificationManagerCompat.from(context).areNotificationsEnabled() }.getOrDefault(false)
 
     /**
      * Whether Android lets the app's notifications open a full-screen window (Android 14+ may deny it to apps that are
@@ -54,18 +57,24 @@ object PrayerAlerts {
         com.example.ui.components.TextFormat.clock(hour, minute, AppLanguage.fromCode(language),
             android.text.format.DateFormat.is24HourFormat(context))
 
-    fun ensureChannel(context: Context) {
+    fun ensureChannel(context: Context, language: String = "es") {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            if (manager.getNotificationChannel(PRAYER_ALERT_CHANNEL_ID) == null) {
-                manager.createNotificationChannel(
-                    NotificationChannel(
-                        PRAYER_ALERT_CHANNEL_ID,
-                        "Recordatorios intrusivos",
-                        NotificationManager.IMPORTANCE_HIGH,
-                    ).apply { description = "Ventana a pantalla completa para los recordatorios que elijas" },
-                )
-            }
+            // Creating it again only renames it: the person's own choices for the channel stay.
+            val lang = AppLanguage.fromCode(language)
+            manager.createNotificationChannel(
+                NotificationChannel(
+                    PRAYER_ALERT_CHANNEL_ID,
+                    when (lang) { AppLanguage.EN -> "Full-screen notices"; AppLanguage.PT -> "Avisos em tela cheia"; else -> "Avisos a pantalla completa" },
+                    NotificationManager.IMPORTANCE_HIGH,
+                ).apply {
+                    description = when (lang) {
+                        AppLanguage.EN -> "The prayer fills the screen, for the reminders you choose"
+                        AppLanguage.PT -> "A oração ocupa a tela, para os lembretes que você escolher"
+                        else -> "La oración ocupa la pantalla, para los recordatorios que elijas"
+                    }
+                },
+            )
         }
     }
 
@@ -121,7 +130,7 @@ object PrayerAlerts {
         // while in background», for one) drop the direct start silently, and a repeat launch only reaches
         // onNewIntent of the singleTop window.
         val notification = run {
-            ensureChannel(app)
+            ensureChannel(app, language)
             val fullScreen = PendingIntent.getActivity(
                 app, notificationId, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
@@ -148,6 +157,6 @@ object PrayerAlerts {
         } catch (_: SecurityException) {
             // Notifications can be declined independently; the window, when it opened, still stands.
         }
-        return if (opened) Shown.WINDOW else Shown.FULL_SCREEN_NOTIFICATION
+        return if (opened) Shown.WINDOW else if (canNotify(app)) Shown.FULL_SCREEN_NOTIFICATION else Shown.NOTHING
     }
 }

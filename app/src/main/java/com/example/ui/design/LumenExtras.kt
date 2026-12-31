@@ -670,6 +670,8 @@ fun AppSheet(
     footer: (@Composable RowScope.() -> Unit)? = null,
     secure: Boolean = false,
     contentOwnsScroll: Boolean = false,
+    /** Stays in view while [content] scrolls: over it, or at its side when the phone lies down. */
+    pinned: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val design = LocalAppDesign.current
@@ -757,7 +759,16 @@ fun AppSheet(
                         val bodyModifier = if (independentColumns) Modifier.fillMaxSize()
                             else Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
                                 .padding(top = if (compact) 0.dp else 8.dp)
-                        Column(bodyModifier) {
+                        if (pinned != null) {
+                            val scrolled: @Composable (Modifier) -> Unit = { room ->
+                                Column(room.verticalScroll(rememberScrollState())) {
+                                    content()
+                                    Spacer(Modifier.height(if (compact || footer != null) 16.dp else actionInset))
+                                }
+                            }
+                            if (compact) Row(Modifier.fillMaxSize()) { Box(Modifier.weight(0.42f)) { pinned() }; scrolled(Modifier.weight(0.58f)) }
+                            else Column(Modifier.fillMaxWidth().padding(top = 8.dp)) { pinned(); scrolled(Modifier.weight(1f, fill = false).fillMaxWidth()) }
+                        } else Column(bodyModifier) {
                             content()
                             if (!independentColumns) {
                                 Spacer(Modifier.height(if (compact || footer != null) 16.dp else actionInset))

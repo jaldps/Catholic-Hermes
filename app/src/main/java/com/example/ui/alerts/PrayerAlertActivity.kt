@@ -141,8 +141,7 @@ class PrayerAlertActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         PrayerAlertModel.from(intent)?.let { next ->
-            // A second alert replaces the first; its notification goes with it.
-            alert?.takeIf { it.notificationId != next.notificationId }?.let { cancelNotification(it) }
+            // A second alert takes the window; the first one, not answered yet, stays among the notifications.
             alert = next
         }
     }
@@ -198,7 +197,7 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
     val lang = model.language
     // Mass is not a prayer to open in the app: its window invites to it and leads to the readings.
     val mass = model.id == com.example.data.notices.NoticeType.MASS_TODAY.id
-    val line = remember(model.id, lang) { PrayerAlertContent.lineFor(model.id, lang.code) }
+    val line = remember(model.id, lang, model.timeLabel) { PrayerAlertContent.lineFor(model.id, lang.code, model.timeLabel) }
     val background = rememberAssetBitmap(PrayerAlertContent.backgroundFor(model.id))
     val spoken = if (model.timeLabel.isBlank()) model.title else "${model.title} · ${model.timeLabel}"
     // Lying down, the painting stands at the side: under the words there would be no room to see it.
@@ -221,8 +220,9 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.30f),
-                        0.45f to Color.Black.copy(alpha = 0.55f),
+                        0f to Color.Black.copy(alpha = 0.28f),
+                        0.18f to Color.Black.copy(alpha = 0.44f),
+                        0.42f to Color.Black.copy(alpha = 0.68f),
                         // Behind the answers, no lettering of the painting shows through.
                         0.9f to Color.Black.copy(alpha = 0.94f),
                         1f to Color.Black.copy(alpha = 0.97f)
@@ -259,7 +259,7 @@ fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer
                             if (mass) lang.pick3("Para hoy", "For today", "Para hoje")
                             else lang.pick3("Es hora de rezar", "Time to pray", "Hora de rezar"),
                             style = styles.eyebrow,
-                            color = Color.White.copy(alpha = 0.82f)
+                            color = Color.White.copy(alpha = 0.94f)
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
