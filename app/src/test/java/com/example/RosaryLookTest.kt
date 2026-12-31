@@ -42,6 +42,16 @@ class RosaryLookTest {
         assertEquals(small, rosaryPieces(rosary, emptyList(), RosaryPreset.JEWELS.look).filter { it.kind == SMALL }.map { it.body })
     }
 
+    /** At a glance and with the finger: a rosary offered whole never has large beads of the stuff of its small ones. */
+    @Test fun theLargeBeadsAreOfAnotherKind() {
+        for (preset in RosaryPreset.entries) {
+            val pieces = rosaryPieces(rosary, emptyList(), preset.look)
+            val large = pieces.drop(2).filter { it.kind == LARGE }; val small = pieces.filter { it.kind == SMALL }
+            assertTrue(preset.name, large.none { l -> small.any { l.body == "big" + it.body || l.body.startsWith("bigpearl") && it.body.startsWith("pearl") } })
+            assertTrue(preset.name, large.all { it.reach > 1.3f * it.radius && it.reach > 1.5f * small.first().reach })
+        }
+    }
+
     @Test fun theMedalHangsClearOfItsNeighbours() {
         for (look in looks) {
             val pieces = rosaryPieces(rosary, emptyList(), look); val thread = BeadThread(pieces)

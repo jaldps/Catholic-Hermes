@@ -749,7 +749,7 @@ internal fun Strand(beads: CandleBeads, beside: Boolean, glow: () -> Float, modi
             if (over > 0.03f) side(from + 1, rel > 0f, if (over < 0.97f) over else 1f)
         }
         fun told(rel: Float) = (1f - rel / 32f).coerceIn(0f, 1f)
-        fun lit(share: Float) = (0.46f + 0.48f * share) * (0.88f + 0.12f * light)
+        fun lit(share: Float, least: Float = 0.46f) = (least + (0.94f - least) * share) * (0.88f + 0.12f * light)
         val near = pieces.indices.filter { abs(along[it] - hand) < half + 60f }
         if (near.isEmpty()) return@Canvas
         if (pieces.any { it.kind == BeadKind.KNOT }) {
@@ -771,7 +771,7 @@ internal fun Strand(beads: CandleBeads, beside: Boolean, glow: () -> Float, modi
             val piece = pieces[i]
             val close = (1f - abs(rel) / 30f).coerceIn(0f, 1f).let { it * it * (3f - 2f * it) }
             val scale = 1f + 0.22f * close
-            val strength = lit(told(rel)) + 0.10f * close
+            val strength = lit(told(rel), if (piece.kind == BeadKind.LARGE) 0.66f else 0.46f) + 0.10f * close
             val turn = when { piece.hangs -> motion.swing; piece.kind == BeadKind.LARGE -> tilt(rel) + motion.rock; else -> tilt(rel) + motion.rock * 0.35f }
             if (close > 0f) {
                 val centre = spot(rel) + Offset(0f, piece.ring * u)

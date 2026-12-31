@@ -264,6 +264,7 @@ La persona elige de qué está hecho su rosario (`RosaryLook`, en Opciones → �
 - **Enteros:** Olivo (de entrada), Joyas, Ébano y plata, Nácar, Lapislázuli y Minimalista, que es la sarta dibujada de siempre; a la luz de la vela, Minimalista se ve de olivo.
 - **Por partes:** cuentas pequeñas, cuentas grandes, crucifijo, Medalla Milagrosa (acuñada o con esmalte azul) y metal dorado o plateado.
 - **Joyas:** diamante, rubí, esmeralda, topacio azul y amatista, uno por misterio; cinco perlas que se alternan sin repetirse seguidas; crucifijo de oro y rubíes; la medalla de frente entre el crucifijo y las tres primeras, y su reverso donde empiezan las décadas.
+- **Cuentas grandes:** nunca se confunden con las pequeñas. Son alargadas, no redondas; llevan una banda de metal, o son de metal estriado o de filigrana, o piedras ovaladas en su montura. En los rosarios enteros son además de otro color. Mientras faltan por rezar palidecen menos que las pequeñas.
 - **Piezas:** modeladas y trazadas en `tools/oratory_scene/beads.py` (los relieves de la medalla, en `medal.py`), con cuatro luces cada una: tres de la vela y la del día. `pack_beads.py` las deja en `assets/beads/`. No hay material de terceros.
 - **Movimiento** (`StrandMotion`): lo que cuelga se balancea sobre su argolla unos pocos grados y las cuentas grandes ceden un poco; se detiene solo. Sigue también al dedo que arrastra.
 - **Progreso:** lo rezado, entero; lo que falta, más pálido; la cuenta en curso, mayor y con halo de oro.

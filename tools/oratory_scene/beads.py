@@ -16,7 +16,7 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from candles import U, Mat, fbm, lathe, light, mesh, smoothstep  # noqa: E402
@@ -307,15 +307,15 @@ def gem(name):
     m = stone(name, colour, ior)
     q = [math.pi / 4 + k * math.pi / 2 for k in range(4)]
     if name == "emerald":
-        w, h, c = 9.4, 11.4, 3.6
+        w, h, c = 13.6, 10.4, 3.8
         cut(steps(w, h, c, 9.5), m)
         setting([(w - c, h), (w, h - c), (w, -h + c), (w - c, -h), (-w + c, -h), (-w, -h + c), (-w, h - c), (-w + c, h)], gold(), q)
     else:
-        sx, sz = {"diamond": (1, 1), "ruby": (.9, 1.06), "topaz": (1, 1), "amethyst": (1.05, .92)}[name]
+        sx, sz = {"diamond": (1.24, .98), "ruby": (1.26, .94), "topaz": (1.24, .98), "amethyst": (1.28, .92)}[name]
         n = {"diamond": 48, "ruby": 48, "topaz": 48, "amethyst": 48}[name]
         cut(brilliant(11.2, sx, sz), m)
         setting([(11.2 * sx * math.cos(2 * math.pi * i / n), 11.2 * sz * math.sin(2 * math.pi * i / n)) for i in range(n)], gold(), q)
-    ends(14.4, gold())
+    ends(17.6, gold())
 
 
 def enamel(colour=(0.012, 0.055, 0.30)):
@@ -429,9 +429,43 @@ def rose():
     return m.m
 
 
+# The large beads. In the hand and to the eye they are not the small ones: long instead of round, and of another make.
+BIG, LONG = 12.2, 1.27
+
+
+def big_bead(material, wobble=0.0):
+    return round_bead(BIG, material, LONG, wobble)
+
+
+def big_cups(metal):
+    """The cups at its ends and a double band about its middle."""
+    caps(11.6, 14.6, metal, 8)
+    for x, thick in ((-1.7, .95), (1.7, .95), (0, .6)):
+        a = np.linspace(0, 2 * math.pi, 40, endpoint=False)
+        tube([(x, (BIG + .1) * math.cos(t), (BIG + .1) * math.sin(t)) for t in a], thick, metal, True)
+    for k in range(18):
+        a = 2 * math.pi * k / 18
+        grain(0, (BIG + .75) * math.cos(a), (BIG + .75) * math.sin(a), .72, metal)
+
+
+def fluted(metal):
+    """Turned metal in ten soft ribs, like a melon."""
+    o = round_bead(BIG + .5, metal, LONG - .04)
+    for v in o.data.vertices:
+        a = math.atan2(v.co.y, v.co.x)
+        far = abs(v.co.z) / (BIG * LONG * U)
+        s = 1 - .17 * (1 - abs(math.cos(5 * a)) ** .55) * (1 - .55 * far ** 3)
+        v.co.x *= s
+        v.co.y *= s
+    caps(11.6, 14.4, metal_dark(metal), 0)
+    for side in (-1, 1):
+        a = np.linspace(0, 2 * math.pi, 24, endpoint=False)
+        tube([(side * 13.0, 6.6 * math.cos(t), 6.6 * math.sin(t)) for t in a], .8, metal, True)
+
+
 def filigree(metal):
-    """A hollow ball of wire scrolls and grains."""
-    r = 12.6
+    """A hollow oval of wire scrolls and grains."""
+    r, before = 12.0, set(bpy.data.objects)
     round_bead(r * .86, metal_dark(metal), .92)
     for k in range(8):
         a0 = 2 * math.pi * k / 8
@@ -442,6 +476,9 @@ def filigree(metal):
         tube(path, .62, metal)
         for t in (-.62, 0, .62):
             grain(r * .97 * math.sin(t), r * 1.0 * math.cos(t) * math.cos(a0 + .39), r * math.cos(t) * math.sin(a0 + .39), 1.15, metal)
+    for o in set(bpy.data.objects) - before:
+        o.matrix_world = Matrix.Diagonal((LONG, 1, 1, 1)) @ (Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4() @ Matrix.Diagonal((*o.scale, 1)))
+    caps(11.6, 14.6, metal, 8)
 
 
 def metal_dark(metal):
@@ -454,6 +491,11 @@ def cupped(r, at, metal, petals, core):
     core.is_holdout = True
 
 
+def big_cupped(metal):
+    big_cups(metal)
+    big_bead(clear(False)).is_holdout = True
+
+
 PIECES = {
     "olive": lambda: round_bead(10, wood(), wobble=0.012),
     "ebony": lambda: round_bead(10, ebony(), wobble=0.006),
@@ -464,17 +506,18 @@ PIECES = {
     "pearl3": lambda: round_bead(9.7, pearl((0.92, 0.50, 0.46), (0.74, 0.28, 0.46)), .98, 0.012),
     "pearl4": lambda: round_bead(10, pearl((0.13, 0.15, 0.17), (0.05, 0.17, 0.13)), 1.0),
     "pearl5": lambda: round_bead(9.6, pearl((0.72, 0.80, 0.94), (0.34, 0.42, 0.84)), 1.05, 0.02),
-    "bigolive": lambda: round_bead(13.4, wood((0.11, 0.030, 0.011), (0.38, 0.125, 0.040)), 0.90, 0.012),
-    "bigebony": lambda: round_bead(13.4, ebony(), 0.90, 0.006),
-    "bigpearl": lambda: round_bead(13.0, pearl((0.93, 0.85, 0.72), (0.90, 0.58, 0.56)), 0.96, 0.012),
+    "bigolive": lambda: big_bead(wood((0.10, 0.028, 0.010), (0.34, 0.11, 0.035)), 0.010),
+    "bigebony": lambda: big_bead(ebony(), 0.005),
+    "bigpearl": lambda: big_bead(pearl((0.93, 0.85, 0.72), (0.90, 0.58, 0.56)), 0.010),
+    "flutedgold": lambda: fluted(gold()), "flutedsilver": lambda: fluted(silver()),
+    "biglapis": lambda: big_bead(lapis()),
     "filigreegold": lambda: filigree(gold()), "filigreesilver": lambda: filigree(silver()),
     **{name: (lambda name=name: gem(name)) for name in GEMS},
-    "clear": lambda: round_bead(10, clear(True)), "bigclear": lambda: round_bead(13.4, clear(True), 0.90),
-    "matt": lambda: round_bead(10, clear(False)), "bigmatt": lambda: round_bead(13.4, clear(False), 0.90),
+    "clear": lambda: round_bead(10, clear(True)), "bigclear": lambda: big_bead(clear(True)),
+    "matt": lambda: round_bead(10, clear(False)), "bigmatt": lambda: big_bead(clear(False)),
     "capsgold": lambda: cupped(6.4, 9.2, gold(), 0, round_bead(10, clear(False))),
     "capssilver": lambda: cupped(6.4, 9.2, silver(), 0, round_bead(10, clear(False))),
-    "bigcapsgold": lambda: cupped(12.4, 11.6, gold(), 8, round_bead(13.4, clear(False), .90)),
-    "bigcapssilver": lambda: cupped(12.4, 11.6, silver(), 8, round_bead(13.4, clear(False), .90)),
+    "bigcapsgold": lambda: big_cupped(gold()), "bigcapssilver": lambda: big_cupped(silver()),
     "linkgold": lambda: link(gold(.05)), "linksilver": lambda: link(silver(.05)),
     "spacergold": lambda: (round_bead(6.4, gold(), 0.8), caps(7.0, 5.2, gold(0.1))),
     "spacersilver": lambda: (round_bead(6.4, silver(), 0.8), caps(7.0, 5.2, silver(0.1))),

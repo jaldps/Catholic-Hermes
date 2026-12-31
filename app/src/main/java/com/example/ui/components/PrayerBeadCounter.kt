@@ -544,7 +544,7 @@ fun BeadReel(
                     val at = Offset(x, y(x))
                     val inHand = (1f - abs(i - pos)).coerceIn(0f, 1f)
                     val dimmed = i in style.dimmed
-                    val alpha = edge(x) * if (dimmed) 0.24f else beadPresence((pos - i).coerceIn(0f, 1f), inHand)
+                    val alpha = edge(x) * if (dimmed) 0.24f else beadPresence((pos - i).coerceIn(0f, 1f), inHand, piece.kind == BeadKind.LARGE)
                     if (inHand > 0f && !dimmed) {
                         val centre = at + Offset(0f, piece.ring * u)
                         val r = (if (piece.hangs) 26f else piece.radius + 11f) * u
@@ -753,11 +753,13 @@ private class LoopGeometry(
     val large: Float,
     val medal: Float,
     val crucifixHeight: Float,
-    val height: Float
+    val height: Float,
+    /** Half of what a large bead takes of the thread. */
+    val largeReach: Float = large
 ) {
     fun reach(index: Int): Float = when (kinds[index]) {
         BeadKind.CRUCIFIX -> crucifixHeight / 2
-        BeadKind.LARGE -> large
+        BeadKind.LARGE -> largeReach
         BeadKind.SMALL -> small
         BeadKind.MEDAL -> medal
         BeadKind.SEPARATOR -> small * 1.3f
@@ -769,10 +771,10 @@ private class LoopGeometry(
          * Any other chaplet: the whole strand closed in one ring, from the bottom, clockwise. Beads shrink
          * together when the strand is long, so a hundred beads still fit.
          */
-        private fun ringLayout(beads: List<BeadKind>, width: Float, density: Density, top: Float, radius: Float, centre: Offset): LoopGeometry = with(density) {
+        private fun ringLayout(beads: List<BeadKind>, width: Float, density: Density, top: Float, radius: Float, centre: Offset, long: Float): LoopGeometry = with(density) {
             val circumference = (2 * PI).toFloat() * radius
             fun base(kind: BeadKind) = when (kind) {
-                BeadKind.LARGE -> 6.4.dp.toPx()
+                BeadKind.LARGE -> 6.4.dp.toPx() * long
                 BeadKind.MEDAL -> 8.5.dp.toPx()
                 BeadKind.CRUCIFIX -> 15.dp.toPx()
                 BeadKind.SMALL -> 4.4.dp.toPx()
@@ -801,11 +803,11 @@ private class LoopGeometry(
             if (beads.size > 2) runs += beads.lastIndex to 0
             LoopGeometry(
                 centres, angles, runs, emptyList(), beads, centre, radius,
-                small, large, medal, crucifixHeight, top + 2 * radius + 14.dp.toPx()
+                small, large, medal, crucifixHeight, top + 2 * radius + 14.dp.toPx(), large * long
             )
         }
 
-        fun layout(beads: List<BeadKind>, width: Float, density: Density, ring: Boolean = false): LoopGeometry = with(density) {
+        fun layout(beads: List<BeadKind>, width: Float, density: Density, ring: Boolean = false, long: Float = 1f): LoopGeometry = with(density) {
             val top = 10.dp.toPx()
             val radius = minOf(width / 2 - 14.dp.toPx(), 104.dp.toPx())
             val small = 4.4.dp.toPx()
@@ -813,7 +815,7 @@ private class LoopGeometry(
             val medal = 8.5.dp.toPx()
             val crucifixHeight = 30.dp.toPx()
             val centre = Offset(width / 2, top + radius)
-            if (ring) return@with ringLayout(beads, width, density, top, radius, centre)
+            if (ring) return@with ringLayout(beads, width, density, top, radius, centre, long)
             val medalIndex = beads.indexOfLast { it == BeadKind.MEDAL }
             // The pendant is everything before the first decade's large bead
             // after the opening (crucifix, its large bead, its small beads).
@@ -822,7 +824,7 @@ private class LoopGeometry(
             val loop = (firstLoop until beads.size).filter { it != medalIndex }
 
             fun r(i: Int) = when (beads[i]) {
-                BeadKind.LARGE -> large
+                BeadKind.LARGE -> large * long
                 BeadKind.MEDAL -> medal
                 BeadKind.CRUCIFIX -> crucifixHeight / 2
                 BeadKind.SMALL -> small
@@ -867,7 +869,7 @@ private class LoopGeometry(
             if (medalIndex >= 0 && loop.isNotEmpty()) loopRuns += loop.last() to medalIndex
             LoopGeometry(
                 centres, angles, loopRuns, pendantRuns, beads, centre, radius,
-                small, large, medal, crucifixHeight, y + previous + 10.dp.toPx()
+                small, large, medal, crucifixHeight, y + previous + 10.dp.toPx(), large * long
             )
         }
     }
@@ -901,7 +903,7 @@ fun RosaryLoopMap(
     val gestureStyle by rememberUpdatedState(style)
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val widthPx = with(density) { maxWidth.toPx() }
-        val g = remember(beads, widthPx, ring) { LoopGeometry.layout(beads, widthPx, density, ring) }
+        val g = remember(beads, widthPx, ring, made != null) { LoopGeometry.layout(beads, widthPx, density, ring, if (made != null) 1.36f else 1f) }
         Canvas(
             Modifier
                 .fillMaxWidth()
@@ -952,7 +954,7 @@ fun RosaryLoopMap(
                     }
                     // Along the ring, or down the pendant, as the thread goes through it.
                     val turn = if (piece.hangs) 0f else g.angles[i]?.let { Math.toDegrees(it.toDouble()).toFloat() + 90f } ?: 90f
-                    drawBeadByDay(pictures, piece, c, u * if (current) 1.2f else 1f, turn, if (i in style.dimmed) 0.24f else beadPresence(if (i < activeBead) 1f else 0f, if (current) 1f else 0f), shadow, centred = true)
+                    drawBeadByDay(pictures, piece, c, u * if (current) 1.2f else 1f, turn, if (i in style.dimmed) 0.24f else beadPresence(if (i < activeBead) 1f else 0f, if (current) 1f else 0f, piece.kind == BeadKind.LARGE), shadow, centred = true)
                 }
             } else beads.forEachIndexed { i, kind ->
                 val c = g.centres[i]
@@ -1086,7 +1088,8 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
             // The pictures lie along the thread and have the window at their left: turned over, they still have it there.
             fun lean(y: Float) = -90f - Math.toDegrees(kotlin.math.atan2((xOf(y + 1f) - xOf(y - 1f)).toDouble(), 2.0)).toFloat()
             for (i in 0 until beads.lastIndex) {
-                val a = y(i) + pieces[i].radius * u; val b = y(i + 1) - pieces[i + 1].radius * u
+                fun BeadPiece.end() = (if (hangs) radius else reach) * u
+                val a = y(i) + pieces[i].end(); val b = y(i + 1) - pieces[i + 1].end()
                 val mid = (a + b) / 2
                 if (b <= a || b < 0 || a > size.height) continue
                 drawBeadPicture(pictures[pieces[i].link], BY_DAY, Offset(xOf(mid), mid), u * 0.8f, lean(mid), mirrored = true, alpha = opacity(mid) * beadPresence((position - i).coerceIn(0f, 1f), 0f))
@@ -1103,7 +1106,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                     drawCircle(Brush.radialGradient(0f to gold.copy(alpha = 0.55f), 0.55f to gold.copy(alpha = 0.34f), 1f to gold.copy(alpha = 0f), center = at, radius = r), r, at, alpha = inHand * opacity(y))
                 }
                 val scale = (if (piece.hangs) 0.74f else 1f) * (1f + 0.2f * inHand)
-                drawBeadByDay(pictures, piece, at, u * scale, if (piece.hangs) 0f else lean(y), opacity(y) * if (dimmed) 0.24f else beadPresence((position - i).coerceIn(0f, 1f), inHand), shadow, mirrored = !piece.hangs, centred = true)
+                drawBeadByDay(pictures, piece, at, u * scale, if (piece.hangs) 0f else lean(y), opacity(y) * if (dimmed) 0.24f else beadPresence((position - i).coerceIn(0f, 1f), inHand, piece.kind == BeadKind.LARGE), shadow, mirrored = !piece.hangs, centred = true)
             }
         }
         if (pieces == null) for (i in 0 until beads.lastIndex) {

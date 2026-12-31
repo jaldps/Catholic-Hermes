@@ -45,9 +45,10 @@ internal enum class RosarySmall(override val es: String, override val en: String
     PEARLS("Perlas variadas", "Assorted pearls", "Pérolas variadas"), LAPIS("Lapislázuli", "Lapis lazuli", "Lápis-lazúli"), ROSE("Cuarzo rosa", "Rose quartz", "Quartzo rosa")
 }
 
+/** Long instead of round, and banded or worked in metal: the eye and the finger tell them from the small ones. */
 internal enum class RosaryLarge(override val es: String, override val en: String, override val pt: String) : RosaryPart {
-    OLIVE("Olivo", "Olive wood", "Oliveira"), EBONY("Ébano", "Ebony", "Ébano"), PEARL("Perla", "Pearl", "Pérola"),
-    GEMS("Piedras preciosas", "Precious stones", "Pedras preciosas"), FILIGREE("Filigrana", "Filigree", "Filigrana")
+    FLUTED("Metal estriado", "Fluted metal", "Metal estriado"), FILIGREE("Filigrana", "Filigree", "Filigrana"), GEMS("Piedras preciosas", "Precious stones", "Pedras preciosas"),
+    LAPIS("Lapislázuli", "Lapis lazuli", "Lápis-lazúli"), PEARL("Perla", "Pearl", "Pérola"), OLIVE("Olivo", "Olive wood", "Oliveira"), EBONY("Ébano", "Ebony", "Ébano")
 }
 
 internal enum class RosaryCross(override val es: String, override val en: String, override val pt: String) : RosaryPart {
@@ -64,7 +65,7 @@ internal enum class RosaryMetal(override val es: String, override val en: String
 
 @Immutable
 internal data class RosaryLook(
-    val small: RosarySmall = RosarySmall.OLIVE, val large: RosaryLarge = RosaryLarge.OLIVE, val cross: RosaryCross = RosaryCross.OLIVE,
+    val small: RosarySmall = RosarySmall.OLIVE, val large: RosaryLarge = RosaryLarge.FLUTED, val cross: RosaryCross = RosaryCross.OLIVE,
     val medal: RosaryMedal = RosaryMedal.PLAIN, val metal: RosaryMetal = RosaryMetal.GOLD,
     /** The plain strand of drawn beads; by candlelight it is the olive one. */
     val drawn: Boolean = false
@@ -92,7 +93,7 @@ internal enum class RosaryPreset(override val es: String, override val en: Strin
     OLIVE("Olivo", "Olive wood", "Oliveira", RosaryLook.Default),
     JEWELS("Joyas", "Jewels", "Joias", RosaryLook(RosarySmall.PEARLS, RosaryLarge.GEMS, RosaryCross.RUBY, RosaryMedal.ENAMEL, RosaryMetal.GOLD)),
     EBONY("Ébano y plata", "Ebony and silver", "Ébano e prata", RosaryLook(RosarySmall.EBONY, RosaryLarge.FILIGREE, RosaryCross.EBONY, RosaryMedal.PLAIN, RosaryMetal.SILVER)),
-    PEARL("Nácar", "Mother-of-pearl", "Madrepérola", RosaryLook(RosarySmall.PEARL, RosaryLarge.PEARL, RosaryCross.EBONY, RosaryMedal.ENAMEL, RosaryMetal.SILVER)),
+    PEARL("Nácar", "Mother-of-pearl", "Madrepérola", RosaryLook(RosarySmall.PEARL, RosaryLarge.LAPIS, RosaryCross.EBONY, RosaryMedal.ENAMEL, RosaryMetal.SILVER)),
     LAPIS("Lapislázuli", "Lapis lazuli", "Lápis-lazúli", RosaryLook(RosarySmall.LAPIS, RosaryLarge.FILIGREE, RosaryCross.OLIVE, RosaryMedal.ENAMEL, RosaryMetal.GOLD)),
     DRAWN("Minimalista", "Minimalist", "Minimalista", RosaryLook.Drawn);
 
@@ -143,11 +144,13 @@ internal fun rosaryPieces(kinds: List<BeadKind>, colors: List<Color?>, look: Ros
             }
             BeadKind.MEDAL -> medal(back = true)
             BeadKind.LARGE -> when {
-                stain != null -> BeadPiece(kind, "bigclear", "bigcaps$metal", stain, "bigshine", reach = 15.6f, radius = 13.4f, link = link, before = join)
+                stain != null -> BeadPiece(kind, "bigclear", "bigcaps$metal", stain, "bigshine", reach = 18.2f, radius = 13f, link = link, before = join)
                 look.large == RosaryLarge.GEMS && joined && i == 1 -> medal(back = false, kind = kind)
-                look.large == RosaryLarge.GEMS -> BeadPiece(kind, Stones[stones++ % Stones.size], reach = 16.4f, radius = 12.6f, link = link, before = join)
-                else -> BeadPiece(kind, when (look.large) { RosaryLarge.EBONY -> "bigebony"; RosaryLarge.PEARL -> "bigpearl"; RosaryLarge.FILIGREE -> "filigree$metal"; else -> "bigolive" },
-                    "bigcaps$metal", reach = 15.6f, radius = 13.4f, link = link, before = join)
+                look.large == RosaryLarge.GEMS -> BeadPiece(kind, Stones[stones++ % Stones.size], reach = 19.6f, radius = 12.6f, link = link, before = join)
+                else -> BeadPiece(kind, when (look.large) {
+                    RosaryLarge.EBONY -> "bigebony"; RosaryLarge.PEARL -> "bigpearl"; RosaryLarge.LAPIS -> "biglapis"; RosaryLarge.OLIVE -> "bigolive"
+                    RosaryLarge.FILIGREE -> "filigree$metal"; else -> "fluted$metal"
+                }, "bigcaps$metal".takeIf { look.large != RosaryLarge.FILIGREE && look.large != RosaryLarge.FLUTED }, reach = 18.2f, radius = 13f, link = link, before = join)
             }
             BeadKind.KNOT -> if (stain != null) BeadPiece(kind, "clear", stain = stain, shine = "shine", size = 0.46f, reach = 4.6f, radius = 5f, link = link)
                 else BeadPiece(kind, "knot", reach = 4.6f, radius = 5f, link = link)
@@ -245,8 +248,8 @@ internal fun DrawScope.drawBeadByDay(pictures: Map<String, ImageBitmap>, piece: 
     piece.cups?.let { picture(it) }
 }
 
-/** Told beads are whole; those to come wait, paler. */
-internal fun beadPresence(told: Float, inHand: Float) = 0.46f + 0.54f * maxOf(told, inHand)
+/** Told beads are whole; those to come wait, paler, and the large ones less so, to be seen coming. */
+internal fun beadPresence(told: Float, inHand: Float, large: Boolean = false): Float { val least = if (large) 0.72f else 0.46f; return least + (1f - least) * maxOf(told, inHand) }
 
 @Composable
 internal fun beadShadow() = if (LocalAppDesign.current.isDark) 0.42f else 0.24f

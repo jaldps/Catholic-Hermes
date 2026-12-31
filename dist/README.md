@@ -6,7 +6,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 
 [Descargar Catholic1 2.10.0](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.10.0/Catholic1-2.10.0.apk) · Código 111. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
 
-- **Mi rosario.** Reza con cuentas de olivo, ébano, nácar o lapislázuli, o con el rosario de joyas: cinco piedras preciosas, perlas de cinco tonos, crucifijo de oro y rubíes y la Medalla Milagrosa por sus dos caras. Cambia cada parte en Rosario → Opciones → «Mi rosario». El dibujo de siempre sigue ahí: se llama «Minimalista».
+- **Mi rosario.** Reza con cuentas de olivo, ébano, nácar o lapislázuli, o con el rosario de joyas: cinco piedras preciosas, perlas de cinco tonos, crucifijo de oro y rubíes y la Medalla Milagrosa por sus dos caras. Las cuentas grandes son alargadas y de otro color, para reconocerlas de un vistazo. Cambia cada parte en Rosario → Opciones → «Mi rosario». El dibujo de siempre sigue ahí: se llama «Minimalista».
 - **La cuenta en su sitio.** La que rezas queda en el centro. Al avanzar, el crucifijo y las medallas se balancean un poco.
 - **A la luz de la vela, más fácil.** «Anterior» y «Siguiente» ocupan los lados de la vela. «Al inicio» y «Escuchar» quedan arriba, pequeños.
 - **Avisos a pantalla completa.** En Recordatorios eliges cuáles: la Coronilla de la Misericordia, con las palabras del Señor sobre las tres de la tarde; la Misa de hoy, que es un aviso nuevo; tu novena y el Rosario.
