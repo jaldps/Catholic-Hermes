@@ -7,7 +7,7 @@ Sección independiente de Catholic1. Se abre solo desde la tarjeta «Mi oratorio
 - **Diez velas propias**, sin fotografías de terceros. `tools/oratory_scene/candles.py` las modela y las dibuja siguiendo el recorrido real de la luz (Blender Cycles): la cera deja pasar la luz por dentro, el vidrio la tiñe y la refleja, y el charco de cera brilla. `pack.py` las guarda en `assets/candles`.
 - **Tres dibujos por vela:** apagada, encendida con la llama hacia la izquierda y hacia la derecha. La llama viva decide cuánto se ve de cada uno, y así la cera se ilumina con ella. El teléfono solo mezcla imágenes: no calcula luces.
 - **Seis llamas** (`assets/oratory/flame.js` y `OratoryFlame.kt`, con las mismas cuentas): Natural, Recogida, Respiración pausada, Danzante, Viva y Chispeante. «Llama quieta» y la reducción de movimiento del sistema las detienen.
-- **Luz en la escena:** halo, motas de polvo, reflejo en la madera y la imagen de fondo iluminada desde la vela.
+- **Luz en la escena:** halo, motas de polvo y la imagen de fondo iluminada desde donde esté la vela, con la caída natural de la luz. La vela no lleva piso: solo la sombra suave de su pie, que se mueve con ella.
 - **Fuera del oratorio** se usan la misma vela y la misma llama. La luz mueve la imagen, nunca el texto.
 - **Medir:** la página con `?stats=1` muestra fotogramas por segundo y tiempo de dibujo.
 

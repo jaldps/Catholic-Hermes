@@ -66,17 +66,19 @@ function paintCast(){
  const k=.5,w=c.width=Math.round(innerWidth*k),h=c.height=Math.round(innerHeight*k),g=c.getContext('2d');
  if(!im||!im.naturalWidth||!art.clientWidth)return;
  const lamp=$('lamp').getBoundingClientRect(),box=art.getBoundingClientRect(),s=box.width/art.clientWidth;
- const x=(lamp.left+lamp.width/2)*k,y=(lamp.top+lamp.height*.44)*k,reach=lamp.width*.78*k;
+ const x=(lamp.left+lamp.width/2)*k,y=(lamp.top+lamp.height*.44)*k,reach=Math.max(lamp.width,$('lamp').offsetWidth)*1.25*k;
  const [px,py]=art.style.backgroundPosition.split(' ').map(parseFloat),[pw,ph]=art.style.backgroundSize.split(' ').map(parseFloat);
  if(!(pw&&ph))return;
  const tall=innerHeight>=innerWidth;
  g.save();g.beginPath();g.rect(box.left*k,box.top*k,box.width*k,box.height*k);g.clip();
- if(prefs.blur)g.filter='blur('+prefs.blur*k+'px)';
+ // Seen by candlelight the colours wake: brighter than the picture in the dark, and warm.
+ g.filter='brightness('+Math.max(1.55,1.45*prefs.bright/100)+') saturate(1.08)'+(prefs.blur?' blur('+prefs.blur*k+'px)':'');
  g.drawImage(im,(box.left+px*s)*k,(box.top+py*s)*k,pw*s*k,ph*s*k);g.restore();
  const cover=(mode,fill)=>{g.globalCompositeOperation=mode;g.fillStyle=fill;g.fillRect(0,0,w,h)};
- cover('multiply','#ffcf8c');
- const near=g.createRadialGradient(x,y,0,x,y,reach);
- [[0,.62],[.25,.44],[.5,.20],[.75,.06],[1,0]].forEach(([d,a])=>near.addColorStop(d,'rgba(0,0,0,'+a*(1-prefs.dark/220)+')'));
+ cover('multiply','#ffd092');
+ // Light falls off with the square of the distance; the candle hides from it what lies below, so more of it climbs.
+ const strength=.97*(1-prefs.dark/260),near=g.createRadialGradient(x,y,0,x,y-reach*.14,reach),far=1/(1+2.7**2);
+ for(let i=0;i<=16;i++){const d=i/16;near.addColorStop(d,'rgba(0,0,0,'+(strength*(1/(1+(d*2.7)**2)-far)/(1-far)).toFixed(4)+')')}
  cover('destination-in',near);
  if(!tall){
   // Sideways the picture fades out at its edges; so does its light.

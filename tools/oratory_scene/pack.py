@@ -3,7 +3,7 @@
     v/bin/python tools/oratory_scene/pack.py OUT
 
 `off` is the candle unlit; `l` and `r`, lit by a flame that leans to each side, which are laid over it with the strength
-of the living flame. The wood it stands on fades away softly. <kind>-s-{off,on}.webp are the candle alone, small, for
+of the living flame. The wood they were rendered on is left out. <kind>-s-{off,on}.webp are the candle alone, small, for
 the header.
 """
 import sys
@@ -14,8 +14,6 @@ from PIL import Image
 
 LEFT, TOP, RIGHT, BOTTOM = -170, -96, 170, 276  # units, from the foot of the flame
 W, FOOT = 380, 294
-STANDS = {3: 84, 6: 150, 8: 58, 9: 84}  # how far below the flame's foot each one stands
-MIDDLE = {8: 62}
 DIM = .66
 PALE = (1, 4, 5)  # white wax shows the least speck of colour
 GLASS = (6, 9)  # what stands behind them is seen through their dark parts
@@ -56,14 +54,12 @@ def pack(kind):
     mask = np.asarray(Image.open(src / f"{kind}-mask.png").getchannel("A").crop(box), np.float32) / 255
     y, x = np.mgrid[0:mask.shape[0], 0:mask.shape[1]]
     x, y = x / k + LEFT, y / k + TOP
-    base = STANDS.get(kind, 192)
-    # The table: an oval of light round its foot, longer towards the eye, where the reflections fall.
-    dx, dy = x - MIDDLE.get(kind, 0) * .5, y - base
-    far = np.hypot(dx / 165, np.where(dy < 0, dy / 52, dy / (128 if base < 160 else 84)))
-    table = smooth((1 - far) / .75) * .94
-    # Nothing reaches the edge of the frame.
-    table *= smooth((RIGHT - np.abs(x)) / 34) * smooth((BOTTOM - y) / 26)
-    alpha = np.maximum(mask, table)
+    # The candle can be carried anywhere, so the wood it was rendered on stays behind: with
+    # it comes only the soft shade of its own foot.
+    ys, xs = np.nonzero(mask > .5)
+    foot, half, middle = ys.max() / k + TOP, (xs.max() - xs.min()) / k / 2, (xs.max() + xs.min()) / k / 2 + LEFT
+    shade = .42 * np.exp(-((x - middle) / (half * .85)) ** 2 - ((y - foot + 1) / 7) ** 2)
+    alpha = mask
     looks = {n: clean(np.asarray(Image.open(src / f"{kind}-{n}.png").convert("RGB").crop(box)), mask, 26 if kind in PALE else 9) for n in ("off", "l", "r")}
     body = through = mask
     if kind in GLASS:
@@ -72,21 +68,21 @@ def pack(kind):
         solid = smooth(bright / 105)
         # The app lays two or three of these pictures one on another, so each one hides less than the glass does.
         body, through = mask * (.3 + .7 * solid), mask * (.2 + .8 * solid)
-        alpha = np.maximum(through, table)
+        alpha = through
     for name in ("off", "l", "r"):
         rgb = np.round(looks[name])
         if kind in PUDDLE:
             # The body shades its own puddle and leaves it only the blue of the window: give it back a little of the wax.
             warm = smooth((y - PUDDLE[kind] + 5) / 9)[..., None] * smooth((mask - .3) / .5)[..., None]
             rgb = np.clip(rgb * (1 + warm * (np.array([1.08, 1.0, .84] if name == "off" else [1.42, 1.24, .88]) - 1)), 0, 255)
-        if name != "off":  # the wood returns the colour of the flame
-            rgb = rgb * (1 - (1 - mask[..., None]) * np.array([0, .12, .34]))
-        else:
+        if name == "off":
             rgb = rgb * DIM  # put out, the room is darker than the studio light that shows its shape
         if kind in GLASS:
             rgb = np.clip(rgb * (1 + mask * (1 / np.maximum(alpha, .2) - 1))[..., None], 0, 255)
         rgb = np.where(alpha[..., None] < 1 / 255, 0, rgb)
-        Image.fromarray(np.dstack([rgb, np.round(alpha * 255)]).astype(np.uint8)).save(out / f"{kind}-{name}.webp", quality=86, method=6, alpha_quality=100)
+        whole = alpha + (1 - alpha) * shade * (1 - mask) if name == "off" else alpha
+        rgb = rgb * (alpha / np.maximum(whole, 1e-3))[..., None]
+        Image.fromarray(np.dstack([rgb, np.round(whole * 255)]).astype(np.uint8)).save(out / f"{kind}-{name}.webp", quality=86, method=6, alpha_quality=100)
     for name, rgb in (("off", looks["off"] * DIM), ("on", (looks["l"] + looks["r"]) / 2)):
         a = Image.fromarray(np.dstack([np.minimum(rgb * mask[..., None], body[..., None] * 255), body * 255]).round().astype(np.uint8), "RGBA").resize((round((RIGHT - LEFT) * 1.2), round((BOTTOM - TOP) * 1.2)), Image.LANCZOS)
         small = np.asarray(a, np.float32)
