@@ -347,7 +347,7 @@ fun RemindersScreen(
                     titleTag = "reminders_title")
             },
             supporting = {
-                Column(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     com.example.ui.components.SaveFailureNotice("reminders", lang)
                     com.example.ui.components.SaveFailureNotice("calendar-sync", lang)
                     fullScreenNotices()

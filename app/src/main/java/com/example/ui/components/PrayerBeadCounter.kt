@@ -115,7 +115,7 @@ class BeadStyle(val colors: List<Color?> = emptyList(), val dimmed: Set<Int> = e
 private fun isLight(c: Color) = (0.299f * c.red + 0.587f * c.green + 0.114f * c.blue) > 0.86f
 
 /** The colours of a strand, from the Lumen palette. */
-private class PearlInks(
+internal class PearlInks(
     val todoFill: Color,
     val todoHighlight: Color,
     val todoEdge: Color,
@@ -134,7 +134,7 @@ private class PearlInks(
 )
 
 @Composable
-private fun pearlInks(): PearlInks {
+internal fun pearlInks(): PearlInks {
     val design = LocalAppDesign.current
     val p = design.palette
     return if (design.isDark) {
@@ -177,7 +177,7 @@ private fun pearlInks(): PearlInks {
 }
 
 /** A large bead has a diamond cut with restrained facets lit from the upper left. */
-private fun DrawScope.drawLargeBead(
+internal fun DrawScope.drawLargeBead(
     centre: Offset,
     radius: Float,
     inks: PearlInks,

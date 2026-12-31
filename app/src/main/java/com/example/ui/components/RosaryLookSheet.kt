@@ -145,10 +145,11 @@ private fun <T> Part(title: String, options: List<T>, chosen: T?, language: AppL
 private fun Swatch(pieces: List<BeadPiece>?) {
     val pictures = rememberBeadPictures(pieces)
     val shadow = beadShadow()
-    val p = LocalAppDesign.current.palette
+    val inks = pearlInks()
     Canvas(Modifier.fillMaxWidth().fillMaxHeight()) {
         if (pieces == null) {
-            for ((x, r) in listOf(-22f to 6f, 0f to 9.5f, 22f to 6f)) drawCircle(p.brand, r.dp.toPx(), center + Offset(x.dp.toPx(), 0f))
+            for (x in listOf(-22f, 22f)) drawCircle(inks.toldFill, 6.dp.toPx(), center + Offset(x.dp.toPx(), 0f))
+            drawLargeBead(center, 11.dp.toPx(), inks, null, 1f, 0f, 1f)
             return@Canvas
         }
         val one = pieces.singleOrNull()
