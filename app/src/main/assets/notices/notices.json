@@ -1914,7 +1914,7 @@
       },
       "body": {
         "es": "Hoy es el día {{day}} de la novena de {{novena}}. Reza hoy con confianza.",
-        "en": "Today is day {{day}} of the novena to {{novena}}. Pray today with trust.",
+        "en": "Today is day {{day}} of your novena: {{novena}}. Pray today with trust.",
         "pt": "Hoje é o dia {{day}} da novena de {{novena}}. Reze hoje com confiança."
       },
       "action": "ROSARY"

@@ -88,11 +88,11 @@ object NovenaRecipient {
 
     /**
      * Fills a novena_day text. Spanish and Portuguese contract the preposition with the article («de el» → «del»,
-     * «de a» → «da»). Without a name the phrase «de {{novena}}» is dropped: «Hoy es el día 3 de la novena».
+     * «de a» → «da»). Without a name the phrase «de {{novena}}» or «: {{novena}}» is dropped: «Hoy es el día 3 de la novena».
      */
     fun fill(raw: String, recipient: String?, day: Int, language: AppLanguage): String {
         var text = raw.replace("{{day}}", day.toString())
-        text = if (recipient == null) text.replace(Regex("\\s+(?:de|of)\\s+\\{\\{novena\\}\\}"), "")
+        text = if (recipient == null) text.replace(Regex("(?:\\s+(?:de|of)|:)\\s+\\{\\{novena\\}\\}"), "")
             else text.replace("{{novena}}", recipient)
         text = when (language) {
             AppLanguage.ES -> text.replace(Regex("\\bde el\\b"), "del")

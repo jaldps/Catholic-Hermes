@@ -121,6 +121,9 @@ class NoticeUiTest {
         compose.onNodeWithTag("reminders_screen").performScrollToNode(hasTestTag("full_screen_notices"))
         compose.onNodeWithTag("full_screen_notices", useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
         waitFor("full_screen_sheet")
+        // Without the permission no window opens: the sheet itself says so.
+        compose.onNodeWithTag("full_screen_try", useUnmergedTree = true).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("try_answer")
         fun mass() = runBlocking { NoticeStore(app).settings.first().pref(NoticeType.MASS_TODAY).enabled to styles.noticeStyles.first()["mass_today"] }
         compose.onNodeWithTag("full_screen_mass_today", useUnmergedTree = true).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.waitUntil(15_000) { mass() == (true to com.example.data.reminders.ReminderStyle.INTRUSIVE) }

@@ -114,7 +114,7 @@ internal fun FullScreenNoticesRow(
         tag = "full_screen_notices",
     )
 
-    if (open && items != null) FullScreenNoticesSheet(lang, items, onDismiss = { open = false }, onPermission = { overlayExplainer = true }, onAnswer = onSaved, onToggle = { item, enabled ->
+    if (open && items != null) FullScreenNoticesSheet(lang, items, onDismiss = { open = false; begun = emptyList() }, onPermission = { overlayExplainer = true }, onToggle = { item, enabled ->
         if (enabled) onFirstEnable()
         if (enabled && !PrayerAlerts.canDrawOverlays(app)) overlayExplainer = true
         val undo = !enabled && item.id in begun
@@ -145,7 +145,6 @@ private fun FullScreenNoticesSheet(
     items: List<FullScreenItem>,
     onDismiss: () -> Unit,
     onPermission: () -> Unit,
-    onAnswer: (String) -> Unit,
     onToggle: (FullScreenItem, Boolean) -> Unit,
 ) {
     val design = LocalAppDesign.current
@@ -199,6 +198,7 @@ private fun FullScreenNoticesSheet(
             Spacer(Modifier.height(18.dp))
             // The first one that is on, or the chaplet, so the person sees what they are choosing.
             val sample = items.firstOrNull { it.on } ?: items.first()
+            var answer by remember { mutableStateOf<String?>(null) }
             AppSecondaryCapsule(
                 label = lang.pick3("Ver un ejemplo", "See an example", "Ver um exemplo"),
                 onClick = {
@@ -214,11 +214,12 @@ private fun FullScreenNoticesSheet(
                                 notificationId = "notice_${sample.id}".hashCode())
                         }
                     }.getOrNull()
-                    tryAnswer(app, lang, shown)?.let(onAnswer)
+                    answer = tryAnswer(app, lang, shown)
                 },
                 fillWidth = true,
                 tag = "full_screen_try"
             )
+            TryAnswer(answer)
             Spacer(Modifier.height(12.dp))
         }
     }

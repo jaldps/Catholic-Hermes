@@ -682,6 +682,7 @@ fun RemindersScreen(
             if (style == ReminderStyle.INTRUSIVE) {
                 Column(Modifier.padding(horizontal = design.spacing.gutter)) {
                     Spacer(Modifier.height(12.dp))
+                    var answer by remember(open.id) { mutableStateOf<String?>(null) }
                     AppSecondaryCapsule(
                         label = lang.pick3("Probar a pantalla completa", "Try full screen", "Testar em tela cheia"),
                         onClick = {
@@ -689,11 +690,12 @@ fun RemindersScreen(
                                 PrayerAlerts.present(app, open.id, open.title(languageCode), clock(hour, minute, is24h, lang),
                                     open.body(languageCode), languageCode)
                             }.getOrNull()
-                            tryAnswer(app, lang, shown)?.let { toast = it }
+                            answer = tryAnswer(app, lang, shown)
                         },
                         fillWidth = true,
                         tag = "reminder_try_intrusive"
                     )
+                    TryAnswer(answer)
                 }
             }
             Spacer(Modifier.height(18.dp))

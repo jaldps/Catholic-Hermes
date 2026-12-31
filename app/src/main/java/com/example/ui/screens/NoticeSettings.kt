@@ -308,6 +308,7 @@ internal fun NoticeSettingsSection(
                 if (style == ReminderStyle.INTRUSIVE) {
                     Column(Modifier.padding(horizontal = design.spacing.gutter)) {
                         Spacer(Modifier.height(12.dp))
+                        var answer by remember(open.id) { mutableStateOf<String?>(null) }
                         AppSecondaryCapsule(
                             label = lang.pick3("Probar a pantalla completa", "Try full screen", "Testar em tela cheia"),
                             onClick = {
@@ -319,11 +320,12 @@ internal fun NoticeSettingsSection(
                                         notificationId = "notice_${open.id}".hashCode()
                                     )
                                 }.getOrNull()
-                                tryAnswer(app, lang, shown)?.let(onSaved)
+                                answer = tryAnswer(app, lang, shown)
                             },
                             fillWidth = true,
                             tag = "notice_try_intrusive"
                         )
+                        TryAnswer(answer)
                     }
                 }
                 Spacer(Modifier.height(18.dp))

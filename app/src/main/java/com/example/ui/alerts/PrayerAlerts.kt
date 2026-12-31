@@ -39,8 +39,11 @@ object PrayerAlerts {
     /** Whether the person granted «Mostrar sobre otras apps». */
     fun canDrawOverlays(context: Context): Boolean = runCatching { Settings.canDrawOverlays(context) }.getOrDefault(false)
 
-    /** Whether the app's notifications reach the person at all. */
-    fun canNotify(context: Context): Boolean = runCatching { NotificationManagerCompat.from(context).areNotificationsEnabled() }.getOrDefault(false)
+    /** Whether these notices reach the person as notifications: the app's own permission, and this channel not silenced in Android. */
+    fun canNotify(context: Context): Boolean = runCatching {
+        val manager = NotificationManagerCompat.from(context)
+        manager.areNotificationsEnabled() && manager.getNotificationChannelCompat(PRAYER_ALERT_CHANNEL_ID)?.importance != NotificationManagerCompat.IMPORTANCE_NONE
+    }.getOrDefault(false)
 
     /**
      * Whether Android lets the app's notifications open a full-screen window (Android 14+ may deny it to apps that are

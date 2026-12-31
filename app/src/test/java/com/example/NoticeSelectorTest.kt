@@ -175,7 +175,7 @@ class NoticeSelectorTest {
         val es = pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context)!!
         assertEquals("Novena: día 3", es.title)
         assertEquals("Hoy es el día 3 de la novena de San José. Reza hoy con confianza.", es.body)
-        assertEquals("Today is day 3 of the novena to St. Joseph. Pray today with trust.",
+        assertEquals("Today is day 3 of your novena: St. Joseph. Pray today with trust.",
             pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context, AppLanguage.EN)!!.body)
         assertEquals("Hoje é o dia 3 da novena de São José. Reze hoje com confiança.",
             pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context, AppLanguage.PT)!!.body)
@@ -191,6 +191,9 @@ class NoticeSelectorTest {
         assertNull(NovenaRecipient.of(LocalizedText("Novena para la fertilidad", "Fertility Novena to Conceive a Baby", "Novena para a fertilidade")))
         val nameless = pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), NoticeContext(novena = NovenaNoticeData(null, 5)))!!
         assertEquals("Hoy es el día 5 de la novena. Reza hoy con confianza.", nameless.body)
+        fun nameless(lang: AppLanguage) = pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), NoticeContext(novena = NovenaNoticeData(null, 5)), lang)!!.body
+        assertEquals("Today is day 5 of your novena. Pray today with trust.", nameless(AppLanguage.EN))
+        assertEquals("Hoje é o dia 5 da novena. Reze hoje com confiança.", nameless(AppLanguage.PT))
         // Nothing in progress: nothing to say.
         assertNull(pick(NoticeType.NOVENA_DAY, d(2026, 11, 17)))
     }

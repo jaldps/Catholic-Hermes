@@ -28,7 +28,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -67,8 +70,20 @@ internal fun withoutWindowNote(context: android.content.Context, lang: AppLangua
 
 /** The answer to a try that opened no window; null when it did. */
 internal fun tryAnswer(context: android.content.Context, lang: AppLanguage, shown: PrayerAlerts.Shown?): String? =
-    if (shown == PrayerAlerts.Shown.WINDOW) null else lang.pick3("Falta el permiso «Mostrar sobre otras apps». ", "The “Display over other apps” permission is missing. ",
+    if (shown == PrayerAlerts.Shown.WINDOW) null
+    else if (PrayerAlerts.canDrawOverlays(context)) {
+        if (shown == PrayerAlerts.Shown.FULL_SCREEN_NOTIFICATION) lang.pick3("La ventana no se abrió. El aviso está entre las notificaciones.",
+            "The window did not open. The notice is among the notifications.", "A janela não abriu. O aviso está entre as notificações.")
+        else lang.pick3("No se pudo mostrar el aviso.", "The notice could not be shown.", "Não foi possível mostrar o aviso.")
+    } else lang.pick3("Falta el permiso «Mostrar sobre otras apps». ", "The “Display over other apps” permission is missing. ",
         "Falta a permissão “Sobrepor a outros apps”. ") + withoutWindowNote(context, lang).orEmpty()
+
+/** [tryAnswer] under the button that was touched: a message on the page would stay hidden behind the open sheet. */
+@Composable
+internal fun TryAnswer(answer: String?) {
+    if (answer != null) Text(answer, style = LocalAppTextStyles.current.footnote, color = LocalAppDesign.current.palette.textPrimary,
+        modifier = Modifier.padding(top = 10.dp).semantics { liveRegion = LiveRegionMode.Polite }.testTag("try_answer"))
+}
 
 /** The word a reminder row adds to its subtitle when it arrives as a full-screen window. */
 internal fun intrusiveStyleLabel(lang: AppLanguage): String =
