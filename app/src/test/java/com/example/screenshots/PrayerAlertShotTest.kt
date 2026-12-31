@@ -2,6 +2,9 @@ package com.example.screenshots
 
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.data.models.AppLanguage
@@ -31,7 +34,7 @@ class PrayerAlertShotTest {
             .map { checkNotNull(noticeExample(it, language)) }
         val alerts = listOf(PrayerAlertModel("coronilla", chaplet.title(language.code), "15:00", chaplet.body(language.code), language, "coronilla", 0)) +
             said.map { PrayerAlertModel(it.type.id, it.title, "%02d:%02d".format(it.type.defaultHour, it.type.defaultMinute), it.body, language, it.type.id, 0) }
-        var shown by androidx.compose.runtime.mutableStateOf(alerts.first())
+        var shown by mutableStateOf(alerts.first())
         compose.setContent {
             SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "DARK", reduceMotion = true) { PrayerAlertScreen(shown, {}, {}) }
         }
