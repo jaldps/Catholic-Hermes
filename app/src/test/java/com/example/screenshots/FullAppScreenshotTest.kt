@@ -586,14 +586,16 @@ class FullAppScreenshotTest {
                                 act("rosary_options_button"); detail("olive_options", includeDialog = dialog()) {}
                                 act("rosary_look"); detail("look", includeDialog = dialog()) { settle() }
                                 act("rosary_preset_jewels"); detail("look_jewels", includeDialog = dialog()) { settle() }
-                                compose.onNodeWithTag("rosary_metal_gold").performScrollTo(); detail("look_parts", includeDialog = dialog()) { settle() }
+                                compose.onNode(hasText("Metal ", substring = true) and SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Heading)).performScrollTo(); detail("look_parts", includeDialog = dialog()) { settle() }
                                 close()
                                 detail("jewels_bead") { settle() }
                                 act("rosary_options_button"); detail("jewels_map", includeDialog = dialog()) { compose.onNodeWithTag("rosary_loop_map").performScrollTo(); settle() }
                                 close()
                                 compose.runOnUiThread { ambience.audible = false; ambience.chooseCompany(com.example.data.audio.OratoryCompany.CANDLELIGHT)
                                     ambience.set("candle", com.example.data.audio.AmbienceChannel("candle", 60, true)); ambience.resume() }
-                                act("rosary_options_button"); act("rosary_candlelight"); repeat(3) { settle() }
+                                settle()
+                                // It may already have come up on its own.
+                                if (compose.onAllNodesWithTag("rosary_options_button").fetchSemanticsNodes().isNotEmpty()) { act("rosary_options_button"); act("rosary_candlelight") }; repeat(3) { settle() }
                                 detail("jewels_light") { compose.mainClock.advanceTimeBy(7_000) }
                             }
                         } catch (e: Throwable) { println("ROSARY LOOK FAILED: ${e.stackTraceToString().take(1200)}") }
