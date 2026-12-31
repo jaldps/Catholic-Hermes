@@ -5,8 +5,8 @@ Needs app/src/main/assets/tutorial/tutorial.json (build.py), the pictures in app
 ffmpeg, Pillow, numpy and sherpa-onnx with the Supertonic 3 files listed in data/audio/Supertonic.kt.
 The same files, byte for byte, are also in the npm packages @3sln/donki-lle-voice-multi, -2 and -3 (0.1.1), in base64
 pieces listed by voice.js: check them against the SHA-256 in Supertonic.kt before use.
---splice films only the topics named and those the present video lacks, and copies the rest of it untouched: every topic
-starts on a key frame, in the half second of silence before its voice, so the cuts need no new encoding.
+--splice films only the topics named and those the present video lacks, and copies the rest of it untouched: every topic is a
+whole number of frames from a key frame, and opens in silence, so the cuts need no new encoding. Move the result into the assets.
 --draft films without a voice, with the length the voice would have.
 Writes app/src/main/assets/tutorial/video_<lang>.mp4 and .json (or build/tutorial-video/draft_<lang>.mp4)."""
 import argparse, hashlib, json, re, subprocess, wave
@@ -288,33 +288,64 @@ def splice(lang, pieces, changed, a):
         jobs.append((WORK / f"{lang}_new_{ident}.mp4", scenes))
     print(f"{lang}: films {', '.join(fresh)}", flush=True)
     with ProcessPoolExecutor(4) as pool: filmed = dict(zip(fresh, pool.map(film, jobs)))
-    parts, starts, clock, run = [], {}, 0, []
+    # Every topic is a whole number of frames that opens on a key frame, so the picture is joined by count, not by clock.
+    # The sound is joined apart, by packets of 1024 samples: each stretch falls back on the grid, in the silence between
+    # topics, so what the grid rounds never adds up.
+    WORK.mkdir(parents=True, exist_ok=True)
+    tick = 1000 // FPS
+    parts, starts, clock, sound, silent = [], {}, 0, [], np.zeros(8192, "<i2")
 
-    def copy_run():
-        """Neighbours that stay as they were leave in one piece, with no cut between them."""
-        if not run: return
-        start, end = old["starts"][run[0]], ends[run[-1]]
-        part = WORK / f"{lang}_part_{len(parts):02d}.ts"
-        # Seek a hair inside the first frame, so the key frame of the topic is the one taken.
-        subprocess.run([*ffmpeg, "-ss", f"{start / 1000 + 0.01:.3f}" if start else "0", "-i", video, "-t", f"{(end - start) / 1000 - 0.011:.3f}", "-c", "copy",
-            "-bsf:v", "h264_mp4toannexb", "-avoid_negative_ts", "make_zero", part], check=True)
-        parts.append((part, end - start)); run.clear()
+    def packets(source, name, *codec):
+        out = WORK / f"{lang}_{name}.aac"
+        subprocess.run([*ffmpeg, "-i", source, "-vn", *codec, "-f", "adts", out], check=True)
+        data, at, found = out.read_bytes(), 0, []
+        while at < len(data):
+            assert data[at] == 0xFF and data[at + 1] & 0xF0 == 0xF0, "not a packet"
+            size = (data[at + 3] & 3) << 11 | data[at + 4] << 3 | data[at + 5] >> 5
+            found.append(data[at:at + size]); at += size
+        return found
 
-    for ident, _ in pieces:
-        starts[ident] = clock
-        if ident in fresh:
-            copy_run()
-            sound = WORK / f"{lang}_new.wav"; sing(sound, sounds[ident])
-            part = WORK / f"{lang}_part_{len(parts):02d}.ts"
-            subprocess.run([*ffmpeg, "-i", filmed[ident], "-i", sound, "-c:v", "copy", "-bsf:v", "h264_mp4toannexb", *SOUND, part], check=True)
-            length = round(len(sounds[ident]) / RATE * 1000); parts.append((part, length)); clock += length
-        else:
-            run.append(ident); clock += ends[ident] - old["starts"][ident]
-    copy_run()
+    def grid(ms): return round(ms * RATE / 1000 / 1024)
+
+    def lay(source, begin, until, start):
+        """Puts the packets that sound from [begin] of [source] on the present end of the film, up to [until]."""
+        count = grid(until) - len(sound)
+        first = grid(begin) + (len(sound) - grid(start)) + 1  # the first packet only prepares the decoder
+        assert first + count <= len(source) + 1, (first, count, len(source))
+        sound.extend((source + source[-1:])[first:first + count])
+
+    present = packets(video, "present", "-c", "copy")
+    song = WORK / f"{lang}_new.wav"; sing(song, np.concatenate([sounds[n] for n in fresh] + [silent]))
+    fresh_sound, at = packets(song, "new", *SOUND), 0
+    place = {}
+    for n in fresh: place[n] = at; at += round(len(sounds[n]) / RATE * 1000)
+    names = [ident for ident, _ in pieces]
+    while names:
+        # Neighbours that stay as they were leave in one piece, with no cut between them.
+        run = [names.pop(0)]
+        if run[0] not in fresh:
+            while names and names[0] not in fresh and order.index(names[0]) == order.index(run[-1]) + 1: run.append(names.pop(0))
+        begin = clock
+        for n in run:
+            starts[n] = clock
+            clock += round(len(sounds[n]) / RATE * 1000) if n in fresh else ends[n] - old["starts"][n]
+        count, rest = divmod(clock - begin, tick); assert not rest, run
+        part = WORK / f"{lang}_part_{len(parts):02d}.mp4"
+        source, seek = (filmed[run[0]], []) if run[0] in fresh else (video, ["-ss", f"{old['starts'][run[0]] / 1000 + 0.01:.3f}"] if old["starts"][run[0]] else [])
+        subprocess.run([*ffmpeg, *seek, "-i", source, "-an", "-c", "copy", "-frames:v", str(count), "-bsf:v", "setts=pts=PTS-STARTPTS:dts=DTS-STARTPTS",
+            "-video_track_timescale", "10240", part], check=True)
+        got = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", part],
+            capture_output=True, check=True).stdout.decode().strip().strip(","))
+        assert got == count, (run, got, count)
+        parts.append((part, count))
+        if run[0] in fresh: lay(fresh_sound, place[run[0]], clock, begin)
+        else: lay(present, old["starts"][run[0]], clock, begin)
     listing = WORK / f"{lang}.txt"
-    listing.write_text("".join(f"file '{p}'\nduration {length / 1000:.3f}\n" for p, length in parts))
+    listing.write_text("".join(f"file '{p}'\nduration {count / FPS:.3f}\n" for p, count in parts))
+    joined = WORK / f"{lang}_joined.aac"; joined.write_bytes(b"".join(sound))
     out = WORK / f"spliced_{lang}.mp4"
-    subprocess.run([*ffmpeg, "-f", "concat", "-safe", "0", "-i", listing, "-c", "copy", "-bsf:a", "aac_adtstoasc", "-movflags", "+faststart", out], check=True)
+    subprocess.run([*ffmpeg, "-f", "concat", "-safe", "0", "-i", listing, "-f", "aac", "-i", joined, "-map", "0:v", "-map", "1:a", "-c", "copy",
+        "-video_track_timescale", "10240", "-bsf:a", "aac_adtstoasc", "-movflags", "+faststart", out], check=True)
     out.with_suffix(".json").write_text(json.dumps({"duration": clock, "starts": starts}))
     print(out, f"{out.stat().st_size / 1e6:.1f} MB, {clock / 60000:.1f} min, {len(parts)} parts")
 
