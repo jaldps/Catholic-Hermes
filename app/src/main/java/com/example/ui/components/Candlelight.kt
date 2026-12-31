@@ -262,13 +262,17 @@ fun CandlelightPrayer(state: CandlelightState, language: AppLanguage, page: Cand
     if (!state.open) return
     val context = LocalContext.current
     LaunchedEffect(page.artAsset) { state.hue = page.artAsset?.let { ImageHue.of(context, it) } }
+    // The layer is drawn outside the page, in another composition: only what it reads as state is sure to reach it.
+    // With the page merely captured, it stayed on the first step and «Siguiente» went nowhere.
+    val shown by rememberUpdatedState(page)
+    val tongue by rememberUpdatedState(language)
     AppLayer {
         CandlelightTheme(state) {
             val styles = LocalAppTextStyles.current
             // A step larger than on the page, unless the person already reads large.
             val larger = if (LocalDensity.current.fontScale > 1.2f) 1f else 1.16f
             val reading = styles.reading.copy(fontSize = styles.reading.fontSize * larger, lineHeight = styles.reading.lineHeight * (1f + (larger - 1f) * 0.6f))
-            CompositionLocalProvider(LocalAppTextStyles provides styles.copy(reading = reading)) { Chapel(state, language, page) }
+            CompositionLocalProvider(LocalAppTextStyles provides styles.copy(reading = reading)) { Chapel(state, tongue, shown) }
         }
     }
 }
@@ -581,7 +585,7 @@ private fun Heading(page: CandlelightPage) {
     page.kicker?.let { Text(it, style = styles.footnote.copy(fontWeight = FontWeight.Medium), color = p.accent, modifier = Modifier.padding(bottom = 2.dp)) }
     if (page.title != null || page.count != null) Row(verticalAlignment = Alignment.Bottom) {
         Text(page.title.orEmpty(), style = styles.title2, color = p.textPrimary, modifier = Modifier.weight(1f).semantics { heading() }.testTag("candlelight_title"))
-        page.count?.let { Text(it, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(start = 12.dp, bottom = 3.dp)) }
+        page.count?.let { Text(it, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(start = 12.dp, bottom = 3.dp).testTag("candlelight_count")) }
     }
     Spacer(Modifier.height(8.dp))
 }
