@@ -2,6 +2,13 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.10.1
+
+[Descargar Catholic1 2.10.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.10.1/Catholic1-2.10.1.apk) · Código 112. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Corregido: «Siguiente» vuelve a avanzar a la luz de la vela.** En el Rosario y las coronillas la pantalla se quedaba en la primera oración. Ya funcionan «Siguiente», «Anterior», «Al inicio» y «Deshacer».
+- **La imagen te acompaña toda la oración.** A la luz de la vela, el fondo toma los colores del santo o del misterio y, al avanzar el texto en vertical, su figura queda tenue detrás de las palabras. Si el cuadro es muy claro, el velo se atenúa para que el texto se lea bien.
+
 ## Catholic1 2.10.0
 
 [Descargar Catholic1 2.10.0](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.10.0/Catholic1-2.10.0.apk) · Código 111. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.

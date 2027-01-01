@@ -100,6 +100,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -3663,6 +3664,9 @@ internal fun NovenaDayView(
     val meditationParagraphs = remember(meditation) { prayerParagraphs(meditation) }
     val meditationGroups = remember(meditationParagraphs) { candleGroups(meditationParagraphs) }
     val paragraphGroups = remember(paragraphs) { candleGroups(paragraphs) }
+    // Candlelight is drawn in another composition: what changes within the day reaches its parts only as state.
+    val prayedNow by rememberUpdatedState(prayed)
+    val speakingNow by rememberUpdatedState(speaking)
     CandlelightPrayer(candle, currentLanguage, CandlelightPage(
         key = "${novena.id}/${dayData.dayNumber}",
         artAsset = rememberFirstAsset(novenaArt(novena), ArtLily),
@@ -3694,9 +3698,9 @@ internal fun NovenaDayView(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (continueChaplet != null) AppSecondaryCapsule(
                     label = currentLanguage.pick("Continuar con la Coronilla", "Continue with the Chaplet", "Continuar com o Terço"),
-                    onClick = { if (speaking) onStop(); continueChaplet() }, fillWidth = true, tag = "candlelight_continue_chaplet"
+                    onClick = { if (speakingNow) onStop(); continueChaplet() }, fillWidth = true, tag = "candlelight_continue_chaplet"
                 )
-                if (prayed) Text(currentLanguage.pick("Día ${dayData.dayNumber} rezado", "Day ${dayData.dayNumber} prayed", "Dia ${dayData.dayNumber} rezado"),
+                if (prayedNow) Text(currentLanguage.pick("Día ${dayData.dayNumber} rezado", "Day ${dayData.dayNumber} prayed", "Dia ${dayData.dayNumber} rezado"),
                     style = styles.headline, color = LocalAppDesign.current.palette.textPrimary)
                 else AppPrimaryCapsule(
                     label = currentLanguage.pick("Completar día ${dayData.dayNumber}", "Complete day ${dayData.dayNumber}", "Completar dia ${dayData.dayNumber}"),

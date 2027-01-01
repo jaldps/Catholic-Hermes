@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.audio.AmbienceChannel
@@ -75,15 +76,21 @@ class CandlelightStepsTest {
         assertEquals("and «Deshacer» returns", seen.last(), title())
     }
 
-    private fun launch(destination: AppDestination) {
+    private fun light() {
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread {
+            OratoryAmbience.chooseCompany(OratoryCompany.CANDLELIGHT)
+            OratoryAmbience.set("candle", AmbienceChannel("candle", 60, true)); OratoryAmbience.resume()
+        }
+    }
+
+    private fun launch(destination: AppDestination, lit: Boolean = true) {
         val store = UserPreferencesStore(app)
         val repository = CatholicDataRepository(app).apply { setLanguage(AppLanguage.ES) }
         val database = Room.inMemoryDatabaseBuilder(app, SanctaFidesDatabase::class.java).allowMainThreadQueries().build()
         val prefs = runBlocking { store.setLanguage(AppLanguage.ES); store.preferences.first() }.copy(language = AppLanguage.ES, hasChosenLanguage = true)
         OratoryAmbience.audible = false
-        OratoryAmbience.set("candle", AmbienceChannel("candle", 60, true)); OratoryAmbience.resume()
-        OratoryAmbience.chooseCompany(OratoryCompany.CANDLELIGHT)
-        compose.mainClock.autoAdvance = false
+        if (lit) light()
         compose.runOnUiThread { compose.activity.setContent { SanctaFidesTheme(reduceMotion = false) {
             MainApp(repository, database.dao(), LiturgicalTtsManager(app), store, prefs, initialDestination = destination)
         } } }
@@ -93,6 +100,27 @@ class CandlelightStepsTest {
     private fun chaplet(devotion: Devotion, id: String? = null) {
         RosarySessionStore.save(app, RosarySession(devotion = devotion, chapletId = id), RosaryMysteryType.JOYFUL)
         launch(AppDestination.ROSARY)
+    }
+
+    /** Completing the day is a toggle: if it did not show, a second tap would undo it. */
+    @Test fun aNovenaDayCompletedByCandlelightShowsIt() {
+        // Until the day is open nothing burns, and the clock may run by itself: a list cannot be searched with it stopped.
+        launch(AppDestination.PRAYERS, lit = false)
+        fun act(what: SemanticsMatcher) { compose.onAllNodes(what)[0].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); pass(1000) }
+        act(hasTestTag("prayers_segment_novenas")); until("novena_index")
+        val card = hasTestTag("novena_card_novena-a-san-jose")
+        compose.onNodeWithTag("novena_index").performScrollToNode(card)
+        act(hasClickAction() and (card or hasAnyAncestor(card))); until("novena_start_button"); act(hasTestTag("novena_start_button"))
+        light(); until("candlelight")
+        var taps = 0
+        while (taps++ < 60 && !(has("candlelight_complete_day") && compose.onNodeWithTag("candlelight_complete_day").getUnclippedBoundsInRoot().top < 500.dp)) {
+            compose.onNodeWithTag("candlelight").performTouchInput { down(androidx.compose.ui.geometry.Offset(centerX, height * 0.4f)); up() }; pass(700)
+        }
+        println("TAPS $taps")
+        act(hasTestTag("candlelight_complete_day"))
+        repeat(20) { if (has("candlelight_complete_day")) pass(200) }
+        compose.onNodeWithTag("candlelight_complete_day").assertDoesNotExist()
+        compose.onNode(hasText("Día 1 rezado") and hasAnyAncestor(hasTestTag("candlelight"))).assertExists()
     }
 
     @Test fun theRosaryGoesOn() { launch(AppDestination.ROSARY); go(5) }

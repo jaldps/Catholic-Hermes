@@ -154,3 +154,10 @@ Rama `claude/eloquent-franklin-5ie2sj`.
 - **Videos.** Los tres se unieron por fotogramas: sin saltos, con silencio en cada unión, y los 78 temas que no cambiaron son idénticos a los de antes.
 - **Pendiente:** faltan 26 imágenes de novenas.
 - **Sin comprobar en un teléfono:** el movimiento del rosario, el tacto de los botones nuevos, los avisos con el teléfono bloqueado, TalkBack y la fluidez al arrastrar la vela.
+
+## 2.10.1 (código 112)
+
+- **«Siguiente» no avanzaba a la luz de la vela.** La capa se dibuja en otra composición y se quedaba con la primera página que recibió; ahora la lee como estado. Las pruebas anteriores usaban una página de juguete y no lo veían: `CandlelightStepsTest` usa la app entera, con animaciones y toques, en el Rosario, la Misericordia y otra coronilla.
+- **El velo.** El color de la imagen llena la página y, en vertical, su figura sigue detrás del texto al avanzar. Ver `docs/design/CATHOLIC1.md` §5.10.
+- **Crítico independiente.** Señaló que con cuadros claros el texto bajaba de contraste y que «Completar día» podía sufrir el mismo fallo que «Siguiente». Ahora el velo tiene un tope de brillo, y lo que cambia dentro de una página llega como estado, con prueba propia.
+- **Sin comprobar en un teléfono:** el arreglo, el velo y su fluidez.

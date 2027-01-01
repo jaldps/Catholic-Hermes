@@ -1563,6 +1563,8 @@ fun RosaryScreen(
     LaunchedEffect(index) { if (index > 0) restartedFrom = null }
     // The whole string goes by over the flame; what is not prayed in this devotion is left out.
     val string = remember(guide) { guide.steps.map { it.bead }.distinct().sorted() }
+    // Candlelight is drawn in another composition: what changes within a step reaches its parts only as state.
+    val guidedNow by rememberUpdatedState(instructionsOn)
     CandlelightPrayer(candle, lang, CandlelightPage(
         key = prayerKey,
         artAsset = artPath,
@@ -1573,7 +1575,7 @@ fun RosaryScreen(
         count = count,
         parts = listOfNotNull(
             CandlePart("prayer") {
-                CandlePrayerStep(step, lang, currentlySpeaking, instructionsOn)
+                CandlePrayerStep(step, lang, currentlySpeaking, guidedNow)
             },
             if (showsMercyPromise) CandlePart("promise") { MercyHourPromise(lang, Modifier.padding(top = 12.dp)) } else null
         ),

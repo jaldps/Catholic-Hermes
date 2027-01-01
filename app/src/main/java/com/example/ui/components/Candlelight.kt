@@ -51,8 +51,12 @@ import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -78,6 +82,9 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -129,6 +136,8 @@ import com.example.ui.theme.DesignTokens
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import kotlin.math.abs
+import kotlin.math.pow
+import kotlin.math.sqrt
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
@@ -405,6 +414,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                     }) { _, by -> way += by }
                 }
         ) {
+            Veil(page, sideways, light, maxOf(height * 0.30f, safe.top + 148.dp), safe.top + 8.dp) { scroll.value }
             Altar(page, sideways, light, if (sideways) textStart + 56.dp else height * 0.46f,
                 // Raised hands stay clear of «Década 1 de 5».
                 safe.top + if (page.place != null && !sideways) 34.dp else 8.dp, if (sideways) height * 0.62f else maxOf(height * 0.30f, safe.top + 148.dp) - 4.dp, { lead },
@@ -573,8 +583,8 @@ private fun Modifier.record(places: MutableList<Pair<Int, Int>>, index: Int) = o
 
 @Composable
 private fun Lit(lit: Boolean, still: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
-    // Half the light still reads at 5:1 on the dark.
-    val shine by animateFloatAsState(if (lit) 1f else 0.56f, if (still) snap() else tween(380), label = "lit")
+    // Two thirds of the light still read at 4.5:1 over the brightest veil.
+    val shine by animateFloatAsState(if (lit) 1f else 0.66f, if (still) snap() else tween(380), label = "lit")
     Box(modifier.graphicsLayer { alpha = shine }) { content() }
 }
 
@@ -610,6 +620,77 @@ internal fun altarFrame(picture: IntSize, subject: Rect, width: Float, top: Floa
     return Rect(Offset(x, minOf(y, 0f)), Size(w, h))
 }
 
+/**
+ * The saint's own picture stays behind the prayer: over the whole page as light and colour only and, once the text has
+ * climbed over the altar, the figure itself, faint, behind the words. Lying down the altar never leaves: colour only.
+ */
+@Composable
+private fun Veil(page: CandlelightPage, sideways: Boolean, light: Int, line: Dp, top: Dp, scrolled: () -> Int) {
+    if (page.artAsset == null) return
+    val dark = LocalAppDesign.current.palette.canvas
+    // The figure comes as the altar goes, and is not even composed before.
+    val climbing by remember(scrolled) { derivedStateOf { scrolled() > 0 } }
+    Crossfade(page.artAsset, animationSpec = if (LocalAppDesign.current.reduceMotion) snap() else tween(500), label = "veil") { asset ->
+        val picture = rememberAssetBitmap(asset, 1080)
+        val subject = rememberHeroMeta(asset).subject ?: AnySubject
+        val soft by produceState<Cloth?>(null, picture) { value = picture?.let { withContext(Dispatchers.Default) { runCatching { softened(it) }.getOrNull() } } }
+        // A pale picture gives a fainter veil, so that it keeps its drawing under [BrightestVeil].
+        val strength = soft?.let { minOf(0.34f, 1f - sqrt(1f - minOf(1f, PalestVeil / it.peak.pow(1.33f)))) * (0.62f + 0.38f * light / 100f) } ?: 0f
+        val shown by animateFloatAsState(if (soft != null) 1f else 0f, if (LocalAppDesign.current.reduceMotion) snap() else tween(500), label = "veilShown")
+        Box(Modifier.fillMaxSize().testTag("candlelight_veil")) {
+            Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = shown }) {
+                val cloth = soft?.picture ?: return@Canvas
+                val scale = maxOf(size.width / cloth.width, size.height / cloth.height) * 1.1f
+                val w = cloth.width * scale; val h = cloth.height * scale
+                drawImage(cloth, dstOffset = IntOffset(((size.width - w) / 2).roundToInt(), ((size.height - h) / 2).roundToInt()),
+                    dstSize = IntSize(w.roundToInt(), h.roundToInt()), alpha = strength, filterQuality = FilterQuality.High)
+                drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.6f to dark.copy(alpha = 0.40f), 1f to dark.copy(alpha = 0.72f)))
+            }
+            if (!sideways && climbing) Canvas(Modifier.fillMaxSize().graphicsLayer {
+                compositingStrategy = CompositingStrategy.Offscreen
+                alpha = ((scrolled() - size.height * 0.12f) / (size.height * 0.20f)).coerceIn(0f, 1f) * strength
+            }) {
+                if (picture == null) return@Canvas
+                val place = altarFrame(IntSize(picture.width, picture.height), subject, size.width, top.toPx() + 40.dp.toPx(), line.toPx() + 120.dp.toPx(), 440.dp.toPx())
+                drawImage(picture, dstOffset = IntOffset(place.left.roundToInt(), place.top.roundToInt()),
+                    dstSize = IntSize(place.width.roundToInt(), place.height.roundToInt()), filterQuality = FilterQuality.High)
+                val melt = 72.dp.toPx(); val end = minOf(place.bottom, size.height * 0.72f)
+                if (place.left > 1f) drawRect(Brush.horizontalGradient(*Melt, startX = place.left, endX = place.left + melt), blendMode = BlendMode.DstIn)
+                if (place.right < size.width - 1f) drawRect(Brush.horizontalGradient(*Melt, startX = place.right, endX = place.right - melt), blendMode = BlendMode.DstIn)
+                drawRect(Brush.verticalGradient(*Melt, startY = end, endY = end - melt * 3f), blendMode = BlendMode.DstIn)
+            }
+        }
+    }
+    Canvas(Modifier.fillMaxSize()) { drawRect(BrightestVeil, blendMode = BlendMode.Darken) }
+}
+
+private const val PalestVeil = 0.30f
+
+/** Nothing behind the words is brighter: what is being prayed reads at 7:1 at least, and what waits at 4.5:1. */
+private val BrightestVeil = Color(0xFF4A4133)
+
+/** A picture as a veil, and how bright its palest parts are, from 0 to 1. */
+private class Cloth(val picture: ImageBitmap, val peak: Float)
+
+/** The picture reduced and blurred three times, which is all a veil keeps of it; it works on every Android. */
+private fun softened(picture: ImageBitmap): Cloth {
+    val w = 72; val h = (w * picture.height / picture.width).coerceIn(24, 160); val r = 5
+    val small = android.graphics.Bitmap.createScaledBitmap(android.graphics.Bitmap.createScaledBitmap(picture.asAndroidBitmap(), w * 4, h * 4, true), w, h, true)
+    var from = IntArray(w * h).also { small.getPixels(it, 0, w, 0, 0, w, h) }
+    fun pass(across: Boolean) {
+        val to = IntArray(w * h)
+        for (y in 0 until h) for (x in 0 until w) {
+            var red = 0; var green = 0; var blue = 0
+            for (k in -r..r) { val c = if (across) from[y * w + (x + k).coerceIn(0, w - 1)] else from[(y + k).coerceIn(0, h - 1) * w + x]; red += c shr 16 and 255; green += c shr 8 and 255; blue += c and 255 }
+            val n = 2 * r + 1; to[y * w + x] = (255 shl 24) or (red / n shl 16) or (green / n shl 8) or blue / n
+        }
+        from = to
+    }
+    repeat(3) { pass(true); pass(false) }
+    val peak = from.map { ((it shr 16 and 255) * 30 + (it shr 8 and 255) * 59 + (it and 255) * 11) / 25500f }.sorted().let { it[(it.lastIndex * 0.98f).toInt()] }.coerceAtLeast(0.05f)
+    return Cloth(android.graphics.Bitmap.createBitmap(from, w, h, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap(), peak)
+}
+
 /** Pictures with nobody marked: what is above their middle. */
 private val AnySubject = Rect(0.1f, 0.05f, 0.9f, 0.6f)
 
@@ -638,12 +719,12 @@ internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent:
                 edge(Brush.verticalGradient(*Melt, startY = end, endY = end - melt * 1.2f))
                 // Wherever this page begins, the picture has gone by its first word.
                 val word = words().takeIf { it > 0 }?.toFloat() ?: line.toPx()
-                if (!sideways) edge(Brush.verticalGradient(*Melt, startY = word + 30.dp.toPx(), endY = word - 96.dp.toPx()))
+                if (sideways) edge(Brush.horizontalGradient(*Melt, startX = size.width, endX = size.width * 0.45f))
+                else edge(Brush.verticalGradient(*Melt, startY = word + 30.dp.toPx(), endY = word - 96.dp.toPx()))
             }
         }
-        // The status bar and, by the text, the last of the picture.
-        if (sideways) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.45f to Color.Transparent, 1f to dark)))
-        else Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to dark.copy(alpha = 0.30f), 0.22f to Color.Transparent)))
+        // The status bar.
+        if (!sideways) Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to dark.copy(alpha = 0.30f), 0.22f to Color.Transparent)))
     }
 }
 

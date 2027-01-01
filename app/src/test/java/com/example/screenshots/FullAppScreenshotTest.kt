@@ -474,7 +474,7 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas" || detailsMode == "velita" || detailsMode == "mirosario" || detailsMode == "c278") {
+                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas" || detailsMode == "velo" || detailsMode == "velita" || detailsMode == "mirosario" || detailsMode == "c278") {
                     fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
@@ -494,7 +494,36 @@ class FullAppScreenshotTest {
                         image.recycle()
                         println("WROTE ${detailFile.absolutePath}")
                     }
-                    if (detailsMode == "velita") {
+                    if (detailsMode == "velo") {
+                        val ambience = com.example.data.audio.OratoryAmbience
+                        fun settle() { compose.waitForIdle(); Thread.sleep(900); compose.waitForIdle() }
+                        fun act(tag: String) { compose.onAllNodesWithTag(tag)[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+                        compose.runOnUiThread {
+                            ambience.audible = false; ambience.chooseCompany(com.example.data.audio.OratoryCompany.CANDLELIGHT)
+                            ambience.set("candle", com.example.data.audio.AmbienceChannel("candle", 60, true)); ambience.setLight(100); ambience.resume() }
+                        fun both(name: String) { detail(name) { settle(); settle() } }
+                        try {
+                            if (destination == AppDestination.ROSARY) {
+                                settle()
+                                if (compose.onAllNodesWithTag("rosary_options_button").fetchSemanticsNodes().isNotEmpty()) { act("rosary_options_button"); act("rosary_candlelight") }; repeat(3) { settle() }
+                                compose.mainClock.advanceTimeBy(7_000); both("velo_1")
+                                repeat(3) { act("candlelight_step_next") }; both("velo_2")
+                                repeat(9) { act("candlelight_step_next") }; both("velo_3")
+                            } else {
+                            act("prayers_segment_novenas"); settle()
+                            for (id in listOf("novena-a-la-virgen-de-guadalupe", "novena-a-los-martires-de-norteamerica", "novena-a-santa-isabel-ana-seton")) {
+                                compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_card_$id")); settle()
+                                compose.onNode(hasClickAction() and (hasTestTag("novena_card_$id") or hasAnyAncestor(hasTestTag("novena_card_$id")))).performSemanticsAction(SemanticsActions.OnClick); settle()
+                                act("novena_start_button"); compose.waitUntil(20_000) { compose.onAllNodesWithTag("candlelight").fetchSemanticsNodes().isNotEmpty() }
+                                compose.mainClock.advanceTimeBy(7_000)
+                                both(id + "_1")
+                                repeat(3) { compose.onNodeWithTag("candlelight").performTouchInput { down(Offset(centerX, height * 0.5f)); up() }; settle() }
+                                both(id + "_2")
+                                repeat(3) { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(); if (compose.onAllNodesWithTag("novena_index").fetchSemanticsNodes().isNotEmpty()) return@repeat }
+                                if (compose.onAllNodesWithTag("novena_index").fetchSemanticsNodes().isEmpty()) act("prayers_segment_novenas")
+                            } }
+                        } catch (e: Throwable) { println("VELO FAILED: ${e.stackTraceToString().take(1500)}") }
+                    } else if (detailsMode == "velita") {
                         val ambience = com.example.data.audio.OratoryAmbience
                         fun settle() { compose.waitForIdle(); Thread.sleep(900); compose.waitForIdle() }
                         // The pictures of a candle are read apart: every capture gives them time to arrive.
