@@ -2,6 +2,13 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.10.2
+
+[Descargar Catholic1 2.10.2](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.10.2/Catholic1-2.10.2.apk) · Código 113. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **El Gloria y la Oración de Fátima van en la cuenta grande** del Rosario, cada uno con una sola vibración larga. En la última década, en la medalla.
+- **«Anterior» y «Siguiente» cambian siempre de oración** a la luz de la vela. Si el texto no cabe, lo desplazas con el dedo.
+
 ## Catholic1 2.10.1
 
 [Descargar Catholic1 2.10.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.10.1/Catholic1-2.10.1.apk) · Código 112. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.

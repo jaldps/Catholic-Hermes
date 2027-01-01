@@ -161,3 +161,9 @@ Rama `claude/eloquent-franklin-5ie2sj`.
 - **El velo.** El color de la imagen llena la página y, en vertical, su figura sigue detrás del texto al avanzar. Ver `docs/design/CATHOLIC1.md` §5.10.
 - **Crítico independiente.** Señaló que con cuadros claros el texto bajaba de contraste y que «Completar día» podía sufrir el mismo fallo que «Siguiente». Ahora el velo tiene un tope de brillo, y lo que cambia dentro de una página llega como estado, con prueba propia.
 - **Sin comprobar en un teléfono:** el arreglo, el velo y su fluidez.
+
+## 2.10.2 (código 113)
+
+- **Gloria y Oración de Fátima en la cuenta grande** que sigue (en la última década, la medalla), con una sola vibración larga cada una; la señal propia del misterio suena al anunciarlo.
+- **«Anterior» y «Siguiente»** van siempre a la otra oración a la luz de la vela; el texto se desplaza con el dedo.
+- **Sin pruebas ni crítico**, por indicación del dueño: solo se comprobó que compila.

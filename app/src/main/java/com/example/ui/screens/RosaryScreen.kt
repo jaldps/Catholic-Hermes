@@ -210,6 +210,9 @@ internal data class BeadSpec(val kind: BeadKind, val row: Int, val color: Long? 
  * A prayer said N times in a row (three Hail Marys, ten Hail Marys) is N steps,
  * each knowing it is [repetition] of [count], so every bead can be marked.
  */
+/** One long pulse, or the mystery's own signal, though the bead was already in hand. */
+internal enum class StepTouch { ONE_LONG, MYSTERY }
+
 internal data class GuideStep(
     /** Short name of the prayer: "Hail Mary". */
     val name: String,
@@ -236,7 +239,9 @@ internal data class GuideStep(
     val chapletRubric: String? = null,
     /** A chaplet's meditation introduces the prayer instead of following it. */
     val meditationFirst: Boolean = false,
-    val mysteryReflection: RosaryMysteryReflection? = null
+    val mysteryReflection: RosaryMysteryReflection? = null,
+    /** How this prayer is felt when it does not follow from its bead alone. */
+    val touch: StepTouch? = null
 ) {
     /** What a single voice reads aloud when there is no leader/response split. */
     val narration: String get() =
@@ -265,6 +270,9 @@ internal class PrayerGuide(
     override fun isOptional(index: Int): Boolean = steps[index].optional
 
     fun firstStepOn(bead: Int): Int = steps.indexOfFirst { it.bead == bead }
+
+    /** From the map a large bead opens its own mystery, not the Glory Be that closes the one before. */
+    fun openingStepOn(bead: Int): Int = steps.indexOfFirst { it.bead == bead && it.touch != StepTouch.ONE_LONG }
 
     /**
      * Where a tap or a drag onto [bead] goes from step [current]: the first prayer said on it. The bead
@@ -602,17 +610,20 @@ internal fun buildRosaryGuide(mystery: RosaryMystery, creed: Said, lang: AppLang
             count = intentions.size
         )
     }
+    // The Glory Be and the Fatima Prayer are said on the large bead that follows the small ones; after the last decade, on the medal.
+    var ahead = g.bead(BeadKind.LARGE, 1)
     g.steps += GuideStep(
         name = gloryBeName(lang),
         rubric = lang.pick(
-            "Después de la tercera Ave María, antes de pasar a la siguiente cuenta, reza el Gloria.",
-            "After the third Hail Mary, before moving to the next bead, pray the Glory Be.",
-            "Depois da terceira Ave-Maria, antes de passar à próxima conta, reze o Glória."
+            "Después de la tercera Ave María, en la cuenta grande, reza el Gloria.",
+            "After the third Hail Mary, on the large bead, pray the Glory Be.",
+            "Depois da terceira Ave-Maria, na conta grande, reze o Glória."
         ),
         leader = gloryBe(lang).leader,
         response = gloryBe(lang).response,
-        bead = g.beads.lastIndex,
-        section = 0
+        bead = ahead,
+        section = 0,
+        touch = StepTouch.ONE_LONG
     )
 
     mystery.decades.forEachIndexed { d, decade ->
@@ -620,21 +631,22 @@ internal fun buildRosaryGuide(mystery: RosaryMystery, creed: Said, lang: AppLang
         val title = decade.title.get(lang)
         g.section(section, decadeTitle(lang, section), title)
 
-        val large = g.bead(BeadKind.LARGE, section)
+        val large = ahead
         g.steps += GuideStep(
             name = lang.pick("Anuncio del misterio", "Announce the mystery", "Anúncio do mistério"),
             intention = title,
             rubric = lang.pick(
-                "En la cuenta grande, anuncia el misterio y medítalo unos instantes en silencio.",
-                "On the large bead, announce the mystery and reflect on it for a moment in silence.",
-                "Na conta grande, anuncie o mistério e medite-o por alguns instantes em silêncio."
+                "En la misma cuenta grande, anuncia el misterio y medítalo unos instantes en silencio.",
+                "On the same large bead, announce the mystery and reflect on it for a moment in silence.",
+                "Na mesma conta grande, anuncie o mistério e medite-o por alguns instantes em silêncio."
             ),
             leader = mysteryAnnouncement(lang, mystery.type, d, title),
             meditation = decade.meditation.get(lang),
             mysteryReflection = rosaryMysteryReflection(mystery.type, section),
             detail = "${decade.scriptureRef} · ${sentenceCaseFruit(decade.fruitOfMystery.get(lang), lang)}",
             bead = large,
-            section = section
+            section = section,
+            touch = StepTouch.MYSTERY
         )
         g.steps += GuideStep(
             name = ourFatherName(lang),
@@ -665,18 +677,24 @@ internal fun buildRosaryGuide(mystery: RosaryMystery, creed: Said, lang: AppLang
                 count = HailMarysPerDecade
             )
         }
-        val lastSmall = g.beads.lastIndex
+        val last = section == decadeCount
+        ahead = if (last) g.bead(BeadKind.MEDAL, decadeCount + 1) else g.bead(BeadKind.LARGE, section + 1)
         g.steps += GuideStep(
             name = gloryBeName(lang),
-            rubric = lang.pick(
-                "Después de la décima Ave María, reza el Gloria.",
-                "After the tenth Hail Mary, pray the Glory Be.",
-                "Depois da décima Ave-Maria, reze o Glória."
+            rubric = if (last) lang.pick(
+                "Después de la décima Ave María, en la medalla, reza el Gloria.",
+                "After the tenth Hail Mary, on the medal, pray the Glory Be.",
+                "Depois da décima Ave-Maria, na medalha, reze o Glória."
+            ) else lang.pick(
+                "Después de la décima Ave María, en la cuenta grande, reza el Gloria.",
+                "After the tenth Hail Mary, on the large bead, pray the Glory Be.",
+                "Depois da décima Ave-Maria, na conta grande, reze o Glória."
             ),
             leader = gloryBe(lang).leader,
             response = gloryBe(lang).response,
-            bead = lastSmall,
-            section = section
+            bead = ahead,
+            section = section,
+            touch = StepTouch.ONE_LONG
         )
         g.steps += GuideStep(
             name = lang.pick("Oración de Fátima", "Fatima Prayer", "Oração de Fátima"),
@@ -686,8 +704,9 @@ internal fun buildRosaryGuide(mystery: RosaryMystery, creed: Said, lang: AppLang
                 "Para encerrar a dezena, a oração que Nossa Senhora ensinou em Fátima."
             ),
             leader = fatimaPrayer(lang).leader,
-            bead = lastSmall,
-            section = section
+            bead = ahead,
+            section = section,
+            touch = StepTouch.ONE_LONG
         )
     }
 
@@ -701,7 +720,7 @@ internal fun buildRosaryGuide(mystery: RosaryMystery, creed: Said, lang: AppLang
             "Salve-Rainha, ladainha (opcional), oração final e sinal da cruz"
         )
     )
-    val medal = g.bead(BeadKind.MEDAL, closing)
+    val medal = ahead
     g.steps += GuideStep(
         name = lang.pick("Salve", "Hail, Holy Queen", "Salve-Rainha"),
         rubric = lang.pick(
@@ -1231,6 +1250,7 @@ fun RosaryScreen(
     var lastFeedbackStep by rememberSaveable { mutableIntStateOf(-1) }
     val choosingChaplet = sheet == RosarySheet.VARIABLES
     fun playBeadFeedback(large: Boolean, beadIndex: Int = step.bead) {
+        if (step.touch == StepTouch.ONE_LONG) return RosaryBeadHaptics.play(view, true, 1, RosaryLargeBeadFeedback.LONG)
         val group = if (large && spec.isOther) {
             guide.beads.take(beadIndex + 1).count { it.kind == BeadKind.LARGE && !it.dimmed }
         } else step.section
@@ -1247,7 +1267,7 @@ fun RosaryScreen(
         lastFeedbackDevotion = devotionKey
         lastFeedbackBead = step.bead
         lastFeedbackStep = index
-        if (feedback != null) playBeadFeedback(feedback)
+        if (feedback != null) playBeadFeedback(feedback || step.touch == StepTouch.MYSTERY)
     }
 
     fun narrate(s: GuideStep) {
@@ -2602,7 +2622,7 @@ private fun OptionsSheet(
             RosaryLoopMap(
                 beads = guide.beads.map { it.kind },
                 activeBead = step.bead,
-                onSelectBead = { bead -> guide.firstStepOn(bead).takeIf { it >= 0 }?.let(onGo) },
+                onSelectBead = { bead -> guide.openingStepOn(bead).takeIf { it >= 0 }?.let(onGo) },
                 modifier = m.testTag("rosary_loop_map"),
                 style = beadStyle,
                 ring = spec.ringMap, gestureHaptics = false,

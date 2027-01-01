@@ -212,7 +212,7 @@ class MiniCandleTest {
         compose.onNodeWithTag("candlelight_steps").assertDoesNotExist()
     }
 
-    @Test fun nextNeverSkipsWhatIsStillBelow() {
+    @Test fun nextAlwaysGoesToTheNextPrayerAndTheTextIsScrolledByHand() {
         tall = 1100
         OratoryAmbience.chooseCompany(OratoryCompany.CANDLELIGHT)
         show()
@@ -220,15 +220,12 @@ class MiniCandleTest {
         compose.waitForIdle()
         compose.onNodeWithTag("candlelight_step_next").performClick()
         compose.waitForIdle()
-        assertEquals(1, step)
-        var taps = 0
-        while (step == 1 && taps++ < 5) { compose.onNodeWithTag("candlelight_step_next").performClick(); compose.waitForIdle() }
         assertEquals(2, step)
-        // On the last step it still brings what closes the prayer, and only then rests.
-        compose.onNodeWithTag("candlelight_step_next").assertIsEnabled()
-        repeat(6) { compose.onNodeWithTag("candlelight_step_next").performClick(); compose.waitForIdle() }
         compose.onNodeWithTag("candlelight_step_next").assertIsNotEnabled()
-        compose.onNodeWithTag("candlelight_finish").assertIsDisplayed()
+        compose.onNodeWithTag("candlelight_finish").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("candlelight_step_previous").performClick()
+        compose.waitForIdle()
+        assertEquals(1, step)
     }
 
     @Test fun theCandleBringsTheControls() {

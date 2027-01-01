@@ -410,7 +410,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                 .pointerInput(Unit) {
                     var way = 0f
                     detectHorizontalDragGestures(onDragStart = { way = 0f }, onDragEnd = {
-                        if (abs(way) > 64.dp.toPx()) { if (way < 0) forward() else backward() }
+                        if (abs(way) > 64.dp.toPx()) { if (now.bySteps) { hint = false; (if (way < 0) now.onNext else now.onPrevious)?.invoke() } else if (way < 0) forward() else backward() }
                     }) { _, by -> way += by }
                 }
         ) {
@@ -511,12 +511,8 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                 enter = if (still) androidx.compose.animation.EnterTransition.None else fadeIn(tween(200)),
                 exit = if (still) androidx.compose.animation.ExitTransition.None else fadeOut(tween(200))) {
                 StepKeys(language, page, key + 12.dp, Modifier.height(zone - safe.bottom),
-                    // By hand nobody is taken past words still below: first the rest of them, then the next step. The voice reads them itself.
-                    onNext = when {
-                        page.onNext != null && page.listening -> page.onNext
-                        page.onNext != null || scroll.canScrollForward -> ({ advance() })
-                        else -> null
-                    }) { hint = false; it() }
+                    // Always the next prayer: what is still below is scrolled by hand.
+                    onNext = page.onNext) { hint = false; it() }
             }
 
             val panel = Modifier.align(if (sideways) Alignment.BottomStart else Alignment.BottomCenter)
